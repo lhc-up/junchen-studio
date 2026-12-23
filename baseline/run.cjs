@@ -281,12 +281,13 @@ async function runElectronScenario(scenario, options) {
     if (extra !== undefined) output.after = normalizeValue(extra, context);
   }
 
-  // 错误输出仅保留少量尾巴，便于排查且不污染黄金结果
-  if (result.status !== 0 || stderr.trim()) {
-    output.stderrTail = normalizeString(stderr.trim().split(/\r?\n/).slice(-8).join('\n'), context);
-  }
+  // stderr 可能是 Chromium GPU/驱动噪声（非确定性），只用于失败诊断，不进入黄金结果比较。
+  const diagnostics = {
+    stderrTail: normalizeString(stderr.trim().split(/\r?\n/).slice(-4).join('\n'), context),
+  };
   return {
     output,
+    diagnostics,
     artifacts: {
       screenshot: scenario.screenshot && fs.existsSync(context.shotPath) ? context.shotPath : null,
       pdf: scenario.pdf && fs.existsSync(context.pdfPath) ? context.pdfPath : null,
@@ -407,7 +408,7 @@ async function main() {
       results.push({ id: scenario.id, ok: false });
       continue;
     }
-    const { output, artifacts } = outcome;
+    const { output, artifacts, diagnostics } = outcome;
     const goldenFile = path.join(GOLDEN_DIR, `${scenario.id}.json`);
     const goldenShot = path.join(GOLDEN_SCREENSHOT_DIR, `${scenario.id}.png`);
 
@@ -424,7 +425,7 @@ async function main() {
       console.log(hardError ? `RECORDED (有错误标记，请检查)` : 'RECORDED');
       if (hardError) {
         failed += 1;
-        printIssues(output);
+        printIssues(output, diagnostics);
       }
       results.push({ id: scenario.id, ok: !hardError });
       continue;
@@ -454,7 +455,7 @@ async function main() {
     } else {
       console.log('FAIL');
       failed += 1;
-      if (hardError) printIssues(output);
+      if (hardError) printIssues(output, diagnostics);
       if (diffs.length) {
         console.log(`  差异 ${diffs.length} 处：`);
         for (const diff of diffs.slice(0, 12)) {
@@ -476,14 +477,16 @@ async function main() {
   if (failed) process.exitCode = 1;
 }
 
-function printIssues(output) {
+function printIssues(output, diagnostics) {
   if (!output.markers) return;
   if (output.timedOut) console.log('  问题: 超时');
   if (output.exitCode && output.exitCode !== 0) console.log(`  问题: 退出码 ${output.exitCode}`);
   for (const item of output.markers.evalErrors || []) console.log('  问题(eval): ' + item);
   for (const item of output.markers.loadFailures || []) console.log('  问题(load): ' + item);
   for (const item of output.markers.rendererErrors || []) console.log('  问题(renderer): ' + item);
-  if (output.stderrTail) console.log('  stderr: ' + output.stderrTail.split('\n').slice(-2).join(' | '));
+  if (diagnostics && diagnostics.stderrTail) {
+    console.log('  stderr: ' + diagnostics.stderrTail.split('\n').slice(-2).join(' | '));
+  }
 }
 
 main().catch((error) => {

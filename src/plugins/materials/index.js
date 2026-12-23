@@ -1,9 +1,9 @@
 import {
-  a as chunk_kmemmadf_a,
-  c as chunk_kmemmadf_c,
-  f as chunk_kmemmadf_f,
-} from "../../chunks/chunk-KMEMMADF.js";
-import "../../chunks/chunk-IKMDM3HU.js";
+  a as materialAssets_a,
+  c as materialAssets_c,
+  f as materialAssets_f,
+} from "../../modules/material-assets.js";
+import "../../modules/internal-export-helper.js";
 function fn1(arg1) {
   let local1 = arg1.viewport.app.doc.state,
     local2 = arg1.document.selection();
@@ -169,11 +169,11 @@ function activate_2(arg5) {
             (arg5.materials.assetUrl(local44.textureHash) ||
               (local44.id === "marine-plywood" &&
                 "data:" +
-                  chunk_kmemmadf_a.mime +
+                  materialAssets_a.mime +
                   ";base64," +
-                  chunk_kmemmadf_a.data)),
-          local48 = chunk_kmemmadf_c(local44),
-          local49 = chunk_kmemmadf_f(local44, (arg18) => {
+                  materialAssets_a.data)),
+          local48 = materialAssets_c(local44),
+          local49 = materialAssets_f(local44, (arg18) => {
             local46.style.background = 'url("' + arg18 + '") center / cover';
           });
         local46.style.background = local48
@@ -208,7 +208,7 @@ function activate_2(arg5) {
             (arg19) =>
               arg19.id ===
               (local10 === "亚克力"
-                ? chunk_kmemmadf_c(local23)
+                ? materialAssets_c(local23)
                   ? local23.baseMaterialId || local23.id
                   : "acrylic-clear"
                 : "glass-clear"),
@@ -293,7 +293,7 @@ function activate_2(arg5) {
               let local66 = arg5.materials.get(local30.value),
                 local67 = local66.baseMaterialId || local66.id,
                 local68 =
-                  !!chunk_kmemmadf_c(local66) ||
+                  !!materialAssets_c(local66) ||
                   local67.startsWith("acrylic-") ||
                   local67.startsWith("glass-");
               for (let local69 of fn1(arg5)) {
@@ -339,7 +339,7 @@ function activate_2(arg5) {
       ((local33.textContent = "导入贴图并绑定"),
         (local33.disabled =
           !local30.value ||
-          !!chunk_kmemmadf_c(arg5.materials.get(local30.value))),
+          !!materialAssets_c(arg5.materials.get(local30.value))),
         (local33.onclick = () => fn2(arg5, local30.value)));
       let fn5 = (arg26) => {
         let local77 = document.createElement("strong");
@@ -527,13 +527,13 @@ function activate_2(arg5) {
             local36.metalness +
             " · 粗糙度 " +
             local36.roughness +
-            (chunk_kmemmadf_c(local36)
+            (materialAssets_c(local36)
               ? " · 内置直纹示意"
               : local36.textureHash
                 ? " · 已绑定贴图"
                 : "")),
           local34.append(local103),
-          !chunk_kmemmadf_c(local36))
+          !materialAssets_c(local36))
         )
           for (let [local104, local105, local106, local107] of [
             [

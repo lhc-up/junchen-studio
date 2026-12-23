@@ -1,18 +1,18 @@
-import { b as chunk_g27r63uj_b } from "../../chunks/chunk-G27R63UJ.js";
-import "../../chunks/chunk-MDXOG4FA.js";
-import "../../chunks/chunk-7IOVTHGN.js";
-import "../../chunks/chunk-T6ASGOGU.js";
-import "../../chunks/chunk-U5YWWNPE.js";
-import "../../chunks/chunk-XYOAIZ5Y.js";
-import { m as chunk_xmh4n5lu_m } from "../../chunks/chunk-XMH4N5LU.js";
-import "../../chunks/chunk-EI7TSDDX.js";
-import "../../chunks/chunk-T7GLXWM6.js";
-import { I as chunk_womnmx6q_I } from "../../chunks/chunk-WOMNMX6Q.js";
-import "../../chunks/chunk-EFCIVH6J.js";
-import "../../chunks/chunk-GISH4TRA.js";
-import "../../chunks/chunk-FDZ32DBG.js";
-import "../../chunks/chunk-KMEMMADF.js";
-import "../../chunks/chunk-IKMDM3HU.js";
+import { b as profileCatalog_b } from "../../modules/profile-catalog.js";
+import "../../modules/hardware-geometry.js";
+import "../../modules/panel-geometry.js";
+import "../../modules/hardware-catalog.js";
+import "../../modules/product-templates.js";
+import "../../modules/clone-utils.js";
+import { m as appLogger_m } from "../../modules/app-logger.js";
+import "../../modules/report-styles.js";
+import "../../modules/dialog-utils.js";
+import { I as geometryCore_I } from "../../modules/geometry-core.js";
+import "../../modules/number-validation.js";
+import "../../modules/material-catalog.js";
+import "../../modules/model-transforms.js";
+import "../../modules/material-assets.js";
+import "../../modules/internal-export-helper.js";
 var fn1 = (arg1) => Math.round(arg1 * 1000) / 1000,
   fn2 = (arg2) => [
     Math.max(...arg2.map((arg3) => arg3[0])) -
@@ -192,7 +192,7 @@ function fn10(arg38, arg39 = "model") {
     ),
     local23 = new Map(local22.map((arg41) => [arg41.id, arg41])),
     local24 = [...local23.keys()],
-    local25 = chunk_g27r63uj_b(local20, {
+    local25 = profileCatalog_b(local20, {
       recipes: arg38.viewport.app.connectionRecipes,
       entityIds: local24,
     }),
@@ -206,7 +206,7 @@ function fn10(arg38, arg39 = "model") {
         local36.meshData?.parts?.some((arg42) => arg42.productionBoard)
       )
     )) {
-      for (let local37 of chunk_womnmx6q_I(local36, local35))
+      for (let local37 of geometryCore_I(local36, local35))
         local26.set(local37.id, local37);
     }
   }
@@ -392,15 +392,15 @@ var value1 = new Set([
 function fn11(arg51) {
   if (value2?.open) return (value2.focus(), value2);
   let local57 = arg51.viewport.app,
-    local58 = chunk_xmh4n5lu_m("iframe", {
+    local58 = appLogger_m("iframe", {
       class: "quote-iframe",
       title: "铝型材报价表六页工作区",
     }),
-    local59 = chunk_xmh4n5lu_m("p", {
+    local59 = appLogger_m("p", {
       class: "quote-login-message",
       role: "status",
     }),
-    local60 = chunk_xmh4n5lu_m(
+    local60 = appLogger_m(
       "div",
       {
         class: "quote-workspace",

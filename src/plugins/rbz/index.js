@@ -1,13 +1,13 @@
-import { a as chunk_t7glxwm6_a } from "../../chunks/chunk-T7GLXWM6.js";
-import { Wb as chunk_womnmx6q_Wb } from "../../chunks/chunk-WOMNMX6Q.js";
-import "../../chunks/chunk-EFCIVH6J.js";
-import "../../chunks/chunk-GISH4TRA.js";
-import { e as chunk_fdz32dbg_e } from "../../chunks/chunk-FDZ32DBG.js";
+import { a as dialogUtils_a } from "../../modules/dialog-utils.js";
+import { Wb as geometryCore_Wb } from "../../modules/geometry-core.js";
+import "../../modules/number-validation.js";
+import "../../modules/material-catalog.js";
+import { e as modelTransforms_e } from "../../modules/model-transforms.js";
 import {
-  b as chunk_kmemmadf_b,
-  e as chunk_kmemmadf_e,
-} from "../../chunks/chunk-KMEMMADF.js";
-import "../../chunks/chunk-IKMDM3HU.js";
+  b as materialAssets_b,
+  e as materialAssets_e,
+} from "../../modules/material-assets.js";
+import "../../modules/internal-export-helper.js";
 import {
   unzipSync as fflate_unzipSync,
   strFromU8 as fflate_strFromU8,
@@ -213,7 +213,7 @@ function fn6(arg19, arg20, arg21 = "RBZ 插件命令") {
           let local26 = new THREE.Vector3(...local25.a).multiplyScalar(25.4),
             local27 = new THREE.Vector3(...local25.b).multiplyScalar(25.4);
           arg22.entities.push(
-            chunk_womnmx6q_Wb("line", {
+            geometryCore_Wb("line", {
               id: local25.id,
               name: "RBZ线段",
               position: local26.toArray(),
@@ -257,7 +257,7 @@ function fn6(arg19, arg20, arg21 = "RBZ 插件命令") {
               );
               if (!local34 || local34.locked)
                 throw Error("RBZ目标已失效或锁定");
-              let local35 = chunk_fdz32dbg_e(local34, local30);
+              let local35 = modelTransforms_e(local34, local30);
               ((local35.position = new THREE.Vector3(...local35.position)
                 .add(local29)
                 .toArray()),
@@ -265,7 +265,7 @@ function fn6(arg19, arg20, arg21 = "RBZ 插件命令") {
             }
           } else {
             if (local25.type === "material-register") {
-              let local36 = chunk_kmemmadf_e(local25.material);
+              let local36 = materialAssets_e(local25.material);
               arg22.materials[local36.id] = local36;
             } else {
               if (local25.type === "material") {
@@ -279,7 +279,7 @@ function fn6(arg19, arg20, arg21 = "RBZ 插件命令") {
                   continue;
                 }
                 let local38 = local25.material;
-                if (!arg22.materials[local38] && !chunk_kmemmadf_b[local38]) {
+                if (!arg22.materials[local38] && !materialAssets_b[local38]) {
                   let local39 =
                     {
                       red: "#ff0000",
@@ -292,7 +292,7 @@ function fn6(arg19, arg20, arg21 = "RBZ 插件命令") {
                   if (!/^#[a-f\d]{6}$/i.test(local39))
                     throw Error("RBZ不支持该材质：" + local38);
                   ((local38 = "rbz-" + local39.slice(1).toLowerCase()),
-                    (arg22.materials[local38] = chunk_kmemmadf_e({
+                    (arg22.materials[local38] = materialAssets_e({
                       id: local38,
                       name: String(local25.material),
                       color: local39,
@@ -483,7 +483,7 @@ function fn8(arg34, arg35, arg36) {
   }),
     document.body.append(local54),
     local54.show(),
-    (fn9 = chunk_t7glxwm6_a(local54, local55)));
+    (fn9 = dialogUtils_a(local54, local55)));
 }
 function activate_2(arg38) {
   let local73 = new Map();

@@ -1,20 +1,20 @@
 import {
-  a as chunk_g25hy3v5_a,
-  b as chunk_g25hy3v5_b,
-} from "../../chunks/chunk-G25HY3V5.js";
+  a as dimensionAnchors_a,
+  b as dimensionAnchors_b,
+} from "../../modules/dimension-anchors.js";
 import {
-  d as chunk_ttipqkqa_d,
-  f as chunk_ttipqkqa_f,
-  h as chunk_ttipqkqa_h,
-  i as chunk_ttipqkqa_i,
-} from "../../chunks/chunk-TTIPQKQA.js";
-import { a as chunk_t7glxwm6_a } from "../../chunks/chunk-T7GLXWM6.js";
-import { P as chunk_womnmx6q_P } from "../../chunks/chunk-WOMNMX6Q.js";
-import { a as chunk_efcivh6j_a } from "../../chunks/chunk-EFCIVH6J.js";
-import "../../chunks/chunk-GISH4TRA.js";
-import "../../chunks/chunk-FDZ32DBG.js";
-import "../../chunks/chunk-KMEMMADF.js";
-import "../../chunks/chunk-IKMDM3HU.js";
+  d as dimensionGeometry_d,
+  f as dimensionGeometry_f,
+  h as dimensionGeometry_h,
+  i as dimensionGeometry_i,
+} from "../../modules/dimension-geometry.js";
+import { a as dialogUtils_a } from "../../modules/dialog-utils.js";
+import { P as geometryCore_P } from "../../modules/geometry-core.js";
+import { a as numberValidation_a } from "../../modules/number-validation.js";
+import "../../modules/material-catalog.js";
+import "../../modules/model-transforms.js";
+import "../../modules/material-assets.js";
+import "../../modules/internal-export-helper.js";
 import * as THREE from "three";
 function fn1(arg1) {
   return (arg2) => {
@@ -53,7 +53,7 @@ function fn1(arg1) {
         if (local2) {
           let local7 = new THREE.Vector3(...local1.point),
             local8 = new THREE.Vector3(...local2.point);
-          ((local3 = chunk_ttipqkqa_i(
+          ((local3 = dimensionGeometry_i(
             local7,
             local8,
             arg2.viewport.camera,
@@ -82,18 +82,23 @@ function fn1(arg1) {
         }
         if (!arg5?.point) throw Error("没有可用的推断点");
         if (!local1) {
-          ((local1 = chunk_ttipqkqa_d(arg2.viewport, arg5)),
+          ((local1 = dimensionGeometry_d(arg2.viewport, arg5)),
             arg2.ui.message(
               "已记录第一个" + local1.label + "，请选择第二个点",
             ));
           return;
         }
-        local2 = chunk_ttipqkqa_d(arg2.viewport, arg5);
+        local2 = dimensionGeometry_d(arg2.viewport, arg5);
         let local9 = new THREE.Vector3(...local1.point),
           local10 = new THREE.Vector3(...local2.point);
         if (local9.distanceTo(local10) < 0.001)
           throw ((local2 = null), Error("两个尺寸端点不能重合"));
-        ((local3 = chunk_ttipqkqa_h(local9, local10, arg2.viewport.camera, 40)),
+        ((local3 = dimensionGeometry_h(
+          local9,
+          local10,
+          arg2.viewport.camera,
+          40,
+        )),
           arg2.viewport.dimensions.setPreview(local1, local2, local3),
           arg2.ui.message("移动鼠标拉出尺寸线，单击确认；Enter 使用默认位置"));
       },
@@ -145,7 +150,7 @@ function fn2(arg6) {
           arg7.ui.setMeasureMode("尺寸"));
       },
       fn6 = () =>
-        chunk_g25hy3v5_a(arg7.doc.state, local11.point, local12.point, {
+        dimensionAnchors_a(arg7.doc.state, local11.point, local12.point, {
           selectedIds: local15,
           editingGroup: arg7.editingGroup,
           mode: local14,
@@ -157,7 +162,7 @@ function fn2(arg6) {
           local22 =
             local13?.length() > 0.1
               ? local13
-              : chunk_ttipqkqa_h(local20, local21, arg7.viewport.camera, 40),
+              : dimensionGeometry_h(local20, local21, arg7.viewport.camera, 40),
           local23 = local22
             .clone()
             .addScaledVector(local22.clone().normalize(), 35);
@@ -219,7 +224,7 @@ function fn2(arg6) {
               .map((arg17) => {
                 try {
                   let [local32, local33] = JSON.parse(arg17.batchKey),
-                    local34 = chunk_ttipqkqa_f(arg17, arg7.doc.state);
+                    local34 = dimensionGeometry_f(arg17, arg7.doc.state);
                   return local34.broken
                     ? null
                     : JSON.stringify([
@@ -265,7 +270,7 @@ function fn2(arg6) {
         }
         if (!arg24?.point) throw Error("请选择有效的基线端点");
         if (!local11) {
-          local11 = chunk_ttipqkqa_d(arg7.viewport, arg24);
+          local11 = dimensionGeometry_d(arg7.viewport, arg24);
           let local36 = [...arg7.doc.selection],
             local37 = fn4();
           ((local36.length > 0 &&
@@ -276,7 +281,7 @@ function fn2(arg6) {
           return;
         }
         if (
-          ((local12 = chunk_ttipqkqa_d(arg7.viewport, arg24)),
+          ((local12 = dimensionGeometry_d(arg7.viewport, arg24)),
           new THREE.Vector3(...local11.point).distanceTo(
             new THREE.Vector3(...local12.point),
           ) < 0.01)
@@ -304,7 +309,7 @@ function fn2(arg6) {
         }
         let local38 = new THREE.Vector3(...local11.point),
           local39 = new THREE.Vector3(...local12.point);
-        ((local13 = chunk_ttipqkqa_i(
+        ((local13 = dimensionGeometry_i(
           local38,
           local39,
           arg7.viewport.camera,
@@ -450,13 +455,13 @@ function activate_2(arg28) {
               let local60 = local42.definitions[arg44.componentId],
                 local61 = new THREE.Box3().setFromPoints(
                   [0, 1].flatMap((arg45) =>
-                    chunk_womnmx6q_P(arg44, local60, arg45),
+                    geometryCore_P(arg44, local60, arg45),
                   ),
                 );
               return local47.intersectsBox(local61);
             })
             .map((arg46) => arg46.id),
-          local49 = chunk_g25hy3v5_b(local42, {
+          local49 = dimensionAnchors_b(local42, {
             selectedIds: local45,
             visibleIds: local48,
             editingGroup: local41.editingGroup,
@@ -466,7 +471,7 @@ function activate_2(arg28) {
         let fn11 = (arg47) =>
             arg47.toArray().map((arg48) => Math.round(arg48 * 100) / 100),
           fn12 = (arg49) => {
-            let local62 = chunk_ttipqkqa_f(arg49, local42);
+            let local62 = dimensionGeometry_f(arg49, local42);
             if (local62.broken) return null;
             let local63 = [fn11(local62.a.point), fn11(local62.b.point)].sort(
               (arg50, arg51) =>
@@ -604,7 +609,7 @@ function activate_2(arg28) {
         local69.className = "dimension-list";
         for (let local76 of local68) {
           let local77 = document.createElement("div"),
-            local78 = chunk_ttipqkqa_f(local76, arg28.document.read());
+            local78 = dimensionGeometry_f(local76, arg28.document.read());
           ((local77.textContent =
             "" +
             (local78.broken ? "⚠ " : "") +
@@ -612,7 +617,7 @@ function activate_2(arg28) {
             " · " +
             (local78.broken
               ? "引用失效"
-              : chunk_efcivh6j_a(local76.displayValueMm ?? local78.distance) +
+              : numberValidation_a(local76.displayValueMm ?? local78.distance) +
                 " mm")),
             local69.append(local77));
         }
@@ -651,7 +656,7 @@ function activate_2(arg28) {
           }),
           document.body.append(local70),
           local70.show());
-        let local75 = chunk_t7glxwm6_a(local70, local71);
+        let local75 = dialogUtils_a(local70, local71);
       },
     }),
     () => arg28.viewport.dimensions.clear()

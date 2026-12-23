@@ -1,4 +1,4 @@
-import "../../chunks/chunk-IKMDM3HU.js";
+import "../../modules/internal-export-helper.js";
 import * as THREE from "three";
 import { OrbitControls as three_OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFExporter as three_GLTFExporter } from "three/addons/exporters/GLTFExporter.js";

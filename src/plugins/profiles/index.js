@@ -1,9 +1,9 @@
 import {
-  f as chunk_fdz32dbg_f,
-  g as chunk_fdz32dbg_g,
-  h as chunk_fdz32dbg_h,
-} from "../../chunks/chunk-FDZ32DBG.js";
-import "../../chunks/chunk-IKMDM3HU.js";
+  f as modelTransforms_f,
+  g as modelTransforms_g,
+  h as modelTransforms_h,
+} from "../../modules/model-transforms.js";
+import "../../modules/internal-export-helper.js";
 import * as THREE from "three";
 function activate_2(arg1) {
   (arg1.registerTool("profile", (arg2, arg3) =>
@@ -47,7 +47,7 @@ function activate_2(arg1) {
           ))
             Object.assign(
               local5,
-              chunk_fdz32dbg_h(local5, arg8.definitions[local5.componentId]),
+              modelTransforms_h(local5, arg8.definitions[local5.componentId]),
             );
         });
       },
@@ -78,7 +78,7 @@ function activate_2(arg1) {
           local11 = new THREE.Vector3(0, 0, 1).applyQuaternion(
             new THREE.Quaternion(...local9[0].quaternion),
           ),
-          local12 = chunk_fdz32dbg_f(local11.toArray())
+          local12 = modelTransforms_f(local11.toArray())
             .invert()
             .multiply(new THREE.Quaternion(...local9[0].quaternion)),
           local13 =
@@ -144,10 +144,10 @@ function activate_2(arg1) {
                   .toArray();
             Object.assign(
               local17,
-              chunk_fdz32dbg_g(
+              modelTransforms_g(
                 local17,
                 arg14.definitions[local17.componentId],
-                chunk_fdz32dbg_f(local19, local16),
+                modelTransforms_f(local19, local16),
               ),
             );
           }

@@ -1,8 +1,8 @@
-import { a as chunk_2klqthxi_a } from "../../chunks/chunk-2KLQTHXI.js";
-import { m as chunk_xmh4n5lu_m } from "../../chunks/chunk-XMH4N5LU.js";
-import "../../chunks/chunk-EI7TSDDX.js";
-import "../../chunks/chunk-T7GLXWM6.js";
-import "../../chunks/chunk-IKMDM3HU.js";
+import { a as displaySettings_a } from "../../modules/display-settings.js";
+import { m as appLogger_m } from "../../modules/app-logger.js";
+import "../../modules/report-styles.js";
+import "../../modules/dialog-utils.js";
+import "../../modules/internal-export-helper.js";
 function activate_2(arg1) {
   return (
     arg1.registerCommand({
@@ -10,25 +10,25 @@ function activate_2(arg1) {
       label: "背景 / 边线 / 阴影",
       execute: () => {
         document.querySelector("#display-settings")?.remove();
-        let local1 = chunk_xmh4n5lu_m(
+        let local1 = appLogger_m(
             "section",
             {
               id: "display-settings",
               class: "display-settings",
             },
-            chunk_xmh4n5lu_m(
+            appLogger_m(
               "header",
               {},
-              chunk_xmh4n5lu_m("strong", {
+              appLogger_m("strong", {
                 text: "设置 · 操作与显示",
               }),
-              chunk_xmh4n5lu_m("button", {
+              appLogger_m("button", {
                 text: "关闭",
                 onclick: () => local1.remove(),
               }),
             ),
           ),
-          local2 = chunk_xmh4n5lu_m("div", {
+          local2 = appLogger_m("div", {
             class: "style-fields",
           });
         local1.append(local2);
@@ -65,7 +65,7 @@ function activate_2(arg1) {
               local9,
               local10,
             ] of local3) {
-              let local11 = chunk_xmh4n5lu_m("input", {
+              let local11 = appLogger_m("input", {
                   type: local7,
                   "data-style": local5,
                   "aria-label": local6,
@@ -73,7 +73,7 @@ function activate_2(arg1) {
                   max: local9,
                   step: local10,
                 }),
-                local12 = chunk_xmh4n5lu_m("output");
+                local12 = appLogger_m("output");
               local7 === "checkbox"
                 ? (local11.checked = local4[local5])
                 : (local11.value = local4[local5]);
@@ -107,10 +107,10 @@ function activate_2(arg1) {
                 ? (local11.onchange = fn3)
                 : (local11.oninput = fn3),
                 local2.append(
-                  chunk_xmh4n5lu_m(
+                  appLogger_m(
                     "label",
                     {},
-                    chunk_xmh4n5lu_m("span", {
+                    appLogger_m("span", {
                       text: local6,
                     }),
                     local11,
@@ -120,15 +120,15 @@ function activate_2(arg1) {
             }
           };
         (local1.append(
-          chunk_xmh4n5lu_m("p", {
+          appLogger_m("p", {
             class: "muted",
             text: "旋转速度默认 0.35 倍，滚轮缩放速度默认 0.5 倍；网格间距默认 50 mm，缩放与平移不会改格距。吸附精度独立于网格；吸附距离为毫米，0 关闭面贴合。型材长度按0.5 mm规范。默认每30分钟保存恢复副本；正式工程由“保存”写入。",
           }),
-          chunk_xmh4n5lu_m("button", {
+          appLogger_m("button", {
             class: "wide",
             text: "恢复默认设置",
             onclick: () => {
-              (arg1.view.setStyle(chunk_2klqthxi_a), fn1());
+              (arg1.view.setStyle(displaySettings_a), fn1());
             },
           }),
         ),

@@ -1,21 +1,21 @@
-import { a as chunk_enmu4r2s_a } from "../../chunks/chunk-ENMU4R2S.js";
-import { a as chunk_ykxvrxew_a } from "../../chunks/chunk-YKXVRXEW.js";
+import { a as profileClearance_a } from "../../modules/profile-clearance.js";
+import { a as profileSection_a } from "../../modules/profile-section.js";
 import {
-  La as chunk_womnmx6q_La,
-  O as chunk_womnmx6q_O,
-  Q as chunk_womnmx6q_Q,
-  R as chunk_womnmx6q_R,
-} from "../../chunks/chunk-WOMNMX6Q.js";
+  La as geometryCore_La,
+  O as geometryCore_O,
+  Q as geometryCore_Q,
+  R as geometryCore_R,
+} from "../../modules/geometry-core.js";
 import {
-  a as chunk_efcivh6j_a,
-  b as chunk_efcivh6j_b,
-  c as chunk_efcivh6j_c,
-  e as chunk_efcivh6j_e,
-} from "../../chunks/chunk-EFCIVH6J.js";
-import "../../chunks/chunk-GISH4TRA.js";
-import "../../chunks/chunk-FDZ32DBG.js";
-import "../../chunks/chunk-KMEMMADF.js";
-import "../../chunks/chunk-IKMDM3HU.js";
+  a as numberValidation_a,
+  b as numberValidation_b,
+  c as numberValidation_c,
+  e as numberValidation_e,
+} from "../../modules/number-validation.js";
+import "../../modules/material-catalog.js";
+import "../../modules/model-transforms.js";
+import "../../modules/material-assets.js";
+import "../../modules/internal-export-helper.js";
 import * as THREE from "three";
 function fn1(arg1, arg2) {
   let local1 = new THREE.Quaternion(...arg1.quaternion).normalize(),
@@ -52,7 +52,7 @@ function fn3(arg6, { id: arg7 }) {
     local14 = null,
     local15 = 1 / 0,
     fn4 = (arg8) =>
-      local9 ? 1 / 0 : chunk_enmu4r2s_a(arg6.doc.state, local6, local7, arg8),
+      local9 ? 1 / 0 : profileClearance_a(arg6.doc.state, local6, local7, arg8),
     local16 = arg6.viewport,
     local17 = {
       selectionTarget: arg7,
@@ -68,9 +68,9 @@ function fn3(arg6, { id: arg7 }) {
             ? ((local13 = Number(local7.shaftGuardSpec.lengthMm)),
               (local6.length = local13),
               (local8 = fn1(local6, local7)))
-            : ((local8 = chunk_womnmx6q_O(local6, local7)),
+            : ((local8 = geometryCore_O(local6, local7)),
               (local13 = Number(local6.length)),
-              chunk_womnmx6q_Q(local6, local7, 1, local13)),
+              geometryCore_Q(local6, local7, 1, local13)),
           local16.setProfileHandles(arg7, true),
           arg6.ui.setMeasureMode?.("推拉增量"),
           fn5(0, local13));
@@ -89,7 +89,7 @@ function fn3(arg6, { id: arg7 }) {
           (local11 = {
             origin: local20,
             axis: local19,
-            start: chunk_womnmx6q_R(
+            start: geometryCore_R(
               local16.ray.ray,
               local20,
               local19,
@@ -102,7 +102,7 @@ function fn3(arg6, { id: arg7 }) {
       move(arg12) {
         if (!local11) return;
         local16.setRay(arg6.input.pointer.x, arg6.input.pointer.y);
-        let local21 = chunk_womnmx6q_R(
+        let local21 = geometryCore_R(
           local16.ray.ray,
           local11.origin,
           local11.axis,
@@ -147,11 +147,11 @@ function fn3(arg6, { id: arg7 }) {
         }
         try {
           if (
-            ((local12 = chunk_womnmx6q_Q(local6, local7, local10, local23)),
+            ((local12 = geometryCore_Q(local6, local7, local10, local23)),
             (local17.snapFeedback = null),
             arg6.input.snap)
           ) {
-            let local27 = chunk_ykxvrxew_a(arg6.doc.state, {
+            let local27 = profileSection_a(arg6.doc.state, {
               source: local12,
               ends: [local10],
               axis: local11.axis,
@@ -162,13 +162,13 @@ function fn3(arg6, { id: arg7 }) {
               tolerance: local16.style?.settings.profileSnapDistance ?? 5,
             });
             if (local27) {
-              let local28 = chunk_womnmx6q_Q(
+              let local28 = geometryCore_Q(
                   local6,
                   local7,
                   local10,
                   local12.length + local27.delta.dot(local11.axis),
                 ),
-                local29 = chunk_ykxvrxew_a(arg6.doc.state, {
+                local29 = profileSection_a(arg6.doc.state, {
                   source: local28,
                   ends: [local10],
                   axis: local11.axis,
@@ -183,7 +183,7 @@ function fn3(arg6, { id: arg7 }) {
             }
           }
           (local12.length - local13 > local15 + 0.000001 &&
-            ((local12 = chunk_womnmx6q_Q(
+            ((local12 = geometryCore_Q(
               local6,
               local7,
               local10,
@@ -197,7 +197,7 @@ function fn3(arg6, { id: arg7 }) {
             local22 &&
               arg6.ui.setMeasureTotal?.(
                 "总长 " +
-                  chunk_efcivh6j_a(local12.length) +
+                  numberValidation_a(local12.length) +
                   " mm · 已贴到端面，不能再延伸",
               ));
         } catch {
@@ -220,13 +220,13 @@ function fn3(arg6, { id: arg7 }) {
       },
       value(arg16) {
         if (local10 === null) throw Error("请先点击要伸缩的那一端箭头");
-        let local30 = chunk_efcivh6j_e(arg16),
+        let local30 = numberValidation_e(arg16),
           local31 = fn4(local10);
         (local30 > local31 &&
           ((local30 = local31),
           arg6.ui.message(
             "前方有型材，已按端面齐平截止：最多加长 " +
-              chunk_efcivh6j_a(local31) +
+              numberValidation_a(local31) +
               " mm",
           )),
           fn6(local30));
@@ -255,23 +255,23 @@ function fn3(arg6, { id: arg7 }) {
       },
     };
   function fn5(arg17, arg18) {
-    (arg6.ui.setMeasure(chunk_efcivh6j_b(arg17)),
-      arg6.ui.setMeasureTotal?.("总长 " + chunk_efcivh6j_a(arg18) + " mm"),
+    (arg6.ui.setMeasure(numberValidation_b(arg17)),
+      arg6.ui.setMeasureTotal?.("总长 " + numberValidation_a(arg18) + " mm"),
       local10 !== null &&
         local16.project &&
         arg6.ui.floatingMeasure?.(
           local16.project(local10 ? local8.end : local8.start),
-          chunk_efcivh6j_b(arg17),
-          "总长 " + chunk_efcivh6j_a(arg18) + " mm",
+          numberValidation_b(arg17),
+          "总长 " + numberValidation_a(arg18) + " mm",
         ));
   }
   function fn6(arg19) {
     if (local9) {
-      let local35 = chunk_efcivh6j_c(local13 + arg19, {
+      let local35 = numberValidation_c(local13 + arg19, {
         min: 10,
         max: 1000000,
       });
-      (chunk_womnmx6q_La(arg6.doc, arg7, local35, local10 ? "start" : "end"),
+      (geometryCore_La(arg6.doc, arg7, local35, local10 ? "start" : "end"),
         (local6 = structuredClone(
           arg6.doc.state.entities.find((arg20) => arg20.id === arg7),
         )),
@@ -290,13 +290,13 @@ function fn3(arg6, { id: arg7 }) {
         fn5(0, local13));
       return;
     }
-    let local32 = chunk_efcivh6j_c(local13 + arg19, {
+    let local32 = numberValidation_c(local13 + arg19, {
         max: Math.min(local7.maxLength || 1000000, 1000000),
       }),
       local33 = local13 + fn4(local10);
     local32 > local33 + 0.000001 &&
       (local32 = Math.round((local33 + 0.001) * 1000) / 1000);
-    let local34 = chunk_womnmx6q_Q(local6, local7, local10, local32);
+    let local34 = geometryCore_Q(local6, local7, local10, local32);
     (arg6.doc.transact("型材断面推拉", (arg21) => {
       let local36 = arg21.entities.find((arg22) => arg22.id === arg7);
       if (!local36 || local36.locked) throw Error("型材不可编辑");
@@ -304,7 +304,7 @@ function fn3(arg6, { id: arg7 }) {
     }),
       (local6 = structuredClone(local34)),
       (local13 = local34.length),
-      (local8 = chunk_womnmx6q_O(local6, local7)),
+      (local8 = geometryCore_O(local6, local7)),
       (local11 = null),
       (local12 = null),
       (local10 = null),

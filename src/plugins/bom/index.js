@@ -1,85 +1,85 @@
 import {
-  A as chunk_skayzlzd_A,
-  e as chunk_skayzlzd_e,
-  f as chunk_skayzlzd_f,
-  g as chunk_skayzlzd_g,
-  h as chunk_skayzlzd_h,
-  i as chunk_skayzlzd_i,
-  j as chunk_skayzlzd_j,
-  k as chunk_skayzlzd_k,
-  l as chunk_skayzlzd_l,
-  m as chunk_skayzlzd_m,
-  n as chunk_skayzlzd_n,
-  o as chunk_skayzlzd_o,
-  p as chunk_skayzlzd_p,
-  q as chunk_skayzlzd_q,
-  r as chunk_skayzlzd_r,
-  t as chunk_skayzlzd_t,
-  u as chunk_skayzlzd_u,
-  v as chunk_skayzlzd_v,
-  w as chunk_skayzlzd_w,
-  x as chunk_skayzlzd_x,
-  y as chunk_skayzlzd_y,
-  z as chunk_skayzlzd_z,
-} from "../../chunks/chunk-SKAYZLZD.js";
+  A as machiningPlan_A,
+  e as machiningPlan_e,
+  f as machiningPlan_f,
+  g as machiningPlan_g,
+  h as machiningPlan_h,
+  i as machiningPlan_i,
+  j as machiningPlan_j,
+  k as machiningPlan_k,
+  l as machiningPlan_l,
+  m as machiningPlan_m,
+  n as machiningPlan_n,
+  o as machiningPlan_o,
+  p as machiningPlan_p,
+  q as machiningPlan_q,
+  r as machiningPlan_r,
+  t as machiningPlan_t,
+  u as machiningPlan_u,
+  v as machiningPlan_v,
+  w as machiningPlan_w,
+  x as machiningPlan_x,
+  y as machiningPlan_y,
+  z as machiningPlan_z,
+} from "../../modules/machining-plan.js";
 import {
-  a as chunk_4npyjapw_a,
-  b as chunk_4npyjapw_b,
-} from "../../chunks/chunk-4NPYJAPW.js";
-import { b as chunk_g27r63uj_b } from "../../chunks/chunk-G27R63UJ.js";
-import { b as chunk_g25hy3v5_b } from "../../chunks/chunk-G25HY3V5.js";
+  a as machiningFeatures_a,
+  b as machiningFeatures_b,
+} from "../../modules/machining-features.js";
+import { b as profileCatalog_b } from "../../modules/profile-catalog.js";
+import { b as dimensionAnchors_b } from "../../modules/dimension-anchors.js";
 import {
-  a as chunk_r74jqxac_a,
-  c as chunk_r74jqxac_c,
-} from "../../chunks/chunk-R74JQXAC.js";
-import { b as chunk_rlxrqzuu_b } from "../../chunks/chunk-RLXRQZUU.js";
-import { l as chunk_mdxog4fa_l } from "../../chunks/chunk-MDXOG4FA.js";
+  a as machiningAccessories_a,
+  c as machiningAccessories_c,
+} from "../../modules/machining-accessories.js";
+import { b as meshSlicing_b } from "../../modules/mesh-slicing.js";
+import { l as hardwareGeometry_l } from "../../modules/hardware-geometry.js";
 import {
-  a as chunk_225qgur3_a,
-  b as chunk_225qgur3_b,
-  c as chunk_225qgur3_c,
-  d as chunk_225qgur3_d,
-  e as chunk_225qgur3_e,
-} from "../../chunks/chunk-225QGUR3.js";
+  a as reportAccess_a,
+  b as reportAccess_b,
+  c as reportAccess_c,
+  d as reportAccess_d,
+  e as reportAccess_e,
+} from "../../modules/report-access.js";
 import {
-  a as chunk_54q5wqfl_a,
-  b as chunk_54q5wqfl_b,
-} from "../../chunks/chunk-54Q5WQFL.js";
+  a as toolParameters_a,
+  b as toolParameters_b,
+} from "../../modules/tool-parameters.js";
 import {
-  b as chunk_7iovthgn_b,
-  c as chunk_7iovthgn_c,
-  d as chunk_7iovthgn_d,
-  e as chunk_7iovthgn_e,
-  f as chunk_7iovthgn_f,
-  g as chunk_7iovthgn_g,
-  h as chunk_7iovthgn_h,
-  i as chunk_7iovthgn_i,
-  j as chunk_7iovthgn_j,
-  k as chunk_7iovthgn_k,
-  l as chunk_7iovthgn_l,
-  m as chunk_7iovthgn_m,
-} from "../../chunks/chunk-7IOVTHGN.js";
-import "../../chunks/chunk-T6ASGOGU.js";
-import "../../chunks/chunk-U5YWWNPE.js";
-import "../../chunks/chunk-HSJ6MCDX.js";
-import "../../chunks/chunk-X7UXPP6E.js";
-import "../../chunks/chunk-XYOAIZ5Y.js";
-import { a as chunk_ttipqkqa_a } from "../../chunks/chunk-TTIPQKQA.js";
-import { a as chunk_ei7tsddx_a } from "../../chunks/chunk-EI7TSDDX.js";
-import { a as chunk_t7glxwm6_a } from "../../chunks/chunk-T7GLXWM6.js";
+  b as panelGeometry_b,
+  c as panelGeometry_c,
+  d as panelGeometry_d,
+  e as panelGeometry_e,
+  f as panelGeometry_f,
+  g as panelGeometry_g,
+  h as panelGeometry_h,
+  i as panelGeometry_i,
+  j as panelGeometry_j,
+  k as panelGeometry_k,
+  l as panelGeometry_l,
+  m as panelGeometry_m,
+} from "../../modules/panel-geometry.js";
+import "../../modules/hardware-catalog.js";
+import "../../modules/product-templates.js";
+import "../../modules/polygon-extrusion.js";
+import "../../modules/contour-geometry.js";
+import "../../modules/clone-utils.js";
+import { a as dimensionGeometry_a } from "../../modules/dimension-geometry.js";
+import { a as reportStyles_a } from "../../modules/report-styles.js";
+import { a as dialogUtils_a } from "../../modules/dialog-utils.js";
 import {
-  O as chunk_womnmx6q_O,
-  ea as chunk_womnmx6q_ea,
-  fa as chunk_womnmx6q_fa,
-} from "../../chunks/chunk-WOMNMX6Q.js";
-import "../../chunks/chunk-EFCIVH6J.js";
-import "../../chunks/chunk-GISH4TRA.js";
-import "../../chunks/chunk-FDZ32DBG.js";
+  O as geometryCore_O,
+  ea as geometryCore_ea,
+  fa as geometryCore_fa,
+} from "../../modules/geometry-core.js";
+import "../../modules/number-validation.js";
+import "../../modules/material-catalog.js";
+import "../../modules/model-transforms.js";
 import {
-  b as chunk_kmemmadf_b,
-  c as chunk_kmemmadf_c,
-} from "../../chunks/chunk-KMEMMADF.js";
-import "../../chunks/chunk-IKMDM3HU.js";
+  b as materialAssets_b,
+  c as materialAssets_c,
+} from "../../modules/material-assets.js";
+import "../../modules/internal-export-helper.js";
 var fn1 = (arg1) =>
     String(arg1 ?? "")
       .replace(/MAY-?CAD/gi, "")
@@ -265,7 +265,7 @@ function fn8(
     local12 = arg19.placements
       .map((arg27) => {
         let { board: local26 } = arg27,
-          local27 = chunk_7iovthgn_f(arg27),
+          local27 = panelGeometry_f(arg27),
           {
             x: local28,
             y: local29,
@@ -1593,7 +1593,7 @@ function fn13(
   arg136,
   { recipes: arg137, settings: arg138 = arg136.assemblyManual } = {},
 ) {
-  let local153 = chunk_g27r63uj_b(arg136, {
+  let local153 = profileCatalog_b(arg136, {
       recipes: arg137,
     }),
     local154 = arg136.entities.filter(fn10),
@@ -1795,7 +1795,7 @@ function fn13(
       continue;
     let local191;
     try {
-      local191 = chunk_mdxog4fa_l(arg136, local189, arg137);
+      local191 = hardwareGeometry_l(arg136, local189, arg137);
     } catch (local192) {
       local159.push(
         "节点 " + local189.id + " 路径检查失败：" + local192.message,
@@ -2363,7 +2363,7 @@ var Class1 = class {
   constructor(arg226, arg227, arg228 = null) {
     ((this.state = arg226),
       (this.app = arg227),
-      (this.geometry = new chunk_rlxrqzuu_b({
+      (this.geometry = new meshSlicing_b({
         machining: arg227.machining,
         materials: arg227.materials,
       })),
@@ -2397,7 +2397,7 @@ var Class1 = class {
       (this.connectionIds = new Map()));
     let local301 = (
       arg228 ||
-      chunk_g27r63uj_b(arg226, {
+      profileCatalog_b(arg226, {
         recipes: arg227.connectionRecipes,
       })
     ).rows;
@@ -2520,7 +2520,7 @@ var Class1 = class {
           this.scene.remove(local317),
           this.add(local316, this.state));
       }
-    let local314 = await chunk_r74jqxac_c(
+    let local314 = await machiningAccessories_c(
       this.state,
       this.app.connectionRecipes,
       this.app.catalog || {
@@ -3664,9 +3664,9 @@ async function fn21(
     }),
     local543 =
       arg328 ||
-      chunk_4npyjapw_b(
+      machiningFeatures_b(
         local542.bom,
-        chunk_4npyjapw_a(local542.bom, arg330.bomPurchase).purchase,
+        machiningFeatures_a(local542.bom, arg330.bomPurchase).purchase,
       ),
     local544 = new Class1(arg330, local541, local542.bom);
   try {
@@ -3747,10 +3747,7 @@ async function fn21(
         )
         .map((arg349) => ({
           entity: arg349,
-          frame: chunk_womnmx6q_O(
-            arg349,
-            arg330.definitions[arg349.componentId],
-          ),
+          frame: geometryCore_O(arg349, arg330.definitions[arg349.componentId]),
         }))
         .filter((arg350) => Math.abs(arg350.frame.axis.z) > 0.999),
       local550 = local544.measure(local545),
@@ -3765,7 +3762,7 @@ async function fn21(
             (arg353) => Math.abs(arg353.frame.start[local558] - local559) < 0.5,
           ),
           local561 = local560.flatMap(({ entity: arg354 }) =>
-            chunk_ttipqkqa_a(arg330, {
+            dimensionGeometry_a(arg330, {
               selectedIds: [arg354.id],
               limit: 1 / 0,
             }).filter(
@@ -3785,7 +3782,7 @@ async function fn21(
             arg351 === "front"
               ? [0, local559 - 10000, local563]
               : [local559 - 10000, 0, local563],
-          local565 = chunk_g25hy3v5_b(local562, {
+          local565 = dimensionAnchors_b(local562, {
             cameraPosition: local564,
           }).flatMap((arg357) =>
             arg357.dimensions
@@ -3864,7 +3861,7 @@ async function fn21(
         boardImages: fn73("boards"),
         profileImages: fn73("profiles"),
         steps: fn20(arg330, local542, local543),
-        guide: chunk_skayzlzd_g(arg330, local543),
+        guide: machiningPlan_g(arg330, local543),
         pages: [
           fn71("exploded", "iso", {
             width: 1440,
@@ -3933,8 +3930,8 @@ async function fn22(arg367 = {}) {
 }
 async function fn23(arg372, arg373 = {}) {
   let local577 = arg373.state || arg372.document.read();
-  if (!(await chunk_225qgur3_b(local577)))
-    return chunk_225qgur3_c(arg372, "安装示例");
+  if (!(await reportAccess_b(local577)))
+    return reportAccess_c(arg372, "安装示例");
   let local578 = window.desktop,
     local579 = local578?.openAssemblyExample
       ? null
@@ -3957,7 +3954,7 @@ async function fn23(arg372, arg373 = {}) {
       local584 = arg373.assets || arg373.assetsFor?.(local582, local577),
       local585 = await fn22(local584?.images);
     if (local580 || local579?.closed) return null;
-    let local586 = chunk_skayzlzd_r(local582, {
+    let local586 = machiningPlan_r(local582, {
       appendix: local583,
       images: local585,
     });
@@ -4056,11 +4053,11 @@ function fn24(arg374, arg375, arg376, arg377 = {}, arg378 = {}) {
     };
   }
   if (arg374.kind === "local-floor-product") {
-    let local596 = chunk_womnmx6q_fa[arg374.code],
+    let local596 = geometryCore_fa[arg374.code],
       local597 = local596?.sourceImage;
     return local596?.type === "foot"
       ? {
-          src: chunk_womnmx6q_ea,
+          src: geometryCore_ea,
           note: "脚杯外观参考图；直径、螺纹和数量以本行清单为准",
           original: true,
         }
@@ -4419,7 +4416,7 @@ function fn24(arg374, arg375, arg376, arg377 = {}, arg378 = {}) {
       };
     if (/脚杯|蹄脚/i.test(local590))
       return {
-        src: chunk_womnmx6q_ea,
+        src: geometryCore_ea,
         note: "脚杯参考图",
         original: true,
       };
@@ -4462,11 +4459,11 @@ function fn27(arg382, arg383) {
     local615 = Number.isFinite(arg382.lengthMm)
       ? " · " + Number(arg382.lengthMm.toFixed(1)) + " mm"
       : "",
-    local616 = chunk_skayzlzd_m(arg382),
-    local617 = chunk_skayzlzd_k(arg382)
+    local616 = machiningPlan_m(arg382),
+    local617 = machiningPlan_k(arg382)
       ? local616.shortName + " " + local616.spec
       : local616.shortName,
-    local618 = chunk_skayzlzd_l(arg382);
+    local618 = machiningPlan_l(arg382);
   return (
     '<div class="manual-part' +
     (local613 ? "" : " manual-part-compact") +
@@ -4953,7 +4950,7 @@ function fn33(arg409, arg410 = {}, arg411 = {}, arg412 = null) {
     let local679,
       local680 = fn26(local638.name) + "-安装步骤." + arg435;
     try {
-      return await chunk_225qgur3_e(local638, {
+      return await reportAccess_e(local638, {
         format: arg435,
         name: local680,
         generate: async () => {
@@ -5157,10 +5154,10 @@ function fn33(arg409, arg410 = {}, arg411 = {}, arg412 = null) {
         local644.remove());
     }),
     (local644.dataset.modal = "false"));
-  let local660 = chunk_ei7tsddx_a(local644, "安装步骤");
+  let local660 = reportStyles_a(local644, "安装步骤");
   return (
     local644.show(),
-    local660 || (fn88 = chunk_t7glxwm6_a(local644, local646)),
+    local660 || (fn88 = dialogUtils_a(local644, local646)),
     local643
       .prepare()
       .then(() => {
@@ -5570,14 +5567,14 @@ function fn47(arg491, arg492, arg493) {
     return null;
   let local782 =
       arg493.materials?.[local781.materialId] ||
-      chunk_kmemmadf_b[local781.materialId] ||
+      materialAssets_b[local781.materialId] ||
       {},
     local783 = local782.baseMaterialId || local781.baseMaterialId,
     local784 =
       local783 === "marine-plywood" || local781.materialId === "marine-plywood",
     local785 =
-      chunk_kmemmadf_c(local782) ||
-      chunk_kmemmadf_c({
+      materialAssets_c(local782) ||
+      materialAssets_c({
         id: local781.materialId,
       }),
     local786 =
@@ -5779,7 +5776,7 @@ function fn49(arg509) {
       local839.add(local840),
       {
         name: local840,
-        data: chunk_7iovthgn_l(arg510),
+        data: panelGeometry_l(arg510),
       }
     );
   });
@@ -5856,7 +5853,7 @@ function rows_2(arg511) {
   }
   return [
     ...local841.values(),
-    ...chunk_r74jqxac_a(arg511).map((arg526) => ({
+    ...machiningAccessories_a(arg511).map((arg526) => ({
       name:
         arg526.role === "clip"
           ? "连接加工配套 · 弹性扣件 " + arg526.sku
@@ -5880,7 +5877,7 @@ function rows_2(arg511) {
   ];
 }
 function selectedProductionBoard_2(arg527, arg528) {
-  let local851 = chunk_7iovthgn_d(arg527),
+  let local851 = panelGeometry_d(arg527),
     local852 =
       local851.boards.find((arg529) => arg529.id === arg528) ||
       local851.boards.find((arg530) => arg530.entityId === arg528);
@@ -5939,7 +5936,7 @@ function cadBatchZip_2(
 ) {
   if (!["all", "metal", "board"].includes(arg538))
     throw Error("CAD 导出范围无效");
-  arg538 !== "board" && chunk_skayzlzd_v(arg536);
+  arg538 !== "board" && machiningPlan_v(arg536);
   let local853 = arg537.rows.filter((arg544) =>
       arg538 === "all"
         ? ["profiles", "boards"].includes(arg544.section)
@@ -5948,14 +5945,14 @@ function cadBatchZip_2(
     local854 =
       arg538 === "board"
         ? null
-        : chunk_skayzlzd_t(arg536, arg537, {
+        : machiningPlan_t(arg536, arg537, {
             recipes: arg539,
           }),
     local855 = new Map(
       (local854?.entries || []).map((arg545) => [arg545.member.id, arg545]),
     ),
     local856 = local853.some((arg546) => arg546.section === "boards")
-      ? chunk_7iovthgn_d(arg536)
+      ? panelGeometry_d(arg536)
       : null,
     local857 = new Map(arg541.map((arg547) => [arg547.id, arg547])),
     local858 = new Map(
@@ -6064,16 +6061,16 @@ function cadBatchZip_2(
       let local877 =
           local869.section === "profiles"
             ? local875
-              ? chunk_skayzlzd_e(
-                  chunk_skayzlzd_w(arg536, local869, local871.id),
+              ? machiningPlan_e(
+                  machiningPlan_w(arg536, local869, local871.id),
                   {
                     referenceReason: local875,
                   },
                 )
-              : chunk_skayzlzd_e(local872.data)
+              : machiningPlan_e(local872.data)
             : local875
-              ? chunk_7iovthgn_k(arg536, local871, local875)
-              : chunk_7iovthgn_j(local876),
+              ? panelGeometry_k(arg536, local871, local875)
+              : panelGeometry_j(local876),
         local878 = !!local876?.missingFastenerHoles,
         local879 =
           (local875
@@ -6191,7 +6188,7 @@ function listAssets_2(arg557, arg558, arg559, arg560, arg561) {
       (arg562) => arg562.key === "boards" && arg562.rows.length,
     )
   ) {
-    let local893 = chunk_7iovthgn_d(arg558);
+    let local893 = panelGeometry_d(arg558);
     for (let local894 of local893.boards) local892.set(local894.id, local894);
     for (let local895 of local893.boards)
       local892.has(local895.entityId) ||
@@ -6230,17 +6227,17 @@ function activate_2(arg563) {
     id: "manual.show",
     label: "安装步骤",
     execute: async () => (
-      await chunk_225qgur3_a(),
-      (await chunk_225qgur3_b(arg563.document.read()))
+      await reportAccess_a(),
+      (await reportAccess_b(arg563.document.read()))
         ? fn33(arg563, value30, value31, fn94)
-        : chunk_225qgur3_c(arg563, "安装步骤")
+        : reportAccess_c(arg563, "安装步骤")
     ),
   }),
     arg563.registerCommand({
       id: "manual.example",
       label: "安装示例",
       execute: async () => (
-        await chunk_225qgur3_a(),
+        await reportAccess_a(),
         fn23(arg563, {
           assetsFor: fn94,
         })
@@ -6321,7 +6318,7 @@ function activate_2(arg563) {
                 "采购名称",
                 local960?.name ??
                   arg566?.purchaseName ??
-                  (arg566 ? chunk_skayzlzd_m(arg566).shortName : ""),
+                  (arg566 ? machiningPlan_m(arg566).shortName : ""),
                 "text",
               ],
               [
@@ -6534,7 +6531,7 @@ function activate_2(arg563) {
               local965.name.focus());
           };
           if (
-            (window.desktop?.reportPreviewAccess || (await chunk_225qgur3_a()),
+            (window.desktop?.reportPreviewAccess || (await reportAccess_a()),
             local900)
           )
             return;
@@ -6542,10 +6539,13 @@ function activate_2(arg563) {
             local904 = arg563.viewport.app.connectionRecipes;
           try {
             if (local903.bomPurchase?.overrides?.length) {
-              let local1000 = chunk_g27r63uj_b(local903, {
+              let local1000 = profileCatalog_b(local903, {
                   recipes: local904,
                 }),
-                local1001 = chunk_4npyjapw_a(local1000, local903.bomPurchase);
+                local1001 = machiningFeatures_a(
+                  local1000,
+                  local903.bomPurchase,
+                );
               local1001.changed &&
                 (arg563.document.transact("同步当前模型采购设置", (arg577) => {
                   arg577.bomPurchase = structuredClone(local1001.purchase);
@@ -6553,7 +6553,7 @@ function activate_2(arg563) {
                 (local903 = arg563.document.read()));
             }
           } catch {}
-          let local905 = await chunk_225qgur3_b(local903),
+          let local905 = await reportAccess_b(local903),
             local906 = JSON.stringify(local903),
             local907 = null,
             local908 = false;
@@ -6570,11 +6570,11 @@ function activate_2(arg563) {
               "width:min(1320px,96vw);height:min(800px,94vh);max-width:96vw;max-height:94vh;min-width:620px;min-height:360px;padding:0;resize:both;overflow:hidden"));
           let local912 = document.createElement("style");
           ((local912.textContent =
-            chunk_skayzlzd_n +
-            chunk_skayzlzd_o +
-            chunk_skayzlzd_p +
-            chunk_skayzlzd_i +
-            chunk_skayzlzd_j +
+            machiningPlan_n +
+            machiningPlan_o +
+            machiningPlan_p +
+            machiningPlan_i +
+            machiningPlan_j +
             value1 +
             value2 +
             value6 +
@@ -6630,7 +6630,7 @@ function activate_2(arg563) {
                   (local920 = false),
                   local918.setAttribute("aria-label", "最大化物料清单"),
                   (local918.title = "最大化或还原"),
-                  (fn96 = chunk_t7glxwm6_a(local911, local913)))
+                  (fn96 = dialogUtils_a(local911, local913)))
                 : (local911.classList.remove("window-collapsed"),
                   (local917.textContent = "−"),
                   local917.setAttribute("aria-label", "收起物料清单"),
@@ -6732,7 +6732,7 @@ function activate_2(arg563) {
             },
             fn99 = () => {
               fn98();
-              let local1012 = chunk_7iovthgn_d(local903);
+              let local1012 = panelGeometry_d(local903);
               if (local1012.issues.length)
                 throw Error(
                   "整板预检阻断：" +
@@ -6813,12 +6813,12 @@ function activate_2(arg563) {
                 if (!arg582.member) return "";
                 if (arg582.row.section === "profiles") {
                   if (
-                    !chunk_skayzlzd_u(local903, arg582.row, arg582.member.id, {
+                    !machiningPlan_u(local903, arg582.row, arg582.member.id, {
                       recipes: local904,
                     })
                   )
                     return '<p class="bom-notice">该型材无需独立加工图（无孔或仅攻丝），完整规格、长度与攻丝信息已收录在「全部铝型材加工图 PDF / DXF」清单明细中。</p>';
-                  let local1019 = chunk_skayzlzd_x(
+                  let local1019 = machiningPlan_x(
                       local903,
                       arg582.row,
                       arg582.member.id,
@@ -6827,7 +6827,7 @@ function activate_2(arg563) {
                       },
                     ),
                     local1020 = arg583 ?? local1019.initialPageIndex,
-                    local1021 = chunk_skayzlzd_y(
+                    local1021 = machiningPlan_y(
                       local903,
                       arg582.row,
                       arg582.member.id,
@@ -6881,7 +6881,7 @@ function activate_2(arg563) {
               },
               "metal-preview": async (arg590) => (
                 fn98(),
-                await chunk_skayzlzd_A(
+                await machiningPlan_A(
                   arg563,
                   local903,
                   arg590.row,
@@ -6893,7 +6893,7 @@ function activate_2(arg563) {
                 "已打开型材加工图"
               ),
               "metal-pdf": async (arg591) =>
-                (await chunk_skayzlzd_z(
+                (await machiningPlan_z(
                   arg563,
                   local903,
                   arg591.row,
@@ -6906,7 +6906,7 @@ function activate_2(arg563) {
                   ? "单根铝型材 PDF 已导出"
                   : "已取消导出",
               "metal-dxf": async (arg592) =>
-                (await chunk_skayzlzd_z(
+                (await machiningPlan_z(
                   arg563,
                   local903,
                   arg592.row,
@@ -6920,7 +6920,7 @@ function activate_2(arg563) {
                   : "已取消导出",
               "metal-all-pdf": async () => {
                 fn98();
-                let local1022 = chunk_skayzlzd_t(local903, local931, {
+                let local1022 = machiningPlan_t(local903, local931, {
                   recipes: local904,
                 });
                 if (!local1022.entries.length)
@@ -6949,11 +6949,11 @@ function activate_2(arg563) {
                 let local1024 = fn101(
                   (local903.name || "工程") + "-全部铝型材加工图.pdf",
                 );
-                return (await chunk_225qgur3_e(local903, {
+                return (await reportAccess_e(local903, {
                   format: "pdf",
                   name: local1024,
                   generate: () => ({
-                    html: chunk_skayzlzd_f(local1022.data),
+                    html: machiningPlan_f(local1022.data),
                   }),
                   legacy: (arg595) =>
                     window.desktop?.exportDrawingPdf?.(
@@ -6977,10 +6977,10 @@ function activate_2(arg563) {
                           boards: [],
                           pendingMaterials: [],
                         }
-                      : chunk_7iovthgn_d(local903),
+                      : panelGeometry_d(local903),
                   local1029 = local1028.boards,
                   local1030 = local1029.length
-                    ? await chunk_7iovthgn_c(
+                    ? await panelGeometry_c(
                         local1029,
                         local903.boardLayout?.settings || {},
                         window.desktop?.prepareBoardContours,
@@ -6999,7 +6999,7 @@ function activate_2(arg563) {
                   ),
                   local1032 = 0,
                   local1033 = 0;
-                return (await chunk_225qgur3_e(local903, {
+                return (await reportAccess_e(local903, {
                   kind: "selection",
                   formats: ["dxf"],
                   name: local1031,
@@ -7038,7 +7038,7 @@ function activate_2(arg563) {
                     local903,
                     arg597.member.id,
                   ),
-                  [local1036] = await chunk_7iovthgn_c(
+                  [local1036] = await panelGeometry_c(
                     [local1035],
                     local903.boardLayout?.settings || {},
                     window.desktop?.prepareBoardContours,
@@ -7053,11 +7053,11 @@ function activate_2(arg563) {
                       (local1037 ? "轮廓DXF-未含固定件孔" : "板件") +
                       ".dxf",
                   );
-                return (await chunk_225qgur3_e(local903, {
+                return (await reportAccess_e(local903, {
                   format: "dxf",
                   name: local1038,
                   generate: () => ({
-                    data: chunk_7iovthgn_j(local1036),
+                    data: panelGeometry_j(local1036),
                   }),
                   legacy: (arg598) =>
                     arg563.files.exportText(local1038, arg598.data),
@@ -7073,7 +7073,7 @@ function activate_2(arg563) {
                 for (let local1040 of arg599
                   ? [selectedProductionBoard_2(local903, arg599)]
                   : fn100()) {
-                  let local1041 = chunk_7iovthgn_b(
+                  let local1041 = panelGeometry_b(
                       local1040.materialId,
                       local1040.baseMaterialId,
                     ),
@@ -7101,7 +7101,7 @@ function activate_2(arg563) {
               },
               boardLayoutSingle: async (arg600, arg601) => {
                 fn98();
-                let local1043 = await chunk_7iovthgn_c(
+                let local1043 = await panelGeometry_c(
                   [selectedProductionBoard_2(local903, arg600)],
                   arg601,
                   window.desktop?.prepareBoardContours,
@@ -7109,7 +7109,7 @@ function activate_2(arg563) {
                 return (
                   fn98(),
                   {
-                    layout: await chunk_7iovthgn_e(
+                    layout: await panelGeometry_e(
                       local1043,
                       arg601,
                       window.desktop?.nestPreparedBoards,
@@ -7137,14 +7137,14 @@ function activate_2(arg563) {
                   local1046 = local1044.pendingMaterials,
                   local1047 = arg603 ? local903.boardLayout?.settings : null,
                   fn119 = (arg606) =>
-                    chunk_7iovthgn_c(
+                    panelGeometry_c(
                       local1045,
                       arg606,
                       window.desktop?.prepareBoardContours,
                     ),
                   local1048 = await fn119(local1047 || arg602);
                 if ((fn98(), arg603)) {
-                  let local1049 = chunk_7iovthgn_i(local903, local1048);
+                  let local1049 = panelGeometry_i(local903, local1048);
                   if (local1049.layout)
                     return {
                       ...local1049,
@@ -7155,7 +7155,7 @@ function activate_2(arg563) {
                       local1047 && (local1048 = await fn119(arg602)),
                       fn98(),
                       {
-                        layout: await chunk_7iovthgn_e(
+                        layout: await panelGeometry_e(
                           local1048,
                           arg602,
                           window.desktop?.nestPreparedBoards,
@@ -7173,7 +7173,7 @@ function activate_2(arg563) {
                     );
                 }
                 return {
-                  layout: await chunk_7iovthgn_e(
+                  layout: await panelGeometry_e(
                     local1048,
                     arg602,
                     window.desktop?.nestPreparedBoards,
@@ -7184,7 +7184,7 @@ function activate_2(arg563) {
               },
               boardMove: (arg609, arg610, arg611, arg612) => (
                 fn98(),
-                chunk_7iovthgn_g(arg609, arg610, arg611, arg612)
+                panelGeometry_g(arg609, arg610, arg611, arg612)
               ),
               "board-save": (arg613, arg614) => {
                 if (
@@ -7195,7 +7195,7 @@ function activate_2(arg563) {
                   throw Error("当前工程没有可保存的排版");
                 return (
                   arg563.document.transact("保存板材排版", (arg615) => {
-                    arg615.boardLayout = chunk_7iovthgn_h(arg615, arg614);
+                    arg615.boardLayout = panelGeometry_h(arg615, arg614);
                   }),
                   (local903 = arg563.document.read()),
                   (local906 = JSON.stringify(local903)),
@@ -7248,11 +7248,11 @@ function activate_2(arg563) {
                     (arg627) => arg627.board.missingFastenerHoles,
                   ),
                   local1052 = boardSheetDxfName_2(local1050);
-                return (await chunk_225qgur3_e(local903, {
+                return (await reportAccess_e(local903, {
                   format: "dxf",
                   name: local1052,
                   generate: () => ({
-                    data: chunk_7iovthgn_l(local1050),
+                    data: panelGeometry_l(local1050),
                   }),
                   legacy: (arg628) =>
                     arg563.files.exportText(local1052, arg628.data),
@@ -7273,7 +7273,7 @@ function activate_2(arg563) {
                 let local1053 = fn101(
                   (local903.name || "工程") + "-原片轮廓DXF",
                 );
-                return (await chunk_225qgur3_e(local903, {
+                return (await reportAccess_e(local903, {
                   kind: "selection",
                   formats: ["dxf"],
                   name: local1053,
@@ -7293,9 +7293,9 @@ function activate_2(arg563) {
               },
               camProfileRead: () =>
                 window.desktop?.readCamProfile?.() ?? Promise.resolve(null),
-              boardSettingsRead: () => chunk_54q5wqfl_a("board-cad"),
+              boardSettingsRead: () => toolParameters_a("board-cad"),
               boardSettingsWrite: (arg631) =>
-                chunk_54q5wqfl_b("board-cad", arg631),
+                toolParameters_b("board-cad", arg631),
               camProfileImport: () =>
                 window.desktop?.importCamProfile?.() ??
                 Promise.reject(Error("机床配置导入需要桌面工作台")),
@@ -7305,7 +7305,7 @@ function activate_2(arg563) {
                 let local1054 = await window.desktop?.readCamProfile?.();
                 if (!local1054?.hash)
                   throw Error("请先导入并确认机床配置 JSON");
-                let local1055 = chunk_7iovthgn_m(arg633);
+                let local1055 = panelGeometry_m(arg633);
                 if ((fn98(), !window.desktop?.exportBoardNc))
                   throw Error("木板 NC 导出需要桌面工作台");
                 let local1056 = await window.desktop.exportBoardNc({
@@ -7316,7 +7316,7 @@ function activate_2(arg563) {
                   basename: fn101(local903.name || "工程"),
                 });
                 return local1056?.paymentRequired
-                  ? (chunk_225qgur3_d(local903.licenseProjectId, local1056),
+                  ? (reportAccess_d(local903.licenseProjectId, local1056),
                     local1056.message || "导出失败")
                   : local1056?.canceled
                     ? "已取消导出"
@@ -7526,11 +7526,14 @@ function activate_2(arg563) {
             },
             fn106 = () => {
               try {
-                ((local931 = chunk_g27r63uj_b(local903, {
+                ((local931 = profileCatalog_b(local903, {
                   recipes: local904,
                   ...fn97(),
                 })),
-                  (local932 = chunk_4npyjapw_b(local931, local903.bomPurchase)),
+                  (local932 = machiningFeatures_b(
+                    local931,
+                    local903.bomPurchase,
+                  )),
                   (local950.hidden = !local905),
                   (local946.hidden = local905));
                 for (let local1080 of local947) local1080.hidden = !local905;
@@ -7591,9 +7594,9 @@ function activate_2(arg563) {
                   local1079 = local911.open ? fn102() : {};
                 if (
                   ((local927.innerHTML =
-                    value5 + chunk_skayzlzd_q(local932, local1079)),
+                    value5 + machiningPlan_q(local932, local1079)),
                   fn105(),
-                  (local928.innerHTML = chunk_skayzlzd_h(local931)),
+                  (local928.innerHTML = machiningPlan_h(local931)),
                   local933 && local933.update(local931),
                   (local929.textContent = local932.purchaseIssues.join("；")),
                   !local911.open)
@@ -7622,7 +7625,7 @@ function activate_2(arg563) {
                                 : " list-geometry")),
                               (local1096.src = local1094),
                               (local1096.alt =
-                                chunk_skayzlzd_m(arg639).shortName),
+                                machiningPlan_m(arg639).shortName),
                               local1095.replaceWith(local1096));
                           });
                         } catch (local1097) {
@@ -7751,7 +7754,7 @@ function activate_2(arg563) {
                       : {
                           sourceKey: local1112.sourceKey,
                           sourceSignature: local1112.sourceSignature,
-                          name: chunk_skayzlzd_m(local1112).shortName,
+                          name: machiningPlan_m(local1112).shortName,
                           spec: "",
                           quantity: local1112.quantity,
                           unit: local1112.unit,
@@ -7851,7 +7854,7 @@ function activate_2(arg563) {
                         : {
                             sourceKey: local1128.sourceKey,
                             sourceSignature: local1128.sourceSignature,
-                            name: chunk_skayzlzd_m(local1128).shortName,
+                            name: machiningPlan_m(local1128).shortName,
                             spec: "",
                             quantity: local1128.quantity,
                             unit: local1128.unit,
@@ -7886,7 +7889,7 @@ function activate_2(arg563) {
                         ? {}
                         : local1125.overrides[local1133],
                     local1135 = {
-                      name: chunk_skayzlzd_m(local1132).shortName,
+                      name: machiningPlan_m(local1132).shortName,
                       spec: "",
                       quantity: local1132.quantity,
                       unit: local1132.unit,
@@ -8027,8 +8030,8 @@ function activate_2(arg563) {
               }
               if (!fn111()) return;
               try {
-                if (!(await chunk_225qgur3_b(arg563.document.read())))
-                  return chunk_225qgur3_c(
+                if (!(await reportAccess_b(arg563.document.read())))
+                  return reportAccess_c(
                     arg563,
                     local1149 === "manual" ? "安装步骤" : "安装示例",
                   );
@@ -8108,7 +8111,7 @@ function activate_2(arg563) {
               });
               if (local911.open) {
                 if (local1155?.paymentRequired) {
-                  chunk_225qgur3_d(
+                  reportAccess_d(
                     local903.licenseProjectId,
                     local1155,
                     local911.ownerDocument,
@@ -8156,7 +8159,7 @@ function activate_2(arg563) {
                       fn101(local932.meta.project || "物料清单") +
                       "-物料清单." +
                       (arg664 === "excel" ? "xlsx" : arg664),
-                    local1160 = await chunk_225qgur3_e(local903, {
+                    local1160 = await reportAccess_e(local903, {
                       kind: "bom",
                       format: arg664,
                       name: local1159,
@@ -8243,11 +8246,11 @@ function activate_2(arg563) {
             }),
             local901.close(),
             (local911.dataset.modal = "false"));
-          let local954 = chunk_ei7tsddx_a(local911, "清单与图纸", {
+          let local954 = reportStyles_a(local911, "清单与图纸", {
             compact: !local905,
           });
           (local911.show(),
-            local954 || (fn96 = chunk_t7glxwm6_a(local911, local913)),
+            local954 || (fn96 = dialogUtils_a(local911, local913)),
             !local905 &&
               window.desktop?.reportQuota &&
               window.desktop

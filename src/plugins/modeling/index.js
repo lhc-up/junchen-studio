@@ -1,94 +1,94 @@
 import {
-  a as chunk_ejpwhqki_a,
-  b as chunk_ejpwhqki_b,
-  c as chunk_ejpwhqki_c,
-  d as chunk_ejpwhqki_d,
-} from "../../chunks/chunk-EJPWHQKI.js";
+  a as geometryBake_a,
+  b as geometryBake_b,
+  c as geometryBake_c,
+  d as geometryBake_d,
+} from "../../modules/geometry-bake.js";
 import {
-  a as chunk_zhdft73s_a,
-  b as chunk_zhdft73s_b,
-} from "../../chunks/chunk-ZHDFT73S.js";
-import { e as chunk_225qgur3_e } from "../../chunks/chunk-225QGUR3.js";
+  a as projectIdentity_a,
+  b as projectIdentity_b,
+} from "../../modules/project-identity.js";
+import { e as reportAccess_e } from "../../modules/report-access.js";
 import {
-  a as chunk_54q5wqfl_a,
-  b as chunk_54q5wqfl_b,
-} from "../../chunks/chunk-54Q5WQFL.js";
+  a as toolParameters_a,
+  b as toolParameters_b,
+} from "../../modules/tool-parameters.js";
 import {
-  d as chunk_7iovthgn_d,
-  j as chunk_7iovthgn_j,
-} from "../../chunks/chunk-7IOVTHGN.js";
-import "../../chunks/chunk-T6ASGOGU.js";
+  d as panelGeometry_d,
+  j as panelGeometry_j,
+} from "../../modules/panel-geometry.js";
+import "../../modules/hardware-catalog.js";
 import {
-  j as chunk_4a5jx5gb_j,
-  k as chunk_4a5jx5gb_k,
-  l as chunk_4a5jx5gb_l,
-  n as chunk_4a5jx5gb_n,
-  p as chunk_4a5jx5gb_p,
-  q as chunk_4a5jx5gb_q,
-} from "../../chunks/chunk-4A5JX5GB.js";
-import "../../chunks/chunk-U5YWWNPE.js";
+  j as profilePlacement_j,
+  k as profilePlacement_k,
+  l as profilePlacement_l,
+  n as profilePlacement_n,
+  p as profilePlacement_p,
+  q as profilePlacement_q,
+} from "../../modules/profile-placement.js";
+import "../../modules/product-templates.js";
 import {
-  a as chunk_hsj6mcdx_a,
-  d as chunk_hsj6mcdx_d,
-} from "../../chunks/chunk-HSJ6MCDX.js";
+  a as polygonExtrusion_a,
+  d as polygonExtrusion_d,
+} from "../../modules/polygon-extrusion.js";
 import {
-  a as chunk_x7uxpp6e_a,
-  c as chunk_x7uxpp6e_c,
-  d as chunk_x7uxpp6e_d,
-} from "../../chunks/chunk-X7UXPP6E.js";
-import "../../chunks/chunk-XYOAIZ5Y.js";
-import { e as chunk_ttipqkqa_e } from "../../chunks/chunk-TTIPQKQA.js";
-import { m as chunk_xmh4n5lu_m } from "../../chunks/chunk-XMH4N5LU.js";
-import "../../chunks/chunk-EI7TSDDX.js";
-import "../../chunks/chunk-T7GLXWM6.js";
-import "../../chunks/chunk-ENMU4R2S.js";
-import "../../chunks/chunk-YKXVRXEW.js";
+  a as contourGeometry_a,
+  c as contourGeometry_c,
+  d as contourGeometry_d,
+} from "../../modules/contour-geometry.js";
+import "../../modules/clone-utils.js";
+import { e as dimensionGeometry_e } from "../../modules/dimension-geometry.js";
+import { m as appLogger_m } from "../../modules/app-logger.js";
+import "../../modules/report-styles.js";
+import "../../modules/dialog-utils.js";
+import "../../modules/profile-clearance.js";
+import "../../modules/profile-section.js";
 import {
-  Cb as chunk_womnmx6q_Cb,
-  Eb as chunk_womnmx6q_Eb,
-  Fb as chunk_womnmx6q_Fb,
-  Gb as chunk_womnmx6q_Gb,
-  Ib as chunk_womnmx6q_Ib,
-  P as chunk_womnmx6q_P,
-  Wb as chunk_womnmx6q_Wb,
-  fb as chunk_womnmx6q_fb,
-  sb as chunk_womnmx6q_sb,
-  tb as chunk_womnmx6q_tb,
-  vb as chunk_womnmx6q_vb,
-  xb as chunk_womnmx6q_xb,
-  yb as chunk_womnmx6q_yb,
-} from "../../chunks/chunk-WOMNMX6Q.js";
+  Cb as geometryCore_Cb,
+  Eb as geometryCore_Eb,
+  Fb as geometryCore_Fb,
+  Gb as geometryCore_Gb,
+  Ib as geometryCore_Ib,
+  P as geometryCore_P,
+  Wb as geometryCore_Wb,
+  fb as geometryCore_fb,
+  sb as geometryCore_sb,
+  tb as geometryCore_tb,
+  vb as geometryCore_vb,
+  xb as geometryCore_xb,
+  yb as geometryCore_yb,
+} from "../../modules/geometry-core.js";
 import {
-  a as chunk_efcivh6j_a,
-  c as chunk_efcivh6j_c,
-} from "../../chunks/chunk-EFCIVH6J.js";
+  a as numberValidation_a,
+  c as numberValidation_c,
+} from "../../modules/number-validation.js";
 import {
-  a as chunk_gish4tra_a,
-  f as chunk_gish4tra_f,
-  g as chunk_gish4tra_g,
-  h as chunk_gish4tra_h,
-  i as chunk_gish4tra_i,
-  j as chunk_gish4tra_j,
-  k as chunk_gish4tra_k,
-  l as chunk_gish4tra_l,
-  m as chunk_gish4tra_m,
-  n as chunk_gish4tra_n,
-  p as chunk_gish4tra_p,
-  q as chunk_gish4tra_q,
-  r as chunk_gish4tra_r,
-  s as chunk_gish4tra_s,
-  u as chunk_gish4tra_u,
-  v as chunk_gish4tra_v,
-  w as chunk_gish4tra_w,
-} from "../../chunks/chunk-GISH4TRA.js";
+  a as materialCatalog_a,
+  f as materialCatalog_f,
+  g as materialCatalog_g,
+  h as materialCatalog_h,
+  i as materialCatalog_i,
+  j as materialCatalog_j,
+  k as materialCatalog_k,
+  l as materialCatalog_l,
+  m as materialCatalog_m,
+  n as materialCatalog_n,
+  p as materialCatalog_p,
+  q as materialCatalog_q,
+  r as materialCatalog_r,
+  s as materialCatalog_s,
+  u as materialCatalog_u,
+  v as materialCatalog_v,
+  w as materialCatalog_w,
+} from "../../modules/material-catalog.js";
 import {
-  a as chunk_fdz32dbg_a,
-  b as chunk_fdz32dbg_b,
-  c as chunk_fdz32dbg_c,
-  d as chunk_fdz32dbg_d,
-} from "../../chunks/chunk-FDZ32DBG.js";
-import { e as chunk_kmemmadf_e } from "../../chunks/chunk-KMEMMADF.js";
-import "../../chunks/chunk-IKMDM3HU.js";
+  a as modelTransforms_a,
+  b as modelTransforms_b,
+  c as modelTransforms_c,
+  d as modelTransforms_d,
+} from "../../modules/model-transforms.js";
+import { e as materialAssets_e } from "../../modules/material-assets.js";
+import "../../modules/internal-export-helper.js";
 import * as THREE_2 from "three";
 import * as THREE_3 from "three";
 function fn1(arg1, arg2) {
@@ -103,7 +103,7 @@ function fn1(arg1, arg2) {
           arg4.groupId === local1.groupId,
       )
       .map((arg5) => {
-        let local8 = chunk_fdz32dbg_a(arg5, arg1),
+        let local8 = modelTransforms_a(arg5, arg1),
           local9 = (
             arg5.type === "line" ? [[0, 0, 0], arg5.end] : arg5.points
           ).map((arg6) => new THREE_3.Vector3(...arg6).applyMatrix4(local8));
@@ -159,8 +159,8 @@ function fn1(arg1, arg2) {
   let local6 = [local3, ...local5],
     local7 = local6.flatMap((arg16) => arg16.points.slice(0, -1));
   try {
-    let local13 = chunk_womnmx6q_Wb("face", {
-      ...chunk_x7uxpp6e_a(local7),
+    let local13 = geometryCore_Wb("face", {
+      ...contourGeometry_a(local7),
       name: "闭合边界面",
       groupId: local1.groupId,
     });
@@ -198,7 +198,7 @@ function fn3(arg20, arg21) {
   );
 }
 function fn4(arg22, arg23, arg24) {
-  return chunk_womnmx6q_Wb("curve", {
+  return geometryCore_Wb("curve", {
     name: "圆弧",
     points: arg23.map((arg25) => [...arg25, 0]),
     position: arg24.origin.toArray(),
@@ -305,7 +305,7 @@ function fn6(arg30, { mode: arg31 = "arc.center" } = {}) {
           local29 > 0 ? local29 - 2 * Math.PI : local29,
         );
       }
-      local26 = chunk_gish4tra_f(
+      local26 = materialCatalog_f(
         local17[0],
         local17[1],
         arg38,
@@ -314,7 +314,7 @@ function fn6(arg30, { mode: arg31 = "arc.center" } = {}) {
       );
     } else {
       if (arg31 === "arc.three")
-        local26 = chunk_gish4tra_g(local17[0], local17[1], arg38, local20);
+        local26 = materialCatalog_g(local17[0], local17[1], arg38, local20);
       else {
         let local30 = local17[0],
           local31 = local17[1],
@@ -325,12 +325,12 @@ function fn6(arg30, { mode: arg31 = "arc.center" } = {}) {
             ((arg38[0] - (local30[0] + local31[0]) / 2) * -local33 +
               (arg38[1] - (local30[1] + local31[1]) / 2) * local32) /
               Math.hypot(local32, local33);
-        local26 = chunk_gish4tra_h(local30, local31, local34, local20);
+        local26 = materialCatalog_h(local30, local31, local34, local20);
       }
     }
     if (arg31 === "arc.sector")
-      return chunk_womnmx6q_Wb("face", {
-        ...chunk_x7uxpp6e_a([fn52(local17[0]), ...local26.points.map(fn52)]),
+      return geometryCore_Wb("face", {
+        ...contourGeometry_a([fn52(local17[0]), ...local26.points.map(fn52)]),
         name: "扇形面",
         groupId: arg30.editingGroup,
       });
@@ -429,7 +429,7 @@ function fn7(arg41, { mode: arg42 = "polygon" } = {}) {
   function fn56(arg47, arg48) {
     let local44;
     if (arg42 === "polygon")
-      local44 = chunk_gish4tra_i(
+      local44 = materialCatalog_i(
         [0, 0],
         arg48 ?? Math.hypot(...arg47),
         local38,
@@ -444,10 +444,10 @@ function fn7(arg41, { mode: arg42 = "polygon" } = {}) {
           ((arg47[0] - local46[0]) * -local48 +
             (arg47[1] - local46[1]) * local47) /
             Math.hypot(local47, local48);
-      local44 = chunk_gish4tra_j(local45, local46, local49);
+      local44 = materialCatalog_j(local45, local46, local49);
     }
-    return chunk_womnmx6q_Wb("face", {
-      ...chunk_x7uxpp6e_a(
+    return geometryCore_Wb("face", {
+      ...contourGeometry_a(
         local44.map((arg49) =>
           fn2([...arg49, 0])
             .applyQuaternion(local36.q)
@@ -535,12 +535,12 @@ function fn8(arg51) {
     };
   function fn58(arg56) {
     return arg56
-      ? chunk_womnmx6q_Wb("face", {
-          ...chunk_x7uxpp6e_a(local51),
+      ? geometryCore_Wb("face", {
+          ...contourGeometry_a(local51),
           name: "手绘轮廓面",
           groupId: arg51.editingGroup,
         })
-      : chunk_womnmx6q_Wb("curve", {
+      : geometryCore_Wb("curve", {
           name: "手绘线",
           points: local51.map((arg57) =>
             arg57
@@ -591,7 +591,7 @@ function fn9(arg58) {
             (local62 = arg59.point
               .clone()
               .applyMatrix4(
-                chunk_fdz32dbg_a(local66, arg58.doc.state).invert(),
+                modelTransforms_a(local66, arg58.doc.state).invert(),
               )));
           let local67 = local66.scale || [1, 1, 1],
             local68 = local66.polygon.map((arg61) => [
@@ -646,7 +646,7 @@ function fn9(arg58) {
         if (!local61) return;
         let local75 = arg69.point
             .clone()
-            .applyMatrix4(chunk_fdz32dbg_a(local61, arg58.doc.state).invert()),
+            .applyMatrix4(modelTransforms_a(local61, arg58.doc.state).invert()),
           local76 = local61.scale || [1, 1, 1],
           local77 = local64.b[0] - local64.a[0],
           local78 = local64.b[1] - local64.a[1];
@@ -678,7 +678,7 @@ function fn9(arg58) {
     if (!local61 || !Number.isFinite(arg71))
       throw Error("请先选择平面并输入偏移距离");
     let local82 = local61.scale || [1, 1, 1],
-      local83 = chunk_gish4tra_k(
+      local83 = materialCatalog_k(
         local61.polygon.map((arg72) => [
           arg72[0] * local82[0],
           arg72[1] * local82[1],
@@ -788,7 +788,7 @@ async function fn10(
         .toArray();
     } else {
       if (local103) {
-        let local105 = chunk_fdz32dbg_a(local99, local91),
+        let local105 = modelTransforms_a(local99, local91),
           local106 = new THREE_5.Vector3()
             .setFromMatrixColumn(local105, 0)
             .applyMatrix3(new THREE_5.Matrix3().setFromMatrix4(arg82)),
@@ -807,24 +807,24 @@ async function fn10(
         )
           throw Error("标准型材仅能沿自身长度轴缩放；请先创建自定义组件");
         if (arg82.determinant() < 0)
-          ((local100 = chunk_fdz32dbg_d(local99, arg82)), (local102 = true));
+          ((local100 = modelTransforms_d(local99, arg82)), (local102 = true));
         else {
-          let local109 = chunk_fdz32dbg_b(arg82.clone().multiply(local105));
+          let local109 = modelTransforms_b(arg82.clone().multiply(local105));
           if (!local109) throw Error("标准型材不能剪切");
           ((local100.position = local109.position),
             (local100.quaternion = local109.quaternion));
         }
-        ((local100.length = chunk_efcivh6j_c(local108.length(), {
+        ((local100.length = numberValidation_c(local108.length(), {
           max: local91.definitions[local99.componentId].maxLength || 1000000,
         })),
           delete local100.scale);
       } else {
-        let local110 = chunk_fdz32dbg_b(
-          arg82.clone().multiply(chunk_fdz32dbg_a(local99, local91)),
+        let local110 = modelTransforms_b(
+          arg82.clone().multiply(modelTransforms_a(local99, local91)),
         );
         if (local110) Object.assign(local100, local110);
         else {
-          let local111 = await chunk_ejpwhqki_a(
+          let local111 = await geometryBake_a(
             arg80,
             [local99],
             local91,
@@ -904,14 +904,14 @@ async function fn10(
                   : local115.id),
             )?.endpoints?.[local115.endpoints.indexOf(local116)] || local116;
           if (local117.baked) {
-            let local119 = chunk_ttipqkqa_e(
+            let local119 = dimensionGeometry_e(
               local118,
               local91,
             ).point.applyMatrix4(arg82);
             local116.ref = {
               entityId: local117.out.id,
               local: local119
-                .applyMatrix4(chunk_fdz32dbg_a(local117.out, arg92).invert())
+                .applyMatrix4(modelTransforms_a(local117.out, arg92).invert())
                 .toArray(),
             };
           } else
@@ -930,7 +930,7 @@ async function fn10(
 import * as THREE_6 from "three";
 function fn11(arg99, arg100) {
   return arg99.type === "face"
-    ? chunk_hsj6mcdx_a(arg99)
+    ? polygonExtrusion_a(arg99)
     : arg99.type === "line"
       ? [
           {
@@ -961,7 +961,7 @@ function fn12(arg103, arg104, arg105, arg106 = 10) {
       continue;
     let local125 = fn11(local124, local120);
     if (!local125.length) continue;
-    let local126 = chunk_fdz32dbg_a(local124, local120);
+    let local126 = modelTransforms_a(local124, local120);
     for (let local127 of local125) {
       let local128 = new THREE_6.Vector3(...local127.a).applyMatrix4(local126),
         local129 = new THREE_6.Vector3(...local127.b).applyMatrix4(local126),
@@ -1060,7 +1060,7 @@ function fn14(arg109, arg110) {
         local139.add(local143.id));
       for (let local152 of local149)
         arg109.entities.push(
-          chunk_womnmx6q_Wb("curve", {
+          geometryCore_Wb("curve", {
             ...structuredClone(local143),
             id: crypto.randomUUID(),
             points: local152,
@@ -1069,9 +1069,9 @@ function fn14(arg109, arg110) {
       continue;
     }
     if (local143.type !== "face") continue;
-    let local144 = chunk_fdz32dbg_a(local143, arg109),
+    let local144 = modelTransforms_a(local143, arg109),
       fn64 = (arg112) => new THREE_6.Vector3(...arg112).applyMatrix4(local144),
-      local145 = chunk_hsj6mcdx_a(local143).filter((arg113) =>
+      local145 = polygonExtrusion_a(local143).filter((arg113) =>
         local142.edgeIds.has(arg113.id),
       ),
       local146 = local145[0];
@@ -1086,7 +1086,7 @@ function fn14(arg109, arg110) {
         arg114.groupId === local143.groupId &&
         !local139.has(arg114.id),
     )) {
-      let local154 = chunk_fdz32dbg_a(local153, arg109);
+      let local154 = modelTransforms_a(local153, arg109);
       for (
         let local155 = 0;
         local155 < (local153.holes || []).length;
@@ -1109,7 +1109,7 @@ function fn14(arg109, arg110) {
                   fn13(
                     arg118,
                     new THREE_6.Vector3(...arg117, 0).applyMatrix4(
-                      chunk_fdz32dbg_a(arg116, arg109),
+                      modelTransforms_a(arg116, arg109),
                     ),
                   ),
                 ),
@@ -1133,7 +1133,7 @@ function fn14(arg109, arg110) {
           local161 = (local157.holes || []).map((arg121) =>
             arg121.map((arg122) => {
               let local162 = new THREE_6.Vector3(...arg122, 0)
-                .applyMatrix4(chunk_fdz32dbg_a(local157, arg109))
+                .applyMatrix4(modelTransforms_a(local157, arg109))
                 .applyMatrix4(local160);
               return [local162.x, local162.y];
             }),
@@ -1147,16 +1147,16 @@ function fn14(arg109, arg110) {
     }
     if (!local147) {
       if ((local139.add(local143.id), Math.abs(local143.depth) > 1e-8)) {
-        for (let local163 of chunk_hsj6mcdx_d(local143, arg109))
+        for (let local163 of polygonExtrusion_d(local143, arg109))
           local145.some((arg123) => arg123.surfaces.includes(local163.id)) ||
             arg109.entities.push(local163.entity);
       } else {
-        for (let local164 of chunk_hsj6mcdx_a(local143))
+        for (let local164 of polygonExtrusion_a(local143))
           if (!local142.edgeIds.has(local164.id)) {
             let local165 = fn64(local164.a),
               local166 = fn64(local164.b);
             arg109.entities.push(
-              chunk_womnmx6q_Wb("line", {
+              geometryCore_Wb("line", {
                 name: "保留轮廓边",
                 position: local165.toArray(),
                 end: local166.sub(local165).toArray(),
@@ -1169,7 +1169,7 @@ function fn14(arg109, arg110) {
     }
   }
   return (
-    chunk_womnmx6q_fb(arg109, local139),
+    geometryCore_fb(arg109, local139),
     (arg109.entities = arg109.entities.filter(
       (arg124) =>
         !local139.has(arg124.id) &&
@@ -1381,7 +1381,7 @@ function fn16(arg129, arg130 = null, arg131 = null) {
       local215 = arg129.doc.state.definitions?.[local214.componentId];
     if (!(local215?.kind !== "profile" || !Number.isFinite(local214.length))) {
       for (let local216 of [0, 1])
-        for (let local217 of chunk_womnmx6q_P(local214, local215, local216)) {
+        for (let local217 of geometryCore_P(local214, local215, local216)) {
           let local218 = local167.project(local217);
           fn67(
             local217,
@@ -1837,7 +1837,7 @@ function fn20(arg156) {
         )
       )
         throw Error("倍率不能为零");
-      let local289 = chunk_fdz32dbg_c(local259, arg172, local260);
+      let local289 = modelTransforms_c(local259, arg172, local260);
       arg156.viewport.clearPreview();
       for (let local290 of local255) {
         let local291;
@@ -1889,7 +1889,7 @@ function fn20(arg156) {
         (await fn10(
           arg156,
           local255.map((arg177) => arg177.id),
-          chunk_fdz32dbg_c(local259, arg176, local260),
+          modelTransforms_c(local259, arg176, local260),
           {
             label: "缩放对象",
             guard: () => !local264,
@@ -1980,7 +1980,7 @@ function fn21(arg178) {
       try {
         let local306 = [1, 1, 1];
         ((local306[local296] = -1),
-          await fn10(arg178, local294, chunk_fdz32dbg_c(local295, local306), {
+          await fn10(arg178, local294, modelTransforms_c(local295, local306), {
             copy: arg185,
             label: arg185 ? "镜像复制" : "翻转对象",
           }),
@@ -2303,7 +2303,7 @@ function fn22(arg186) {
             local339,
           );
         if (local309 === "measure") {
-          let local341 = chunk_womnmx6q_Wb("guide", {
+          let local341 = geometryCore_Wb("guide", {
             name: "参考点",
             position: local340.toArray(),
             direction: null,
@@ -2341,7 +2341,7 @@ function fn22(arg186) {
         ),
         fn74(true));
     else {
-      let local342 = chunk_womnmx6q_Wb("guide", {
+      let local342 = geometryCore_Wb("guide", {
         name: local309 === "point" ? "参考点" : "平行参考线",
         position: arg196.toArray(),
         direction: local309 === "point" ? null : local310.toArray(),
@@ -2412,7 +2412,7 @@ function fn23(arg198) {
         else {
           let local355 = local344.object.material;
           ((local352 = "sample-" + crypto.randomUUID()),
-            (arg198.materials.pendingMaterial = chunk_kmemmadf_e({
+            (arg198.materials.pendingMaterial = materialAssets_e({
               id: local352,
               name: "吸取的对象颜色",
               color: "#" + local355.color.getHexString(),
@@ -2550,22 +2550,22 @@ async function fn26(arg216, arg217) {
     masterRing: local375,
   } = fn25(arg216, arg217);
   if (local374) {
-    let local378 = chunk_4a5jx5gb_k(local374.boardSurface);
+    let local378 = profilePlacement_k(local374.boardSurface);
     ((local378.userCutouts = [...(local378.userCutouts || []), local375]),
       (local378.pieceFasteners = structuredClone(
         local374.boardSurface.pieceFasteners,
       )));
-    let local379 = chunk_womnmx6q_Ib(
+    let local379 = geometryCore_Ib(
       arg216,
       local374.boardSurface.frame,
       local378,
       {
-        existing: chunk_gish4tra_u(local374),
+        existing: materialCatalog_u(local374),
       },
     );
     return {
       faces: (
-        await chunk_gish4tra_w(local379, {
+        await materialCatalog_w(local379, {
           previous: arg216.entities.filter(
             (arg218) =>
               arg218.id === local374.id ||
@@ -2591,7 +2591,7 @@ async function fn26(arg216, arg217) {
             depth: local373.size[2],
           }
         : local373,
-    local377 = await chunk_gish4tra_v(local376, local375);
+    local377 = await materialCatalog_v(local376, local375);
   return (
     delete local377.size,
     {
@@ -2621,24 +2621,24 @@ async function fn27(arg219, arg220) {
         throw Error("板件子面编辑已取消");
     };
   if (local382) {
-    let local385 = chunk_4a5jx5gb_k({
+    let local385 = profilePlacement_k({
       ...local382.boardSurface,
-      autoFasteners: chunk_womnmx6q_vb(local380, local382, local381),
+      autoFasteners: geometryCore_vb(local380, local382, local381),
     });
     local385.userCutouts = [...(local385.userCutouts || []), local383];
-    let local386 = await chunk_4a5jx5gb_p(
+    let local386 = await profilePlacement_p(
       arg219,
       local382.boardSurface.frame,
       local385,
       {
         existing: local382,
-        selectedPartKey: chunk_gish4tra_s(local381, local382),
+        selectedPartKey: materialCatalog_s(local381, local382),
       },
     );
     return (
       fn81(),
       {
-        boardId: chunk_4a5jx5gb_q(arg219, local386, {
+        boardId: profilePlacement_q(arg219, local386, {
           existing: local382,
         }),
         faces: local386.faces,
@@ -2697,7 +2697,7 @@ function fn30(arg226, arg227, arg228 = null) {
             [0, local392.size[1]],
           ]
         : local392.polygon,
-    local394 = chunk_fdz32dbg_a(local392, arg226.doc.state),
+    local394 = modelTransforms_a(local392, arg226.doc.state),
     local395 = local392.type === "panel" ? local392.size[2] : local392.depth,
     local396 = arg226.input.pointer,
     local397 = arg227.point.clone().applyMatrix4(local394.clone().invert()),
@@ -2754,9 +2754,9 @@ function fn30(arg226, arg227, arg228 = null) {
     : arg227;
 }
 function fn31(arg230, arg231, arg232) {
-  return chunk_womnmx6q_Wb("face", {
+  return geometryCore_Wb("face", {
     name: arg231,
-    ...chunk_x7uxpp6e_a(arg230),
+    ...contourGeometry_a(arg230),
     groupId: arg232.editingGroup,
   });
 }
@@ -2837,7 +2837,7 @@ function fn33(arg237, { mode: arg238 = "rectangle" } = {}) {
             let local422 = arg237.doc.state.entities.find(
                 (arg242) => arg242.id === arg237.editingBoardId,
               ),
-              local423 = chunk_fdz32dbg_a(local422, arg237.doc.state),
+              local423 = modelTransforms_a(local422, arg237.doc.state),
               local424 = arg241.point
                 .clone()
                 .applyMatrix4(local423.clone().invert()),
@@ -2894,8 +2894,8 @@ function fn33(arg237, { mode: arg238 = "rectangle" } = {}) {
           let local428 = arg237.doc.state.entities.find(
               (arg243) => arg243.id === arg237.editingBoardId,
             ),
-            local429 = chunk_fdz32dbg_a(local428, arg237.doc.state).invert(),
-            local430 = chunk_fdz32dbg_a(local421, arg237.doc.state),
+            local429 = modelTransforms_a(local428, arg237.doc.state).invert(),
+            local430 = modelTransforms_a(local421, arg237.doc.state),
             local431 = local421.polygon.map(([arg244, arg245]) => {
               let local432 = new THREE_8.Vector3(arg244, arg245, 0)
                 .applyMatrix4(local430)
@@ -2944,7 +2944,7 @@ function fn33(arg237, { mode: arg238 = "rectangle" } = {}) {
             .clone()
             .add(
               new THREE_8.Vector3(
-                chunk_ejpwhqki_c(local436[0]),
+                geometryBake_c(local436[0]),
                 0,
                 0,
               ).applyQuaternion(local412),
@@ -2956,8 +2956,8 @@ function fn33(arg237, { mode: arg238 = "rectangle" } = {}) {
             .clone()
             .add(
               new THREE_8.Vector3(
-                chunk_ejpwhqki_c(local437[0]),
-                chunk_ejpwhqki_c(local437[1]),
+                geometryBake_c(local437[0]),
+                geometryBake_c(local437[1]),
                 0,
               ).applyQuaternion(local412),
             );
@@ -3047,7 +3047,7 @@ function fn34(arg253) {
             (arg255) => arg255.id === arg253.editingBoardId,
           );
           if (!local450) throw Error("当前板件已删除");
-          let local451 = chunk_fdz32dbg_a(local450, arg253.doc.state),
+          let local451 = modelTransforms_a(local450, arg253.doc.state),
             local452 = arg254.point
               .clone()
               .applyMatrix4(local451.clone().invert()),
@@ -3111,7 +3111,7 @@ function fn34(arg253) {
           fn85();
           return;
         }
-        let local448 = chunk_womnmx6q_Wb("line", {
+        let local448 = geometryCore_Wb("line", {
             name: "轮廓线",
             position: local447.toArray(),
             end: arg254.point.clone().sub(local447).toArray(),
@@ -3168,7 +3168,7 @@ function fn34(arg253) {
         local446.up({
           point: local446.base
             .clone()
-            .addScaledVector(local454.normalize(), chunk_ejpwhqki_c(arg259)),
+            .addScaledVector(local454.normalize(), geometryBake_c(arg259)),
         });
       },
       cancel() {
@@ -3212,7 +3212,7 @@ function fn34(arg253) {
               [0, local456.size[1]],
             ]
           : local456.polygon,
-      local458 = chunk_fdz32dbg_a(local456, arg253.doc.state),
+      local458 = modelTransforms_a(local456, arg253.doc.state),
       local459 = local458.clone().invert(),
       fn88 = (arg262) => {
         let local462 = arg262.clone().applyMatrix4(local459);
@@ -3281,8 +3281,8 @@ function fn34(arg253) {
         (arg267) => arg267.id === arg253.editingBoardId,
       );
       if (!local471) throw Error("当前板件已删除");
-      let local472 = chunk_fdz32dbg_a(local471, arg253.doc.state).invert(),
-        local473 = chunk_fdz32dbg_a(local470, arg253.doc.state),
+      let local472 = modelTransforms_a(local471, arg253.doc.state).invert(),
+        local473 = modelTransforms_a(local470, arg253.doc.state),
         local474 = local470.polygon.map(([arg268, arg269]) => {
           let local475 = new THREE_8.Vector3(arg268, arg269, 0)
             .applyMatrix4(local473)
@@ -3332,7 +3332,7 @@ function fn35(arg272) {
     (!arg272.editingGroup || local485[0].groupId === arg272.editingGroup) &&
     (local476 = structuredClone(local485[0]));
   function fn89(arg274, arg275, arg276) {
-    let local487 = chunk_fdz32dbg_a(arg274, arg272.doc.state),
+    let local487 = modelTransforms_a(arg274, arg272.doc.state),
       local488 = local487.clone().invert(),
       local489 = arg275.clone().applyMatrix4(local488),
       local490 = new THREE_8.Vector3(0, 0, 1).applyNormalMatrix(
@@ -3348,7 +3348,7 @@ function fn35(arg272) {
         .clone()
         .applyNormalMatrix(new THREE_8.Matrix3().getNormalMatrix(local488)),
       local492 = arg274.polygon,
-      local493 = Math.sign(chunk_gish4tra_a(local492)),
+      local493 = Math.sign(materialCatalog_a(local492)),
       local494 = null;
     for (let local495 = 0; local495 < local492.length; local495++) {
       let local496 = local492[local495],
@@ -3387,7 +3387,7 @@ function fn35(arg272) {
     return local494;
   }
   function fn90(arg277) {
-    let local504 = chunk_fdz32dbg_a(local476, arg272.doc.state).invert(),
+    let local504 = modelTransforms_a(local476, arg272.doc.state).invert(),
       local505 = local477
         .clone()
         .multiplyScalar(arg277)
@@ -3401,11 +3401,11 @@ function fn35(arg272) {
           (arg280) =>
             (arg280.id === arg278.id ||
               arg280.boardSegment?.designId === arg278.id) &&
-            chunk_gish4tra_s(arg280, arg278) === local483,
+            materialCatalog_s(arg280, arg278) === local483,
         ) || arg278,
-      local508 = chunk_4a5jx5gb_k({
+      local508 = profilePlacement_k({
         ...local506,
-        autoFasteners: chunk_womnmx6q_vb(arg272.doc.state, arg278, local507),
+        autoFasteners: geometryCore_vb(arg272.doc.state, arg278, local507),
       }),
       [local509, local510] = local482.outward,
       local511 =
@@ -3501,12 +3501,12 @@ function fn35(arg272) {
                   }
                 : local522;
             ((local476 = structuredClone(local523)),
-              chunk_x7uxpp6e_c(local476, 0));
+              contourGeometry_c(local476, 0));
             let local524 = new THREE_8.Quaternion(...local476.quaternion),
               local525 = arg284.point
                 .clone()
                 .applyMatrix4(
-                  chunk_fdz32dbg_a(local476, arg272.doc.state).invert(),
+                  modelTransforms_a(local476, arg272.doc.state).invert(),
                 );
             if (
               ((local481 =
@@ -3530,10 +3530,10 @@ function fn35(arg272) {
               if (local522.boardSegment && !local526)
                 throw Error("板面设计已更改");
               ((local483 = local526
-                ? chunk_gish4tra_s(local522, local526)
+                ? materialCatalog_s(local522, local526)
                 : null),
                 local526 &&
-                  (local476 = structuredClone(chunk_gish4tra_u(local526))),
+                  (local476 = structuredClone(materialCatalog_u(local526))),
                 (local482 = fn89(
                   local476,
                   arg284.point,
@@ -3633,8 +3633,8 @@ function fn35(arg272) {
           try {
             if (
               ((local478 = local482
-                ? chunk_x7uxpp6e_d(local476, local482.index, fn90(local527))
-                : chunk_x7uxpp6e_c(local476, local527, local479)),
+                ? contourGeometry_d(local476, local482.index, fn90(local527))
+                : contourGeometry_c(local476, local527, local479)),
               arg272.viewport.previewEntities([local478], arg272.doc.state),
               local482)
             )
@@ -3654,9 +3654,7 @@ function fn35(arg272) {
       value(arg292) {
         if (!local476) throw Error("请先选中轮廓面或块体");
         return fn93(
-          local481
-            ? -Math.abs(chunk_ejpwhqki_d(arg292))
-            : chunk_ejpwhqki_d(arg292),
+          local481 ? -Math.abs(geometryBake_d(arg292)) : geometryBake_d(arg292),
         );
       },
       cancel() {
@@ -3697,8 +3695,8 @@ function fn35(arg272) {
       local546 = local481
         ? null
         : local482
-          ? chunk_x7uxpp6e_d(local476, local482.index, local545)
-          : chunk_x7uxpp6e_c(local476, arg296, local479),
+          ? contourGeometry_d(local476, local482.index, local545)
+          : contourGeometry_c(local476, arg296, local479),
       local547 = arg272.doc.state.entities.find(
         (arg297) => arg297.id === local476.id,
       );
@@ -3718,7 +3716,7 @@ function fn35(arg272) {
       } else {
         if (local482 && local547.boardSurface) {
           let local550 = fn91(local547, local545),
-            local551 = await chunk_4a5jx5gb_p(
+            local551 = await profilePlacement_p(
               arg272,
               local547.boardSurface.frame,
               local550,
@@ -3728,7 +3726,7 @@ function fn35(arg272) {
               },
             );
           if (arg272.input.tool !== local486) throw Error("推拉已取消");
-          chunk_4a5jx5gb_q(arg272, local551, {
+          profilePlacement_q(arg272, local551, {
             existing: local547,
           });
         } else {
@@ -3764,11 +3762,11 @@ function fn35(arg272) {
                     (arg304) => arg304.id === local547.boardSegment.designId,
                   );
               if (!local555) throw Error("板面设计已更改");
-              let local556 = chunk_gish4tra_u(local555),
-                local557 = chunk_x7uxpp6e_c(local556, arg296, local479),
-                local558 = chunk_4a5jx5gb_k({
+              let local556 = materialCatalog_u(local555),
+                local557 = contourGeometry_c(local556, arg296, local479),
+                local558 = profilePlacement_k({
                   ...local555.boardSurface,
-                  autoFasteners: chunk_womnmx6q_vb(
+                  autoFasteners: geometryCore_vb(
                     arg272.doc.state,
                     local555,
                     local547,
@@ -3778,13 +3776,13 @@ function fn35(arg272) {
                 ((local558.thickness = local557.depth), local558.thickness <= 0)
               )
                 throw Error("板厚须大于 0 mm");
-              let local559 = await chunk_4a5jx5gb_p(
+              let local559 = await profilePlacement_p(
                 arg272,
                 local555.boardSurface.frame,
                 local558,
                 {
                   existing: local555,
-                  selectedPartKey: chunk_gish4tra_s(local547, local555),
+                  selectedPartKey: materialCatalog_s(local547, local555),
                 },
               );
               if (arg272.input.tool !== local486) throw Error("推拉已取消");
@@ -3800,7 +3798,7 @@ function fn35(arg272) {
                 (local561.position = new THREE_8.Vector3(...local561.position)
                   .add(local560)
                   .toArray()),
-                chunk_4a5jx5gb_q(arg272, local559, {
+                profilePlacement_q(arg272, local559, {
                   existing: local555,
                 }));
             } else
@@ -3851,7 +3849,7 @@ var fn36 = (arg308) => String(Number(arg308.toFixed(12))),
     ),
   fn38 = (arg311, arg312) => arg311 + "\n" + arg312 + "\n";
 function fn39(arg313) {
-  let local564 = chunk_gish4tra_n(arg313.pegboard),
+  let local564 = materialCatalog_n(arg313.pegboard),
     local565 = local564.holeMode === "blind" ? "BLIND_HOLES" : "THROUGH_HOLES",
     local566 = [
       "0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n9\n$INSUNITS\n70\n4\n9\n$HANDSEED\n5\nFFFFFF\n0\nENDSEC\n0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n5\n1\n100\nAcDbSymbolTable\n70\n3\n",
@@ -3894,7 +3892,7 @@ function fn39(arg313) {
   ])
     local568 += fn38(10, fn36(local576)) + fn38(20, fn36(local577));
   fn96("LWPOLYLINE", "BOARD_OUTLINE", "AcDbPolyline", local568);
-  let local569 = chunk_gish4tra_l(local564),
+  let local569 = materialCatalog_l(local564),
     local570 = local564.version === 2,
     local571 = local564.holeShape === "slot";
   for (let {
@@ -3978,9 +3976,9 @@ function fn39(arg313) {
   );
 }
 function fn40(arg318) {
-  let local586 = chunk_gish4tra_n(arg318.pegboard),
+  let local586 = materialCatalog_n(arg318.pegboard),
     local587 = fn37(arg318.name || "洞洞板"),
-    local588 = chunk_gish4tra_l(local586),
+    local588 = materialCatalog_l(local586),
     local589 = local586.version === 2,
     local590 = local586.holeShape === "slot",
     local591 = local588.map(
@@ -4113,7 +4111,7 @@ function fn40(arg318) {
     " × " +
     fn36(local586.thickness) +
     " mm</div><div><strong>材料</strong>" +
-    fn37(chunk_gish4tra_r(local586.material)) +
+    fn37(materialCatalog_r(local586.material)) +
     "</div><div><strong>孔阵</strong>" +
     local586.countX +
     " × " +
@@ -4251,7 +4249,7 @@ var value6 = Object.freeze([
     holeDepth: 6,
   },
   value8 = "pegboard-dialog-v4",
-  value9 = chunk_efcivh6j_a;
+  value9 = numberValidation_a;
 function fn41(arg331, arg332, arg333, arg334) {
   let local605 = Math.max(0, arg331 - 2 * arg332 - arg334);
   return Math.max(1, Math.floor(local605 / Math.max(1, arg333)) + 1);
@@ -4263,7 +4261,7 @@ async function fn42(
   { fixedBoard: arg338 = false, resolveTarget: arg339 = null } = {},
 ) {
   let local606 = arg335.viewport?.app?.doc,
-    local607 = chunk_zhdft73s_a(local606, value8) || {};
+    local607 = projectIdentity_a(local606, value8) || {};
   return new Promise((arg340) => {
     let local608 = arg339 ? arg339() : null,
       local609 = local608 ? !!local608.fixedBoard : arg338,
@@ -4284,27 +4282,27 @@ async function fn42(
       local617 = false,
       local618 = false,
       local619 = new AbortController(),
-      local620 = chunk_xmh4n5lu_m("div", {
+      local620 = appLogger_m("div", {
         class: "yj-dialog-fill",
         style:
           "display:flex;flex-direction:column;gap:10px;width:100%;box-sizing:border-box;font-family:var(--yj-font-sans,sans-serif);",
       }),
-      local621 = chunk_xmh4n5lu_m("div", {
+      local621 = appLogger_m("div", {
         style:
           "padding:7px 10px;border-radius:8px;background:var(--yj-accent-soft,#eff6ff);border:1px solid #bfdbfe;color:#1e40af;font-size:12px;",
         text: "已选中画布板件，将在原位开通孔；板件外形、厚度、材质、编号与配件保持原样。",
       });
     local621.hidden = !local609;
-    let local622 = chunk_xmh4n5lu_m("div", {
+    let local622 = appLogger_m("div", {
         class: "yj-fill-grid",
         style:
           "display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:14px;align-items:stretch;width:100%;box-sizing:border-box;",
       }),
-      local623 = chunk_xmh4n5lu_m("div", {
+      local623 = appLogger_m("div", {
         class: "yj-fill-col",
         style: "display:flex;flex-direction:column;gap:8px;min-width:0;",
       }),
-      local624 = chunk_xmh4n5lu_m("div", {
+      local624 = appLogger_m("div", {
         class: "yj-fill-stage",
         style:
           "border:1px solid var(--yj-border,#cbd5e1);border-radius:10px;background:#ffffff;padding:12px;display:flex;align-items:center;justify-content:center;min-height:320px;box-sizing:border-box;",
@@ -4315,51 +4313,51 @@ async function fn42(
       local625.setAttribute("aria-label", "实时孔阵 CAD 预览"),
       (local625.style.cssText = "width:100%;height:100%;display:block;"),
       local624.append(local625));
-    let local626 = chunk_xmh4n5lu_m("div", {
+    let local626 = appLogger_m("div", {
         style:
           "padding:8px 10px;border-radius:8px;background:var(--yj-bg-subtle,#f8fafc);border:1px solid var(--yj-border,#e2e8f0);font-size:12px;font-variant-numeric:tabular-nums;color:var(--yj-text-muted,#334155);line-height:1.5;flex-shrink:0;",
       }),
-      local627 = chunk_xmh4n5lu_m("p", {
+      local627 = appLogger_m("p", {
         class: "pegboard-status",
         style:
           "margin:0;font-size:12px;color:var(--yj-text-muted,#64748b);flex-shrink:0;",
       });
     local623.append(local624, local626, local627);
-    let local628 = chunk_xmh4n5lu_m("div", {
+    let local628 = appLogger_m("div", {
         class: "yj-fill-col",
         style:
           "display:flex;flex-direction:column;gap:10px;min-width:0;overflow-y:auto;overflow-x:hidden;padding-right:4px;box-sizing:border-box;",
       }),
       fn97 = (arg341, arg342, arg343 = "") => {
-        let local652 = chunk_xmh4n5lu_m("div", {
+        let local652 = appLogger_m("div", {
           style:
             "display:flex;align-items:center;justify-content:space-between;gap:8px;",
         });
         (local652.append(
-          chunk_xmh4n5lu_m(
+          appLogger_m(
             "div",
             {
               style:
                 "font-size:12px;font-weight:600;color:var(--yj-text,#0f172a);display:flex;align-items:center;gap:6px;",
             },
-            chunk_xmh4n5lu_m("span", {
+            appLogger_m("span", {
               style:
                 "width:3px;height:12px;border-radius:2px;background:var(--yj-accent,#1d6ce0);display:inline-block;",
             }),
-            chunk_xmh4n5lu_m("span", {
+            appLogger_m("span", {
               text: arg341,
             }),
           ),
         ),
           arg343 &&
             local652.append(
-              chunk_xmh4n5lu_m("span", {
+              appLogger_m("span", {
                 style:
                   "font-size:11px;padding:2px 7px;border-radius:999px;background:var(--yj-accent-soft,#eff6ff);color:var(--yj-accent,#1d6ce0);font-weight:600;",
                 text: arg343,
               }),
             ));
-        let local653 = chunk_xmh4n5lu_m("div", {
+        let local653 = appLogger_m("div", {
           style:
             "display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px solid var(--yj-border,#e2e8f0);border-radius:10px;background:var(--yj-bg-surface,#fff);box-sizing:border-box;",
         });
@@ -4372,7 +4370,7 @@ async function fn42(
         );
       },
       fn98 = (arg344, arg345, arg346 = "") => {
-        let local654 = chunk_xmh4n5lu_m("div", {
+        let local654 = appLogger_m("div", {
           style:
             "display:flex;align-items:center;border:1px solid var(--yj-border,#cbd5e1);border-radius:7px;background:var(--yj-bg-subtle,#f8fafc);overflow:hidden;",
         });
@@ -4382,19 +4380,19 @@ async function fn42(
           local654.append(arg345),
           arg346 &&
             local654.append(
-              chunk_xmh4n5lu_m("span", {
+              appLogger_m("span", {
                 style:
                   "padding:0 8px 0 2px;font-size:11px;color:var(--yj-text-muted,#64748b);flex-shrink:0;",
                 text: arg346,
               }),
             ),
-          chunk_xmh4n5lu_m(
+          appLogger_m(
             "label",
             {
               style:
                 "display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--yj-text-muted,#475569);min-width:0;",
             },
-            chunk_xmh4n5lu_m("span", {
+            appLogger_m("span", {
               text: arg344,
             }),
             local654,
@@ -4402,14 +4400,14 @@ async function fn42(
         );
       },
       fn99 = (arg347, arg348, arg349 = "0.5") =>
-        chunk_xmh4n5lu_m("input", {
+        appLogger_m("input", {
           type: "number",
           step: arg349,
           value: value9(arg348),
           "data-pegboard-field": arg347,
         }),
       fn100 = (arg350, arg351, arg352) =>
-        chunk_xmh4n5lu_m("input", {
+        appLogger_m("input", {
           type: "text",
           value: Array.isArray(arg351)
             ? arg351.join(",")
@@ -4454,7 +4452,7 @@ async function fn42(
         excludeRows: fn100("excludeRows", local612.excludeRows, "例如 1,3"),
         holeDepth: fn99("holeDepth", local612.holeDepth ?? 6),
       },
-      local630 = chunk_xmh4n5lu_m("div", {
+      local630 = appLogger_m("div", {
         style:
           "display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;",
       }),
@@ -4464,7 +4462,7 @@ async function fn42(
       ["metal", "金属洞洞板"],
       ["acrylic", "亚克力透明"],
     ]) {
-      let local657 = chunk_xmh4n5lu_m("button", {
+      let local657 = appLogger_m("button", {
         type: "button",
         text: local656,
         "data-pegboard-card": local655,
@@ -4485,13 +4483,13 @@ async function fn42(
         local631.set(local655, local657),
         local630.append(local657));
     }
-    let local632 = chunk_xmh4n5lu_m("div", {
+    let local632 = appLogger_m("div", {
       style:
         "display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;",
     });
     for (let local658 of value6)
       local632.append(
-        chunk_xmh4n5lu_m(
+        appLogger_m(
           "button",
           {
             type: "button",
@@ -4532,17 +4530,17 @@ async function fn42(
                 fn103());
             },
           },
-          chunk_xmh4n5lu_m("strong", {
+          appLogger_m("strong", {
             style: "color:var(--yj-text,#0f172a);",
             text: local658.title,
           }),
-          chunk_xmh4n5lu_m("span", {
+          appLogger_m("span", {
             style: "font-size:10.5px;color:var(--yj-text-muted,#64748b);",
             text: local658.desc,
           }),
         ),
       );
-    let local633 = chunk_xmh4n5lu_m("div", {
+    let local633 = appLogger_m("div", {
       style:
         "display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;",
     });
@@ -4551,17 +4549,17 @@ async function fn42(
       fn98("板高 H", local629.height, "mm"),
       fn98("板厚 T", local629.thickness, "mm"),
     );
-    let local634 = chunk_xmh4n5lu_m("div", {
+    let local634 = appLogger_m("div", {
         style:
           "display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;border-radius:7px;background:var(--yj-bg-subtle,#f1f5f9);border:1px solid var(--yj-border,#dbe3ee);",
       }),
-      local635 = chunk_xmh4n5lu_m("button", {
+      local635 = appLogger_m("button", {
         type: "button",
         text: "圆孔阵列",
         style:
           "padding:5px;font-size:11.5px;font-weight:600;border-radius:5px;border:none;cursor:pointer;",
       }),
-      local636 = chunk_xmh4n5lu_m("button", {
+      local636 = appLogger_m("button", {
         type: "button",
         text: "宜家跑道槽孔",
         style:
@@ -4574,24 +4572,24 @@ async function fn42(
         ((local614 = "slot"), fn103());
       }),
       local634.append(local635, local636));
-    let local637 = chunk_xmh4n5lu_m("div", {
+    let local637 = appLogger_m("div", {
         style:
           "display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;",
       }),
       local638 = fn98("孔径 / 槽宽", local629.holeDiameter, "mm"),
       local639 = fn98("跑道槽长", local629.slotLength, "mm"),
-      local640 = chunk_xmh4n5lu_m(
+      local640 = appLogger_m(
         "select",
         {
           "data-pegboard-field": "holeMode",
           style:
             "width:100%;padding:6px 8px;border:1px solid var(--yj-border,#cbd5e1);border-radius:7px;font-size:12px;background:var(--yj-bg-subtle,#f8fafc);",
         },
-        chunk_xmh4n5lu_m("option", {
+        appLogger_m("option", {
           value: "through",
           text: "通孔贯穿",
         }),
-        chunk_xmh4n5lu_m("option", {
+        appLogger_m("option", {
           value: "blind",
           text: "盲孔",
         }),
@@ -4601,20 +4599,20 @@ async function fn42(
     local637.append(
       local638,
       local639,
-      chunk_xmh4n5lu_m(
+      appLogger_m(
         "label",
         {
           style:
             "display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--yj-text-muted,#475569);",
         },
-        chunk_xmh4n5lu_m("span", {
+        appLogger_m("span", {
           text: "孔型",
         }),
         local640,
       ),
       local641,
     );
-    let local642 = chunk_xmh4n5lu_m("div", {
+    let local642 = appLogger_m("div", {
       style:
         "display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;",
     });
@@ -4629,7 +4627,7 @@ async function fn42(
       fn98("排除列（X- 到 X+）", local629.excludeCols, ""),
       fn98("排除行（Y- 到 Y+）", local629.excludeRows, ""),
     );
-    let local643 = chunk_xmh4n5lu_m("button", {
+    let local643 = appLogger_m("button", {
         type: "button",
         text: "按当前孔距自动填满板面",
         style:
@@ -4658,7 +4656,7 @@ async function fn42(
             fn103());
         },
       }),
-      local644 = chunk_xmh4n5lu_m("input", {
+      local644 = appLogger_m("input", {
         type: "checkbox",
         style:
           "width:16px;height:16px;accent-color:var(--yj-accent,#1d6ce0);cursor:pointer;",
@@ -4667,22 +4665,22 @@ async function fn42(
       (local644.onchange = () => {
         ((local615 = local644.checked), fn103());
       }));
-    let local645 = chunk_xmh4n5lu_m(
+    let local645 = appLogger_m(
       "label",
       {
         style:
           "display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:8px;background:var(--yj-accent-soft,#eff6ff);border:1px solid #bfdbfe;cursor:pointer;",
       },
-      chunk_xmh4n5lu_m(
+      appLogger_m(
         "div",
         {
           style: "display:flex;flex-direction:column;gap:2px;",
         },
-        chunk_xmh4n5lu_m("strong", {
+        appLogger_m("strong", {
           style: "font-size:12px;color:#1e3a8a;",
           text: "阵列自动居中",
         }),
-        chunk_xmh4n5lu_m("small", {
+        appLogger_m("small", {
           style: "font-size:11px;color:#475569;",
           text: "关闭后从左下角边缘净距起排，配合局部 X/Y 自由定位",
         }),
@@ -4695,7 +4693,7 @@ async function fn42(
       fn97("数量、间距与位置", [local642, local643, local645], "最多 2500 个"),
     ),
       local622.append(local623, local628));
-    let local646 = chunk_xmh4n5lu_m("button", {
+    let local646 = appLogger_m("button", {
         type: "button",
         "data-pegboard-clear": "",
         text: "清除洞洞",
@@ -4723,7 +4721,7 @@ async function fn42(
           }
         },
       }),
-      local647 = chunk_xmh4n5lu_m("button", {
+      local647 = appLogger_m("button", {
         type: "button",
         class: "primary",
         "data-pegboard-generate": "",
@@ -4736,7 +4734,7 @@ async function fn42(
       local620.append(
         local621,
         local622,
-        chunk_xmh4n5lu_m(
+        appLogger_m(
           "div",
           {
             class: "pegboard-actions dialog-buttons",
@@ -4755,7 +4753,7 @@ async function fn42(
       ),
       local649 = local648.querySelector("header > span"),
       fn101 = () =>
-        chunk_gish4tra_n({
+        materialCatalog_n({
           version: 4,
           gridMode: "explicit",
           material: local613,
@@ -4764,17 +4762,17 @@ async function fn42(
           holeMode: local640.value,
           width: local609
             ? local610.width
-            : chunk_efcivh6j_c(local629.width.value),
+            : numberValidation_c(local629.width.value),
           height: local609
             ? local610.height
-            : chunk_efcivh6j_c(local629.height.value),
+            : numberValidation_c(local629.height.value),
           thickness: local609
             ? local610.thickness
-            : chunk_efcivh6j_c(local629.thickness.value),
-          holeDiameter: chunk_efcivh6j_c(local629.holeDiameter.value),
+            : numberValidation_c(local629.thickness.value),
+          holeDiameter: numberValidation_c(local629.holeDiameter.value),
           ...(local614 === "slot"
             ? {
-                slotLength: chunk_efcivh6j_c(local629.slotLength.value),
+                slotLength: numberValidation_c(local629.slotLength.value),
               }
             : {}),
           countX: Math.trunc(Number(local629.countX.value)),
@@ -4783,8 +4781,8 @@ async function fn42(
             Math.round(
               Math.max(0, Number(local629.edgeMargin.value) || 0) * 2,
             ) / 2,
-          pitchX: chunk_efcivh6j_c(local629.pitchX.value),
-          pitchY: chunk_efcivh6j_c(local629.pitchY.value),
+          pitchX: numberValidation_c(local629.pitchX.value),
+          pitchY: numberValidation_c(local629.pitchY.value),
           offsetX: Math.round((Number(local629.offsetX.value) || 0) * 2) / 2,
           offsetY: Math.round((Number(local629.offsetY.value) || 0) * 2) / 2,
           excludeCols: local629.excludeCols.value,
@@ -4792,10 +4790,10 @@ async function fn42(
           autoCenter: local615,
           holeDepth: local609
             ? local610.thickness
-            : chunk_efcivh6j_c(local629.holeDepth.value),
+            : numberValidation_c(local629.holeDepth.value),
         }),
       fn102 = () => {
-        chunk_zhdft73s_b(local606, value8, {
+        projectIdentity_b(local606, value8, {
           material: local613,
           holeShape: local614,
           autoCenter: local615,
@@ -4856,7 +4854,7 @@ async function fn42(
             (local629.holeDepth.value = local629.thickness.value));
         try {
           let local675 = fn101(),
-            local676 = chunk_gish4tra_l(local675),
+            local676 = materialCatalog_l(local675),
             [local677, local678] = local676[0].center,
             local679 = {
               wood: "#f3e6d3",
@@ -5174,7 +5172,7 @@ var fn45 = (arg372) => new THREE_9.Vector3(...arg372);
 function fn46(arg373, arg374, arg375 = arg374.warnings) {
   if (arg375.length) return "；" + [...new Set(arg375)].join("；");
   if (arg374.length) return "";
-  if (chunk_womnmx6q_tb(arg373)) return "；板边直接入槽，无需连接件";
+  if (geometryCore_tb(arg373)) return "；板边直接入槽，无需连接件";
   let local702 = Object.values(arg373.boardSurface.pieceFasteners);
   return local702.every((arg376) => !arg376.enabled)
     ? "；自动配置未开启"
@@ -5236,31 +5234,31 @@ function fn48(arg383) {
   if (local713?.locked || local713?.hidden)
     throw Error("请先解除板材面的锁定或隐藏，再修改参数");
   let local714 = document.querySelector("#sidebar"),
-    local715 = chunk_xmh4n5lu_m(
+    local715 = appLogger_m(
       "section",
       {
         class: "dock board-surface-panel",
       },
-      chunk_xmh4n5lu_m("h2", {
+      appLogger_m("h2", {
         text: "板材面 · 添加模式",
       }),
     ),
-    local716 = chunk_xmh4n5lu_m("div", {
+    local716 = appLogger_m("div", {
       class: "board-surface-body",
     });
   (local715.append(local716),
     local714.prepend(local715),
     local714.classList.add("board-mode-active"));
-  let local717 = local713 ? chunk_gish4tra_s(local712, local713) : null,
+  let local717 = local713 ? materialCatalog_s(local712, local713) : null,
     local718 = local713
-      ? chunk_womnmx6q_vb(arg383.doc.state, local713, local712)
+      ? geometryCore_vb(arg383.doc.state, local713, local712)
       : null,
     local719 = {
       active: true,
       frame: local713?.boardSurface.frame || null,
       mode: local713?.boardSurface.mode || "slot",
       params: local713
-        ? chunk_4a5jx5gb_k({
+        ? profilePlacement_k({
             ...local713.boardSurface,
             autoFasteners: local718,
           })
@@ -5287,7 +5285,7 @@ function fn48(arg383) {
     },
     local720 = local713
       ? Promise.resolve(null)
-      : chunk_54q5wqfl_a("board-face"),
+      : toolParameters_a("board-face"),
     local721 = null,
     fn105 = () => {
       local719.active &&
@@ -5365,7 +5363,7 @@ function fn48(arg383) {
         return;
       }
       try {
-        let local727 = chunk_4a5jx5gb_l(
+        let local727 = profilePlacement_l(
           arg383,
           local719.frame,
           local719.params,
@@ -5379,7 +5377,7 @@ function fn48(arg383) {
           ? (local727.materialId = local719.materialId)
           : delete local727.materialId,
           (local727.productionRole = "board"));
-        let local728 = await chunk_gish4tra_w(local727);
+        let local728 = await materialCatalog_w(local727);
         if (local725 !== local719.token || !local719.active) return;
         let local729 =
           !local719.selectedPartKey ||
@@ -5387,7 +5385,7 @@ function fn48(arg383) {
             local719.selectedPartKey
           ];
         local729 &&
-          (local719.selectedPartKey = chunk_gish4tra_s(
+          (local719.selectedPartKey = materialCatalog_s(
             local728.faces[0],
             local728.faces[0],
           ));
@@ -5411,7 +5409,7 @@ function fn48(arg383) {
             );
         (!local713 &&
           local719.params.fastenerType === "shelf-support" &&
-          chunk_womnmx6q_yb(local730, local728.faces[0], {
+          geometryCore_yb(local730, local728.faces[0], {
             excludeKeys: local719.editedPieceKeys,
           }),
           (local719.draftPieceFasteners = structuredClone(
@@ -5421,22 +5419,22 @@ function fn48(arg383) {
             ((local719.params.autoFasteners = structuredClone(
               local719.draftPieceFasteners[
                 local719.selectedPartKey ||
-                  chunk_gish4tra_s(local728.faces[0], local728.faces[0])
+                  materialCatalog_s(local728.faces[0], local728.faces[0])
               ],
             )),
             fn110()));
-        let local732 = chunk_womnmx6q_xb(local730, local728.faces[0]);
+        let local732 = geometryCore_xb(local730, local728.faces[0]);
         local719.preview = {
           ...local728,
           placements: local732,
         };
-        let local733 = chunk_xmh4n5lu_m("select", {
+        let local733 = appLogger_m("select", {
           "aria-label": "当前分板",
         });
         for (let [local739, local740] of local728.faces.entries())
           local733.append(
-            chunk_xmh4n5lu_m("option", {
-              value: chunk_gish4tra_s(local740, local728.faces[0]),
+            appLogger_m("option", {
+              value: materialCatalog_s(local740, local728.faces[0]),
               text:
                 "第 " +
                 (local739 + 1) +
@@ -5444,13 +5442,13 @@ function fn48(arg383) {
                 local732.filter(
                   (arg390) =>
                     arg390.partKey ===
-                    chunk_gish4tra_s(local740, local728.faces[0]),
+                    materialCatalog_s(local740, local728.faces[0]),
                 ).length +
                 " " +
                 (local719.params.fastenerType === "slot-strip" ? "根" : "套") +
                 "（下/右/上/左 " +
                 local719.draftPieceFasteners[
-                  chunk_gish4tra_s(local740, local728.faces[0])
+                  materialCatalog_s(local740, local728.faces[0])
                 ].counts.join("/") +
                 "）",
             }),
@@ -5466,12 +5464,12 @@ function fn48(arg383) {
           }),
           local716.querySelector(".board-piece-picker")?.remove(),
           local716.querySelector(".board-surface-actions")?.before(
-            chunk_xmh4n5lu_m(
+            appLogger_m(
               "label",
               {
                 class: "board-piece-picker",
               },
-              chunk_xmh4n5lu_m("span", {
+              appLogger_m("span", {
                 text: "当前分板固定件",
               }),
               local733,
@@ -5532,7 +5530,7 @@ function fn48(arg383) {
               " mm"
             );
           }),
-          local738 = chunk_xmh4n5lu_m("p", {
+          local738 = appLogger_m("p", {
             class: "board-segment-summary",
             text:
               local737.join(" · ") +
@@ -5545,7 +5543,7 @@ function fn48(arg383) {
             "预览 " +
               local728.faces.length +
               " 块 · " +
-              chunk_4a5jx5gb_j(local727) +
+              profilePlacement_j(local727) +
               " · 自动件实际可放 " +
               local732.length +
               " " +
@@ -5566,7 +5564,7 @@ function fn48(arg383) {
       local746 && (local746.disabled = true);
       let local747 = local719.token;
       try {
-        let local748 = await chunk_4a5jx5gb_p(
+        let local748 = await profilePlacement_p(
           arg383,
           local719.frame,
           local719.params,
@@ -5586,7 +5584,7 @@ function fn48(arg383) {
         local719.committing = true;
         let local749;
         try {
-          local749 = chunk_4a5jx5gb_q(arg383, local748, {
+          local749 = profilePlacement_q(arg383, local748, {
             existing: local713,
           });
         } finally {
@@ -5594,7 +5592,7 @@ function fn48(arg383) {
         }
         if (!local713) {
           let local751 = local719.params;
-          chunk_54q5wqfl_b("board-face", {
+          toolParameters_b("board-face", {
             mode: local751.mode,
             materialId: local719.materialId,
             thickness: local751.thickness,
@@ -5626,7 +5624,7 @@ function fn48(arg383) {
     fn110 = () => {
       (local716.replaceChildren(),
         local716.append(
-          chunk_xmh4n5lu_m("p", {
+          appLogger_m("p", {
             class: "board-surface-status",
             text: local719.stepMessage,
           }),
@@ -5634,7 +5632,7 @@ function fn48(arg383) {
         !local713 &&
           !local719.frame &&
           local716.append(
-            chunk_xmh4n5lu_m("button", {
+            appLogger_m("button", {
               type: "button",
               class:
                 "board-surface-card" +
@@ -5655,18 +5653,18 @@ function fn48(arg383) {
               },
             }),
           ));
-      let local752 = chunk_xmh4n5lu_m("select", {
+      let local752 = appLogger_m("select", {
         "aria-label": "板材材质",
       });
       local752.append(
-        chunk_xmh4n5lu_m("option", {
+        appLogger_m("option", {
           value: "",
           text: "普通板材 · 稍后指定材质",
         }),
       );
       for (let local755 of arg383.materials.list())
         local752.append(
-          chunk_xmh4n5lu_m("option", {
+          appLogger_m("option", {
             value: local755.id,
             text: local755.name,
           }),
@@ -5679,12 +5677,12 @@ function fn48(arg383) {
             fn108());
         }),
         local716.append(
-          chunk_xmh4n5lu_m(
+          appLogger_m(
             "label",
             {
               class: "board-material-choice",
             },
-            chunk_xmh4n5lu_m("span", {
+            appLogger_m("span", {
               text: "板材材质",
             }),
             local752,
@@ -5693,7 +5691,7 @@ function fn48(arg383) {
         local719.frame && local719.params)
       ) {
         if (!local713 && local719.scopeOptions?.length > 1) {
-          let local758 = chunk_xmh4n5lu_m("div", {
+          let local758 = appLogger_m("div", {
             style: "display:flex;gap:6px;margin:6px 0;flex-wrap:wrap;",
           });
           for (let local759 of local719.scopeOptions) {
@@ -5703,7 +5701,7 @@ function fn48(arg383) {
                 Math.round((local759.outer[3] - local759.outer[2]) * 10) / 10,
               local762 = local759 === local719.frame;
             local758.append(
-              chunk_xmh4n5lu_m("button", {
+              appLogger_m("button", {
                 type: "button",
                 class: "board-surface-card" + (local762 ? " active" : ""),
                 style: "flex:1;padding:5px 8px;font-size:11px;",
@@ -5723,11 +5721,11 @@ function fn48(arg383) {
           }
           local716.append(local758);
         }
-        let local756 = chunk_xmh4n5lu_m("div", {
+        let local756 = appLogger_m("div", {
           class: "board-editor-fields",
         });
         local716.append(local756);
-        let local757 = chunk_4a5jx5gb_n(local756, local719.params, {
+        let local757 = profilePlacement_n(local756, local719.params, {
           modeDefaults: (arg396) => {
             if (
               (local719.frame.mergedOverlay ||
@@ -5739,7 +5737,7 @@ function fn48(arg383) {
                   ? "开口两梁框架仅支持平铺固定"
                   : "跨格平台仅支持平铺固定",
               );
-            return chunk_womnmx6q_Gb(
+            return geometryCore_Gb(
               arg383.doc.state,
               arg383.connectionRecipes,
               local719.frame,
@@ -5793,12 +5791,12 @@ function fn48(arg383) {
         ((local719.params = local757.params),
           (local719.valid = local757.valid));
       }
-      let local753 = chunk_xmh4n5lu_m(
+      let local753 = appLogger_m(
         "div",
         {
           class: "board-surface-actions",
         },
-        chunk_xmh4n5lu_m("button", {
+        appLogger_m("button", {
           type: "button",
           text: "退出模式",
           onclick: fn105,
@@ -5808,7 +5806,7 @@ function fn48(arg383) {
         (local719.railIds.length &&
           !local713 &&
           local753.append(
-            chunk_xmh4n5lu_m("button", {
+            appLogger_m("button", {
               type: "button",
               text: "重选边梁",
               onclick: local719.reselect,
@@ -5816,7 +5814,7 @@ function fn48(arg383) {
           ),
         local719.frame)
       ) {
-        let local765 = chunk_xmh4n5lu_m("button", {
+        let local765 = appLogger_m("button", {
           type: "button",
           class: "primary",
           text: local713 ? "更新整个板面" : "生成板材面",
@@ -5842,7 +5840,7 @@ function fn48(arg383) {
     let local767,
       local768 = "";
     try {
-      local767 = chunk_womnmx6q_Gb(
+      local767 = geometryCore_Gb(
         arg383.doc.state,
         arg383.connectionRecipes,
         arg404,
@@ -5851,7 +5849,7 @@ function fn48(arg383) {
     } catch (local770) {
       if (local719.mode !== "slot") throw local770;
       ((local719.mode = "inset"),
-        (local767 = chunk_womnmx6q_Gb(
+        (local767 = geometryCore_Gb(
           arg383.doc.state,
           arg383.connectionRecipes,
           arg404,
@@ -5864,7 +5862,7 @@ function fn48(arg383) {
       if (
         ((local719.params = {
           ...local767,
-          autoFasteners: local767.autoFasteners || chunk_womnmx6q_sb(),
+          autoFasteners: local767.autoFasteners || geometryCore_sb(),
         }),
         !local713 && local769?.mode === local719.mode)
       ) {
@@ -5952,10 +5950,10 @@ function fn48(arg383) {
         ((local719.railIds = local774),
           (local719.frameCandidates =
             local719.mode === "overlay"
-              ? chunk_womnmx6q_Fb(arg383.doc.state, {
+              ? geometryCore_Fb(arg383.doc.state, {
                   cameraPosition: arg383.viewport.camera.position.toArray(),
                 })
-              : chunk_womnmx6q_Eb(arg383.doc.state, {
+              : geometryCore_Eb(arg383.doc.state, {
                   cameraPosition: arg383.viewport.camera.position.toArray(),
                 })),
           (local719.stepMessage =
@@ -5967,7 +5965,7 @@ function fn48(arg383) {
       }
       let local775 = [...fn43(local719.frameCandidates || [], local774)];
       if (local774.length === 2) {
-        let local776 = chunk_womnmx6q_Cb(
+        let local776 = geometryCore_Cb(
           arg383.doc.state,
           local774[0],
           local774[1],
@@ -6079,7 +6077,7 @@ function activate_2(arg417) {
           {
             openBoardMachiningDialog: local784,
             selectedMachinableBoard: local785,
-          } = await import("../../chunks/board-machining-dialog-56HNQGZB.js"),
+          } = await import("../../modules/board-machining-dialog.js"),
           local786 = local785(local783);
         if (!local786) {
           local783.ui.message("请先选中一块板件，再点击板件加工", true);
@@ -6232,7 +6230,7 @@ function activate_2(arg417) {
               JSON.stringify(local797)
           )
             throw Error("工程或选择已变化，请重新创建组件");
-          (await chunk_ejpwhqki_b(local795, local798.name),
+          (await geometryBake_b(local795, local798.name),
             arg417.ui.message(
               "已创建组件，可从“项目组件”再次放置或导出.alupart",
             ));
@@ -6410,7 +6408,7 @@ function activate_2(arg417) {
             name: arg434.name,
             componentId: arg434.id,
             position: arg440.point.toArray(),
-            color: chunk_gish4tra_q(local808.material),
+            color: materialCatalog_q(local808.material),
           });
           (arg417.document.transact("放置洞洞板", (arg441) => {
             ((arg441.definitions[arg434.id] = arg434),
@@ -6520,7 +6518,7 @@ function activate_2(arg417) {
             let local840 = structuredClone(local836);
             if (
               ((local840.pegboard = arg449),
-              chunk_gish4tra_m(local840),
+              materialCatalog_m(local840),
               local824.doc.state !== local838)
             )
               throw Error("工程在生成期间已变化，请重新打开洞洞板");
@@ -6540,7 +6538,7 @@ function activate_2(arg417) {
               ));
             return;
           }
-          let local839 = await chunk_gish4tra_p(arg449);
+          let local839 = await materialCatalog_p(arg449);
           if (!arg450.aborted) {
             if (local824.doc.state !== local838)
               throw Error("工程在生成期间已变化，请重新打开洞洞板");
@@ -6560,7 +6558,7 @@ function activate_2(arg417) {
                   );
                   ((local843.componentId = local839.id),
                     (local843.name = local839.name),
-                    (local843.color = chunk_gish4tra_q(arg449.material)));
+                    (local843.color = materialCatalog_q(arg449.material)));
                 }),
                 arg417.document.select([local836.id]),
                 arg417.ui.message(
@@ -6608,7 +6606,7 @@ function activate_2(arg417) {
           local852 = local850 + "." + local851,
           local853 = null;
         if (local847.pegboard) {
-          let local854 = chunk_7iovthgn_d(local846);
+          let local854 = panelGeometry_d(local846);
           if (
             ((local853 = local854.boards.find(
               (arg457) => arg457.entityId === local847.id,
@@ -6622,7 +6620,7 @@ function activate_2(arg417) {
           if (local845 === "PDF")
             throw Error("原位板件 PDF 需包含原有异形轮廓，请使用完整板件 DXF");
         } else fn113(local847);
-        return chunk_225qgur3_e(local846, {
+        return reportAccess_e(local846, {
           format: local851,
           name: local852,
           generate: () =>
@@ -6632,7 +6630,7 @@ function activate_2(arg417) {
                 }
               : {
                   data: local847.pegboard
-                    ? chunk_7iovthgn_j(local853)
+                    ? panelGeometry_j(local853)
                     : fn39(local848),
                 },
           legacy: (arg459) =>
