@@ -1,3 +1,7 @@
+// 模块：hardware-catalog
+// 职责：五金与拉手目录数据
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import { Wb as geometryCore_Wb } from "./geometry-core.js";
 import { a as modelTransforms_a } from "./model-transforms.js";
 import * as THREE from "three";

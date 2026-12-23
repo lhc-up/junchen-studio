@@ -1,3 +1,7 @@
+// 模块：profile-clearance
+// 职责：型材端部净空/避让距离计算
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import * as THREE from "three";
 var value1 = 0.001,
   fn1 = (arg1) => arg1?.bounds || arg1?.meshData?.bounds;

@@ -1,3 +1,7 @@
+// 内置插件：rbz · RBZ 兼容层 v0.1.0
+// 职责：只读分析 RBZ 的入口、依赖、原生扩展和 SketchUp API，并通过隔离 Ruby 工作进程运行纯 Ruby 入口。
+// 依赖：modeling；API 契约见 docs/plugin-api.md
+
 import { a as dialogUtils_a } from "../../modules/dialog-utils.js";
 import { Wb as geometryCore_Wb } from "../../modules/geometry-core.js";
 import "../../modules/number-validation.js";

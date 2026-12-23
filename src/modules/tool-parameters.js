@@ -1,3 +1,7 @@
+// 模块：tool-parameters
+// 职责：工具参数持久化读写 helper
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 async function export_a(arg1) {
   try {
     let local1 = window.desktop?.readToolParameters

@@ -1,3 +1,7 @@
+// 模块：light-channel-dialog
+// 职责：灯槽/穿线孔联动开槽对话框
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import {
   a as lightChannelSpecs_a,
   b as lightChannelSpecs_b,

@@ -1,3 +1,7 @@
+// 模块：report-access
+// 职责：报告访问/预览放行与导出流程
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 // 离线版：报告访问与预览直接放行，不做在线校验。
 async function export_a() {
   return true;

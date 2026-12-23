@@ -1,3 +1,7 @@
+// 模块：panel-geometry
+// 职责：板材/面板几何、纹理方向与直纹亚克力规则
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import {
   f as hardwareCatalog_f,
   g as hardwareCatalog_g,

@@ -1,3 +1,7 @@
+// 模块：dialog-utils
+// 职责：原生 dialog 弹窗兼容与焦点管理工具
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 var value1 = [];
 function export_a(arg1, arg2, { remember: arg3 = null } = {}) {
   if (

@@ -1,3 +1,7 @@
+// 模块：basic-frame
+// 职责：内置「方形框架示例」构造入口（12 根可编辑型材）
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import {
   d as productInstance_d,
   e as productInstance_e,

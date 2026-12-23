@@ -1,3 +1,7 @@
+// 模块：profile-machining-mesh
+// 职责：型材加工网格与钻孔封闭性校验
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import {
   s as hardwareGeometry_s,
   v as hardwareGeometry_v,

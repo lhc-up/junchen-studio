@@ -1,3 +1,7 @@
+// 内置插件：dimensions · 点对点尺寸标注 v0.1.0
+// 职责：D 创建持久尺寸标注；T 仍为临时测量。标注保存语义端点，引用对象移动后自动更新。
+// 依赖：modeling；API 契约见 docs/plugin-api.md
+
 import {
   a as dimensionAnchors_a,
   b as dimensionAnchors_b,

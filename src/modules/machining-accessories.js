@@ -1,3 +1,7 @@
+// 模块：machining-accessories
+// 职责：加工配件数据（全牙螺杆、配套型材、螺钉规格）
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import { j as hardwareGeometry_j } from "./hardware-geometry.js";
 import {
   ab as geometryCore_ab,

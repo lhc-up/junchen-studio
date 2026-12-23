@@ -1,3 +1,7 @@
+// 模块：number-validation
+// 职责：毫米数值解析与区间校验
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 var value1 = /\s*mm\s*$/i;
 function fn1(arg1) {
   let local1 = Number(

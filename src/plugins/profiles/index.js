@@ -1,3 +1,7 @@
+// 内置插件：profiles · MAYTEC 本地组件库 v0.1.0
+// 职责：读取实际目录、源缩略图和毫米网格，支持直型材拉伸与配件手动放置。
+// 依赖：无；API 契约见 docs/plugin-api.md
+
 import {
   f as modelTransforms_f,
   g as modelTransforms_g,

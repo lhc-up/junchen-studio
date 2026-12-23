@@ -1,3 +1,7 @@
+// 模块：profile-section
+// 职责：型材截面与包围盒 helper
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import {
   i as geometryCore_i,
   u as geometryCore_u,

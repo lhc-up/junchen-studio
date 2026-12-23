@@ -1,3 +1,7 @@
+// 模块：light-channel-specs
+// 职责：嵌入式铝槽 / 灯槽规格目录与计算
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import { Wb as geometryCore_Wb } from "./geometry-core.js";
 import {
   A as materialCatalog_A,

@@ -1,3 +1,7 @@
+// 模块：connection-machining
+// 职责：连接加工计划校验与加工图数据
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import {
   a as machiningPlan_a,
   b as machiningPlan_b,

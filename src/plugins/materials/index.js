@@ -1,3 +1,7 @@
+// 内置插件：materials · 材质与贴图 v0.1.0
+// 职责：为型材、配件和板材分配工程内材质；贴图按内容哈希保存，不依赖外部绝对路径。
+// 依赖：modeling；API 契约见 docs/plugin-api.md
+
 import {
   a as materialAssets_a,
   c as materialAssets_c,

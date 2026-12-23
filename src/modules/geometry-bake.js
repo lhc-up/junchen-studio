@@ -1,3 +1,7 @@
+// 模块：geometry-bake
+// 职责：几何烘焙：型材加工结果烘焙为实体网格
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import {
   a as profilePlacement_a,
   c as profilePlacement_c,

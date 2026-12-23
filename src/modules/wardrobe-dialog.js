@@ -1,3 +1,7 @@
+// 模块：wardrobe-dialog
+// 职责：衣柜 / 柜体设计对话框
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import {
   a as projectIdentity_a,
   b as projectIdentity_b,

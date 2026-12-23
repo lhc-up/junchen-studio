@@ -1,3 +1,7 @@
+// 模块：material-assets
+// 职责：内置材质资产与贴图预设（海洋板等）
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 var export_a = Object.freeze({
   hash: "97d5279fd15deadd836120f287abad9b07a9b8ddcf368e6aa6bc24d8373c0079",
   mime: "image/jpeg",

@@ -1,3 +1,7 @@
+// 内置插件：modeling · 基础建模工具 v0.1.0
+// 职责：基础绘图、圆弧、偏移、擦边、缩放、翻转、卷尺和材质桶，共用捕捉与撤销。
+// 依赖：无；API 契约见 docs/plugin-api.md
+
 import {
   a as geometryBake_a,
   b as geometryBake_b,

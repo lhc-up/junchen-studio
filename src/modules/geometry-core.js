@@ -1,3 +1,7 @@
+// 模块：geometry-core
+// 职责：核心几何与建模算法库（型材、滑块、轮廓、CAD 等）
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import { c as numberValidation_c } from "./number-validation.js";
 import {
   B as materialCatalog_B,

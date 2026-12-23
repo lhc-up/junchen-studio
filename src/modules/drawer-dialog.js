@@ -1,3 +1,7 @@
+// 模块：drawer-dialog
+// 职责：抽屉对话框懒加载入口
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import {
   a as drawerDialogCore_a,
   b as drawerDialogCore_b,

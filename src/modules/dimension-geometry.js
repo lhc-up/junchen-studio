@@ -1,3 +1,7 @@
+// 模块：dimension-geometry
+// 职责：尺寸标注端点投影与局部坐标几何
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import {
   O as geometryCore_O,
   P as geometryCore_P,

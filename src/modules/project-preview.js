@@ -1,3 +1,7 @@
+// 模块：project-preview
+// 职责：工程缩略图场景渲染
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import { b as profileMachiningMesh_b } from "./profile-machining-mesh.js";
 import { b as meshSlicing_b } from "./mesh-slicing.js";
 import { g as materialAssets_g } from "./material-assets.js";

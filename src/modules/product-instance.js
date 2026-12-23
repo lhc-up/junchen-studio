@@ -1,3 +1,7 @@
+// 模块：product-instance
+// 职责：成品实例参数、散件约束与整体改尺寸
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import { a as cloneUtils_a } from "./clone-utils.js";
 function export_a(
   arg1,

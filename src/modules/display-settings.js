@@ -1,3 +1,7 @@
+// 模块：display-settings
+// 职责：显示设置（背景/边线/网格/样式）读取、默认值与保存
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import * as THREE from "three";
 var export_a = Object.freeze({
   background: "#cdcdca",

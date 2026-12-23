@@ -1,3 +1,7 @@
+// 模块：hardware-geometry
+// 职责：五金开槽/孔位几何计算
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import {
   A as geometryCore_A,
   B as geometryCore_B,

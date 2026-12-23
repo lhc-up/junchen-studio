@@ -1,3 +1,7 @@
+// 模块：model-transforms
+// 职责：模型变换矩阵、缩放/旋转与包围盒校验
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import * as THREE from "three";
 function export_a(
   arg1,

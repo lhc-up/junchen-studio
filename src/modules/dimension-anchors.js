@@ -1,3 +1,7 @@
+// 模块：dimension-anchors
+// 职责：尺寸标注基准点与实体边界锚点计算
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import { c as dimensionGeometry_c } from "./dimension-geometry.js";
 import {
   Eb as geometryCore_Eb,

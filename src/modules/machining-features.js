@@ -1,3 +1,7 @@
+// 模块：machining-features
+// 职责：加工特征解析（打孔、攻丝、起点/两端攻丝等）
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 function fn1(arg1) {
   let local1 = new Map();
   for (let local2 of arg1) {

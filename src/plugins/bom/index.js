@@ -1,3 +1,7 @@
+// 内置插件：bom · 物料与下料清单 v0.1.0
+// 职责：生成三类详细物料清单与推荐切割方案，导出独立 HTML 或 CSV；未知重量明确标注未提供。
+// 依赖：无；API 契约见 docs/plugin-api.md
+
 import {
   A as machiningPlan_A,
   e as machiningPlan_e,

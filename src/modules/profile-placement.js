@@ -1,3 +1,7 @@
+// 模块：profile-placement
+// 职责：型材放置、吸附与邻杆对齐
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import { a as cloneUtils_a } from "./clone-utils.js";
 import { e as dimensionGeometry_e } from "./dimension-geometry.js";
 import { m as appLogger_m } from "./app-logger.js";

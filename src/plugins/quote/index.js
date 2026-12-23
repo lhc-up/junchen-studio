@@ -1,3 +1,7 @@
+// 内置插件：quote · 报价表生成器 v0.1.0
+// 职责：沿用原六页报价界面；离线版在本机完成计算与 Excel 导出。
+// 依赖：无；API 契约见 docs/plugin-api.md
+
 import { b as profileCatalog_b } from "../../modules/profile-catalog.js";
 import "../../modules/hardware-geometry.js";
 import "../../modules/panel-geometry.js";

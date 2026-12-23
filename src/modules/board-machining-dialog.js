@@ -1,3 +1,7 @@
+// 模块：board-machining-dialog
+// 职责：板件加工对话框：可加工板件选择、加工图与 NC 导出
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import { m as appLogger_m } from "./app-logger.js";
 import "./report-styles.js";
 import "./dialog-utils.js";

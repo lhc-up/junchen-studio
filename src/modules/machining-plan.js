@@ -1,3 +1,7 @@
+// 模块：machining-plan
+// 职责：型材加工计划、加工图与导出
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import { b as profileCatalog_b } from "./profile-catalog.js";
 import {
   c as hardwareGeometry_c,

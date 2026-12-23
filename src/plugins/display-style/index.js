@@ -1,3 +1,7 @@
+// 内置插件：display-style · 背景与阴影 v0.2.0
+// 职责：灰底线面风格、边线开关、太阳时 / 日期、明暗及地面 / 模型阴影。
+// 依赖：无；API 契约见 docs/plugin-api.md
+
 import { a as displaySettings_a } from "../../modules/display-settings.js";
 import { m as appLogger_m } from "../../modules/app-logger.js";
 import "../../modules/report-styles.js";

@@ -1,3 +1,7 @@
+// 内置插件：frame · 箱体框架 v0.1.0
+// 职责：用本机真实方形型材创建十二根杆件的框架，一次事务撤销；连接件由用户另行放置。
+// 依赖：profiles；API 契约见 docs/plugin-api.md
+
 import { a as projectPreview_a } from "../../modules/project-preview.js";
 import {
   a as productInstance_a,

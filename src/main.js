@@ -1,3 +1,9 @@
+// 入口：src/main.js
+// 职责：应用装配与主界面控制（工作台外壳、命令/事务/选择、建模交互、视图与插件管理）。
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1）；模块台账见 docs/source-architecture.md。
+// 注意：本文件为原应用单一闭包（约 2.6 万行），领域拆分计划见 docs/phase1-source-reconstruction-plan.md（Phase 2）。
+// 引入的共享模块位于 ./modules/*.js（语义文件名），插件位于 ./plugins/<id>/index.js。
+
 import {
   c as textGeometry_c,
   e as textGeometry_e,

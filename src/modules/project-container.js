@@ -1,3 +1,7 @@
+// 模块：project-container
+// 职责：YJL 工程容器编解码（AES-GCM、deflate、预览 PNG）
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import { a as profileMachiningMesh_a } from "./profile-machining-mesh.js";
 import { c as machiningAccessories_c } from "./machining-accessories.js";
 import {

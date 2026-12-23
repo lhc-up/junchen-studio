@@ -1,3 +1,7 @@
+// 模块：product-templates
+// 职责：内置成品模板数据（海洋板餐柜等）
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 var export_a = {
   id: "marine-cabinet-800x720x350-open-v4.0.12",
   pluginVersion: "4.0.12",

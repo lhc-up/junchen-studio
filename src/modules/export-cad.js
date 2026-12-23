@@ -1,3 +1,7 @@
+// 模块：export-cad
+// 职责：CAD 导出：场景网格收集、STEP 与 MAYCAD Scene 导出
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import { b as contourGeometry_b } from "./contour-geometry.js";
 import "./material-catalog.js";
 import { a as modelTransforms_a } from "./model-transforms.js";

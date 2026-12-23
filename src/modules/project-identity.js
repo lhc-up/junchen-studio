@@ -1,3 +1,7 @@
+// 模块：project-identity
+// 职责：工程身份、未保存标识与版本令牌
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 var value1 = new Map(),
   value2 = null;
 function fn1(arg1) {

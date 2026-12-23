@@ -1,3 +1,7 @@
+// 模块：mesh-slicing
+// 职责：网格按平面剖切与轮廓线提取
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import { g as hardwareGeometry_g } from "./hardware-geometry.js";
 import {
   b as polygonExtrusion_b,

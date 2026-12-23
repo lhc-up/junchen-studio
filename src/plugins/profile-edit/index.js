@@ -1,3 +1,7 @@
+// 内置插件：profile-edit · 型材断面编辑 v0.2.0
+// 职责：右键 / P 激活断面推拉，固定对端定长；断面四点辅助 M 对点移动。
+// 依赖：profiles, modeling；API 契约见 docs/plugin-api.md
+
 import { a as profileClearance_a } from "../../modules/profile-clearance.js";
 import { a as profileSection_a } from "../../modules/profile-section.js";
 import {

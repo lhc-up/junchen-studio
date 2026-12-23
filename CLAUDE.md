@@ -37,7 +37,7 @@ npm run format         # Prettier 格式化 src/、electron/、scripts/
   `electron/main.cjs` 会自动创建 `app/assets` 目录联接指向 `public/assets`。
 - 离线资源均已本地化：页面只请求同源 `/api/plugins` 与 `/assets/**`；云端成品库改为 `userData/catalog` 本地库；
   报价引擎本地计算/导出 xlsx；报告导出直接放行。
-- 前端源码在 `src/`：`src/main.js` + `src/chunks/*.js`（50 个）+ `src/plugins/<id>/{plugin.json,index.js}`（11 个）；已做机械反混淆（无 `_0x`，变量为确定性占位名，分包文件名/导出别名为原样），由 Vite 直接构建；没有原始 TS/JSX/sourcemap。原 `dist/`、`plugins/` 仅存在于 `baseline-v1` 及更早提交。
+- 前端源码在 `src/`：`src/main.js` + `src/modules/*.js`（50 个语义模块）+ `src/plugins/<id>/{plugin.json,index.js}`（11 个）；已做机械反混淆与语义模块命名（无 `_0x`，导入别名按模块名生成；函数名为确定性占位名，导出别名保留原 `a/b/c`），由 Vite 直接构建；没有原始 TS/JSX/sourcemap。原 `dist/`、`plugins/` 仅存在于 `baseline-v1` 及更早提交。
 - 原安装目录 `D:\software\yujing-aluminum-workbench` 与 `resources/app.asar` 保持原样，不要改动。
 - 原项目还原细节：`scripts/decrypt-enc.cjs`、`README.md`「原还原过程记录」。
 

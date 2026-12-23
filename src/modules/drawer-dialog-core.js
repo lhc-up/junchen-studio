@@ -1,3 +1,7 @@
+// 模块：drawer-dialog-core
+// 职责：抽屉建模对话核心：放置工具、面板/支撑数量、重绑定
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import { a as profilePlacementSolver_a } from "./profile-placement-solver.js";
 import {
   a as projectIdentity_a,

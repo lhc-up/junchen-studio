@@ -1,3 +1,7 @@
+// 模块：connection-drawings
+// 职责：连接加工图导出与预览入口
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import {
   a as connectionMachining_a,
   b as connectionMachining_b,

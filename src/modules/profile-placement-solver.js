@@ -1,3 +1,7 @@
+// 模块：profile-placement-solver
+// 职责：型材布局与候选位置求解
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import {
   Eb as geometryCore_Eb,
   O as geometryCore_O,

@@ -1,3 +1,7 @@
+// 模块：polygon-extrusion
+// 职责：带孔多边形挤出表面与边线生成
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import { a as contourGeometry_a } from "./contour-geometry.js";
 import { Wb as geometryCore_Wb } from "./geometry-core.js";
 import { a as materialCatalog_a } from "./material-catalog.js";

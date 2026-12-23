@@ -1,93 +1,79 @@
-# Phase 1：保真源码化方案与进度（source reconstruction）
+# Phase 1：保真源码化（source reconstruction）完成记录
 
-> 分支：`phase1/source-reconstruction` · 基线：`baseline-v1`（tag `baseline-v1`，提交 `496029d`）
-> 目标：把项目从「可运行的构建产物级代码」变为**可作为真正客户端项目进行二次开发的源码工程**；
-> 本阶段不改业务功能、不升级 UI 框架，全部验收以 `npm run baseline:ui` 为准。
+> 分支：`phase1/source-reconstruction` · 基线：`baseline-v1`（提交 `496029d`）
+> 状态：**Phase 1 完成（待合并 main / 打 `phase1-source-baseline` 标签）**
+> 目标：把项目从「可运行的构建产物级代码」变为**可作为客户端项目二次开发的前端源码**；
+> 原则：**保真优先**——除机械等价变换与目录/命名整理外，不改业务行为；验收以 `npm run baseline:ui` 为准。
 
-## 1. 阶段边界与原则
+## 1. 完成结果
 
-- **行为零变更**：机械反混淆只做语义等价变换（作用域重命名、字面量归一化、属性访问归一化）；
-- **可回退**：每个里程碑独立可验证，`baseline-v1` 可随时对照；基线脚本 12/12 + 截图 0.000% 是硬门禁；
-- **渐进语义化**：先机械去混淆得到可读、可 grep、可改的源码，再做语义命名、模块拆分与契约整理；
-- **不混入顺手重构**：`src/` 的模块边界/命名改造分步提交，便于定位回归。
+| 里程碑 | 状态 | 提交 |
+|---|---|---|
+| M1.1 机械反混淆（去 `_0x`、字面量/属性归一化、`src/` 源码树、Vite/Electron 切源） | ✅ 完成 | `11b157f` |
+| M1.2 模块语义命名（50 个 chunk → `src/modules/*.js`，同步重写 import/动态 import 与别名） | ✅ 完成 | `6570a4c` |
+| M1.3 `src/main.js` 领域拆分 | ⏭ 顺延 Phase 2（见下文决策） | — |
+| M1.4 插件源码与 API 文档（`docs/plugin-api.md`、`docs/source-architecture.md`、模块注释） | ✅ 完成 | 本次提交 |
+| M1.5 清理、文档与打包验证 | ✅ 完成 | 本次提交 |
 
-## 2. 里程碑
+### 关键决策：主入口领域拆分顺延到 Phase 2
 
-### M1.1 机械反混淆与构建链路切换（已完成 · 未提交当前工作区）
+`src/main.js` 是原应用的单一模块闭包：约 2.6 万行 / 453 个顶层绑定（179 个顶层函数/类/变量 + 190 个导入），
+彼此通过顶层作用域直接引用；原 Vite 已把可拆分的 UI 对话框/业务模块分到 50 个 chunks（本次已迁到
+`src/modules/*.js`）。在 **Phase 1 保真优先** 的前提下，继续机械拆分顶层闭包会改变模块求值顺序、提升与
+循环依赖语义，风险远大于收益；因此：
 
-- `scripts/source/deobfuscate.cjs`：AST 级机械反混淆工具（Babel parse + scope rename + generator + Prettier）
-  - 作用域安全重命名全部 `_0x…` 与 1~2 字符压缩标识符 → 确定性占位名（`fn1`/`Class1`/`value1`/`arg1`/`local1`/`error1`/`export_a` 等）；
-  - 导入绑定按来源命名（`three_OrbitControls`、`chunk_xpcrw4qi_a` 等），导出本地绑定按导出别名命名（`export_a`、`activate`）；
-  - 字面量归一化：`!0x0` / `!0x1` → `true` / `false`；十六进制数字 → 十进制；转义字符串 → 正常文本（中文可直接阅读）；
-  - 方括号属性访问归一化：`obj["foo"]` → `obj.foo`（仅合法标识符属性）；
-  - 支持 `scripts/source/names/<module>.json` 语义命名覆盖表（后续 M1.2 用）。
-- 生成源码树：
-  - `src/main.js`（原 `dist/main.js`，约 2.6 万行）
-  - `src/chunks/*.js`（50 个原分包，路径/文件名暂时保留）
-  - `src/plugins/<id>/index.js + plugin.json`（11 个插件源码从原 `plugins/` 迁入，相对 import 改为 `../../chunks/...`）
-- 构建与开发链路切到 `src/`：
-  - `index.html` 入口 `/src/main.js`
-  - `vite.config.mjs`：`pluginsDir = src/plugins`；开发态 `/api/plugins` 清单 URL 指向 `/src/plugins/...`，构建产物清单仍为 `/plugins/...`
-  - `electron/main.cjs`：开发态安装插件/打开插件目录改到 `src/plugins`
-  - `package.json` 的 `format` 脚本改为格式化 `src/**/*.js`
-- 删除旧 `dist/` 与顶层 `plugins/`（旧提交仍可从 `baseline-v1` 找回）。
-- 验证：
-  - 73 个生成文件全部 `node --check` 通过，`src/` 中无 `_0x` 残留；
-  - `npm run build` 从 `src/` 构建成功；
-  - `npm run baseline:ui` **12/12 PASS，6 张截图差异 0.000%**；
-  - `npm run dev` 开发态冒烟通过：`/api/plugins` 返回 11 个插件且 URL 指向 `/src/plugins/...`，最近工程示例可见。
+- Phase 1 将 `src/main.js` 保持为单入口闭包（已去混淆、可读、可搜索修改），领域拆分与语义重命名
+  纳入 **Phase 2「抽离核心与契约」**，按「无 DOM 的纯函数/数据 → 可独立测试模块 → UI/编排」逐步拆，
+  每批拆分跑 `baseline:ui`；
+- 模块职责与入口索引见 [`docs/source-architecture.md`](source-architecture.md)。
 
-### M1.2 语义命名与模块台账（待做）
+## 2. 源码工程结构
 
-- 为 50 个 `src/chunks/*.js` 和 11 个插件建立模块台账（职责、导出符号、被谁引用）；
-- 基于字符串/调用上下文/模板前缀为重要模块手动命名，写入 `scripts/source/names/<module>.json`，
-  重新运行 `deobfuscate`（或独立 rename codemod，追加在 `src/` 上）：
-  - 每个 chunk 的导出别名 `a/b/c` 改为语义导出名（同步更新所有 importer）；
-  - 顶层函数/类/常量改为领域名（几何、文档事务、命令、工具、UI、BOM、报价等）；
-  - 保留 `chunk-XXXX` 文件名到这一步再按职责重命名/移动。
-- 建议优先顺序（按业务价值）：`chunk-225QGUR3`（离线放行）→ `chunk-G25HY3V5` / `chunk-225` 依赖小模块 →
-  文档/YJL/几何核心（`chunk-6GI5INC4`、`chunk-WOMNMX6Q`）→ 各 dialog chunk。
+```
+index.html / account.html / *.css / account-login.js    页面与样式（Vite 直接处理）
+src/
+├── main.js                主入口/应用装配（26k 行，已去混淆）
+├── modules/               50 个共享业务模块（语义文件名；每文件含职责头注释）
+└── plugins/<id>/          11 个内置插件（plugin.json + index.js 源码）
+electron/                  Electron 主进程/preload/本地服务
+docs/                      架构、插件 API、基线与本阶段记录
+baseline/                  自动化基线回归（12 场景 + golden + 截图）、手工验收清单
+```
 
-### M1.3 主入口与领域模块拆分（待做）
+- 构建：`index.html` → `/src/main.js`；`vite.config.mjs` 从 `src/plugins` 收集 11 个插件入口，
+  开发态 `/api/plugins` 的 URL 指向 `/src/plugins/...`，构建产物仍输出 `/plugins/...`。
+- `electron/main.cjs` 开发态插件安装/打开目录指向 `src/plugins`。
+- 旧 `dist/`、顶层 `plugins/` 已移除（历史保留在 `baseline-v1`）。
 
-- 将 `src/main.js` 按领域拆分为源码目录：
-  - `src/app/` 启动装配与生命周期
-  - `src/core/` 文档状态、命令/事务、撤销重做、YJL 工程、选择
-  - `src/geometry/` 型材/板材/洞洞板/配件建模、吸附、测量、manifold
-  - `src/scene/` Three.js 场景、相机、材质、渲染、截图
-  - `src/ui/` 工作台外壳、菜单/工具栏、属性面板、对话框
-  - `src/features/` 成品库、BOM、加工图、报价、报告、渲染工作室
-  - `src/shared/` 通用工具与 IPC 封装
-- 拆分过程中保持 `window.desktop` API 与插件 API 契约不变（`baseline/golden/api-surface.json` 会锁住键清单）。
+## 3. 反混淆与命名约定
 
-### M1.4 插件源码化与 API 文档（待做）
+- `scripts/source/deobfuscate.cjs`：从基线输入（`baseline-v1` 的 `dist/`、`plugins/`）重建初始源码的工具
+  （作用域安全重命名 `_0x…`/1~2 字符压缩标识符、`!0x0/!0x1`→布尔、十六进制/字符串归一化、`obj["x"]`→`obj.x`）；
+- `scripts/source/rename-modules.cjs`：把 50 个 chunk 改为 `src/modules/<语义名>.js` 并重写 import/动态 import/本地别名；
+- 当前源码命名现状：
+  - 文件/目录：语义化完成（50 个模块 + 11 个插件 + 主入口）；
+  - 导入别名：按模块名派生（如 `textGeometry_c`、`geometryCore_Wb`）；
+  - 函数/变量：确定性占位名（`fn1`/`arg1`/`local1`/`value1`/`Class1`）；
+  - 模块导出别名：保留原压缩别名 `a/b/c…`（通过 `src/modules/<name>.js` 导出表可查）。
+- 后续语义重命名（M2 阶段）应按模块小步进行，每批改完跑基线；可选借助 `scripts/source/names/<module>.json` 覆盖表。
 
-- 11 个插件按统一结构整理（`src/plugins/<id>/README.md` + 源码语义命名 + 最小注释）；
-- 冻结/记录 `api` 对象契约（registerCommand/registerTool/registerPanel/registerContextAction/registerEntityType/on/document/tools/catalog/...）；
-- 用 `examples/plugins/selection-report` 跑通外部插件开发流程并补充文档；
-- 插件 API 冒烟加入 `baseline/scenarios`。
+## 4. 验证记录（M1 完成时）
 
-### M1.5 清理、打包与交付文档（待做）
-
-- 清理 `scripts/source/deobfuscate.cjs` 对旧 `dist/` 的依赖说明（保留为历史工具，记录从 `baseline-v1` 输入重建方式）；
-- 补充开发指南：目录结构、数据流、插件开发、常用命令、调试/基线运行方式；
-- 完整验证：`npm run dev`、`npm run build`、`npm run baseline:ui`、`npm run package`（NSIS + 免安装目录冒烟）；
-- 成功后作为进入 Phase 2（抽离核心与契约冻结）的输入。
-
-## 3. 当前状态（M1.1 完成时）
-
-| 项 | 状态 |
+| 验证项 | 结果 |
 |---|---|
-| `src/` 源码树 | 73 文件（main + 50 chunks + 11 plugins + 11 plugin.json），约 7.2MB |
-| `_0x` 标识符 | 0（已全部重命名） |
-| 构建入口 | `index.html → /src/main.js`；Vite 直接从源码构建 |
-| 旧 `dist/`、`plugins/` | 已从工作区删除（保留在 `baseline-v1` 历史提交） |
-| 基线回归 | `npm run baseline:ui` 12/12 PASS，截图 0.000% |
-| 开发模式 | 已验证 Vite + Electron、插件清单 `/src/plugins/*` 可加载 |
-| 代表性问题 | 占位命名（`fn1/local1/arg1`）、chunk 文件名与导出别名仍为原压缩形态，`main.js` 仍为 2.6 万行单文件 |
+| 源码语法：`node --check src/main.js src/modules/*.js src/plugins/*/index.js` | 73/73 通过 |
+| `_0x` 残留（`src/`） | 0 |
+| `npm run build`（从 `src/` + `src/plugins`） | 成功 |
+| `npm run baseline:ui` | **12/12 PASS**；截图差异 0~0.004%（阈值 1%） |
+| `npm run dev` 冒烟 | 通过：Electron+Vite 启动、`/api/plugins` 返回 11 个插件、URL `/src/plugins/...`、最近工程页可见（注：开发态点击示例因启动未完成异步目录加载可能落入空工程，生产构建与基线无此问题；作为 Phase 2 已知待查项） |
+| `npm run package` | 成功：`release/峻晨木业Studio-v0.0.1.exe` + `release/win-unpacked/` |
+| 打包版冒烟 | 登录页标题/logo/表单正常、`errors: []` |
 
-## 4. 下一会话建议起点
+## 5. 已知限制 / Phase 2 入口
 
-1. 先审阅并提交 M1.1（提交信息建议 `refactor: mechanically deobfuscate frontend source into src/`）；
-2. 从 `scripts/source/names/` 开始给核心 chunk 做语义命名（先跑模块台账脚本，列出 exports 与引用计数）；
-3. 再进入 `src/main.js` 拆分（先拆出纯函数/无 DOM 的 core/geometry 子模块，每拆一批跑一次 `npm run baseline:ui`）。
+1. `src/main.js` 仍是 26k 行单入口、函数名为 `fn1` 等占位名，需要语义命名与领域拆分；
+2. 50 个模块导出别名仍为 `a/b/c`，部分占位名（`local1` 等）尚未语义化；
+3. 没有原始 TS/JSX/sourcemap（原厂源码不可得，本阶段是保真重建而非还原原码）；
+4. 手工基线清单（`baseline/manual-checklist.md`）在 Phase 1 验收时执行一次，后续每个拆分批次跑自动化；
+5. 开发态 `npm run dev` 点击示例工程在本次冒烟中出现落入空工程（生产构建 `open-sample-frame` 基线正常），记为 Phase 2 待查；
+6. 阶段完成后可打 tag `phase1-source-baseline` 作为 Phase 2 起点，并在 README/CLAUDE 更新为最终说明。

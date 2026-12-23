@@ -1,3 +1,7 @@
+// 模块：contour-geometry
+// 职责：闭合轮廓与多边形面积/合法性校验
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import {
   B as materialCatalog_B,
   a as materialCatalog_a,

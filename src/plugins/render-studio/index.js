@@ -1,3 +1,7 @@
+// 内置插件：render-studio · 效果图渲染工作室 v1.0.0
+// 职责：面向铝型材家具的照片级 GPU 路径追踪渲染工作室，内置 3 套棚景与 5 种画幅导出。
+// 依赖：无；API 契约见 docs/plugin-api.md
+
 import "../../modules/internal-export-helper.js";
 import * as THREE from "three";
 import { OrbitControls as three_OrbitControls } from "three/addons/controls/OrbitControls.js";

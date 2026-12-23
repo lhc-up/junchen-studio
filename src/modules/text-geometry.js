@@ -1,3 +1,7 @@
+// 模块：text-geometry
+// 职责：3D 文字几何与字体加载
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import * as THREE from "three";
 import { Font as three_Font } from "three/addons/loaders/FontLoader.js";
 import { TextGeometry as three_TextGeometry } from "three/addons/geometries/TextGeometry.js";

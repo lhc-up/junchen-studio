@@ -1,3 +1,7 @@
+// 模块：product-thumbnail
+// 职责：成品缩略图渲染入口
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import { a as projectPreview_a } from "./project-preview.js";
 import "./profile-machining-mesh.js";
 import "./mesh-slicing.js";

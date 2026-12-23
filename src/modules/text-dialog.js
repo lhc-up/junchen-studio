@@ -1,3 +1,7 @@
+// 模块：text-dialog
+// 职责：3D 文字对话框（字体、内容、对齐）
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import {
   a as textGeometry_a,
   b as textGeometry_b,

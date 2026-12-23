@@ -1,3 +1,7 @@
+// 模块：profile-catalog
+// 职责：型材目录与默认型材规格
+// 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
+
 import {
   c as hardwareGeometry_c,
   d as hardwareGeometry_d,
