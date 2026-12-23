@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90" role="img" aria-label="角码内直角装配示意">
+  <rect width="160" height="90" rx="7" fill="#eaf2fb"/>
+  <path d="M12 58h74v20H12zM66 10h20v68H66z" fill="#b6cce2" stroke="#356ba7" stroke-width="2"/>
+  <path d="M49 45h22v19H49z" fill="#879fb6" stroke="#24364b" stroke-width="2"/>
+  <path d="M52 61V49l14 12z" fill="#6d879f"/>
+  <circle cx="57" cy="56" r="2.5" fill="#eaf2fb"/>
+  <circle cx="67" cy="50" r="2.5" fill="#eaf2fb"/>
+  <text x="101" y="48" font-size="17" font-family="Microsoft YaHei, sans-serif" fill="#24364b">角码</text>
+</svg>

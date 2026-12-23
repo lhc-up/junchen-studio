@@ -1,0 +1,1 @@
+{"id":"dimensions","name":"点对点尺寸标注","version":"0.1.0","apiVersion":1,"order":25,"requires":["modeling"],"entry":"index.js","description":"D 创建持久尺寸标注；T 仍为临时测量。标注保存语义端点，引用对象移动后自动更新。"}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:sketch="http://www.bohemiancoding.com/sketch/ns">
+    <!-- Generator: Sketch 3.3.3 (12072) - http://www.bohemiancoding.com/sketch -->
+    <title>cursor_rotate</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="Page-1-Icons-24x24" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" sketch:type="MSPage">
+        <g id="cursor_rotate" sketch:type="MSArtboardGroup" stroke-linecap="round">
+            <g id="Group-Copy" sketch:type="MSLayerGroup" transform="translate(5.000000, 5.500000)">
+                <path d="M9.765625,3.65848749 L12.9396965,0.484375 L13.46875,4.1875 L9.765625,3.65848749 L9.765625,3.65848749 Z" id="Stroke-24799" stroke="#FFFFFF" stroke-width="1.75" sketch:type="MSShapeGroup"></path>
+                <path d="M4.46875,9.02901251 L1.2946963,12.203125 L0.765625,8.5 L4.46875,9.02901251 L4.46875,9.02901251 Z" id="Stroke-24801" stroke="#FFFFFF" stroke-width="1.75" sketch:type="MSShapeGroup"></path>
+                <path d="M2.875,10.6236493 C4.28179285,12.0390844 6.29461952,12.6602169 8.24811683,12.2816909 C10.2016141,11.9031524 11.8413528,10.5742332 12.625,8.734375" id="Stroke-24802" stroke-opacity="0.9961" stroke="#FEFEFE" stroke-width="2.875" stroke-linejoin="round" sketch:type="MSShapeGroup"></path>
+                <path d="M11.359375,2.15760349 C9.95258215,0.742167395 7.93988038,0.121027395 5.98625817,0.499562859 C4.03276086,0.878098324 2.3931471,2.20701921 1.609375,4.046875" id="Stroke-24803" stroke-opacity="0.9961" stroke="#FEFEFE" stroke-width="2.875" stroke-linejoin="round" sketch:type="MSShapeGroup"></path>
+                <path d="M2.875,10.5398022 C4.26953426,11.9373039 6.26156572,12.5567717 8.20071911,12.1959862 C10.1397478,11.8351757 11.7770971,10.540402 12.578125,8.734375" id="Stroke-24808" stroke="#000000" stroke-width="1.875" stroke-linejoin="round" sketch:type="MSShapeGroup"></path>
+                <path d="M11.3125,2.14769167 C9.91796574,0.750194842 7.92593428,0.130729228 5.98678089,0.49151346 C4.0477522,0.852322686 2.41040286,2.1470793 1.609375,3.953125" id="Stroke-24809" stroke="#000000" stroke-width="1.875" stroke-linejoin="round" sketch:type="MSShapeGroup"></path>
+                <path d="M9.765625,3.65848749 L12.9396965,0.484375 L13.46875,4.1875 L9.765625,3.65848749 L9.765625,3.65848749 Z" id="Stroke-24805" stroke="#000000" stroke-width="0.625" fill="#000000" sketch:type="MSShapeGroup"></path>
+                <path d="M4.46875,9.02901251 L1.2946963,12.203125 L0.765625,8.5 L4.46875,9.02901251 L4.46875,9.02901251 Z" id="Stroke-24807" stroke="#000000" stroke-width="0.625" fill="#000000" sketch:type="MSShapeGroup"></path>
+            </g>
+        </g>
+    </g>
+</svg>

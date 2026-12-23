@@ -1,0 +1,1 @@
+{"id":"profile-edit","name":"型材断面编辑","version":"0.2.0","apiVersion":1,"order":15,"requires":["profiles","modeling"],"entry":"index.js","description":"右键 / P 激活断面推拉，固定对端定长；断面四点辅助 M 对点移动。"}

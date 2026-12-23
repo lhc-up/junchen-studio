@@ -1,0 +1,1 @@
+{"id":"materials","name":"材质与贴图","version":"0.1.0","apiVersion":1,"order":35,"requires":["modeling"],"entry":"index.js","description":"为型材、配件和板材分配工程内材质；贴图按内容哈希保存，不依赖外部绝对路径。"}

@@ -1,0 +1,1 @@
+{"format":"alu-tool-icons","version":1,"style":"original semantic line icons","groups":{"navigation":["orbit","pan"],"drawing":["line","panel"],"editing":["select","move","rotate","profile.stretch"],"inspection":["measure"]},"source":"Independent SVG artwork; command semantics are centralized in app/src/ui/tool-icons.js"}

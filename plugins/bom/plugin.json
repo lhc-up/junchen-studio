@@ -1,0 +1,1 @@
+{"id":"bom","name":"物料与下料清单","version":"0.1.0","apiVersion":1,"entry":"index.js","order":30,"description":"生成三类详细物料清单与推荐切割方案，导出独立 HTML 或 CSV；未知重量明确标注未提供。"}

@@ -1,0 +1,109 @@
+{
+  "name": "junchen-studio",
+  "version": "0.0.1",
+  "private": true,
+  "description": "峻晨木业Studio（junchen-studio）离线桌面版",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "node scripts/dev.cjs",
+    "build": "node scripts/build.cjs",
+    "start": "electron .",
+    "package": "node scripts/build.cjs && electron-builder --win",
+    "package:dir": "node scripts/build.cjs && electron-builder --win dir",
+    "format": "prettier --write \"dist/**/*.js\" \"plugins/**/*.js\" \"electron/**/*.{cjs,js}\" \"scripts/**/*.cjs\"",
+    "decrypt": "node scripts/decrypt-enc.cjs"
+  },
+  "dependencies": {
+    "@zip.js/zip.js": "2.25.0",
+    "fflate": "0.8.3",
+    "manifold-3d": "3.5.4",
+    "three": "0.183.2"
+  },
+  "devDependencies": {
+    "electron": "44.9.3",
+    "electron-builder": "^26.18.0",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.5"
+  },
+  "build": {
+    "appId": "cn.junchenstudio.junchen-studio.offline",
+    "productName": "峻晨木业Studio",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/main.cjs",
+      "electron/preload.cjs",
+      "electron/lib/**/*",
+      "electron/ruby/**/*",
+      "build/**/*",
+      "!build/assets/**/*",
+      "!build/vendor/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "public/assets",
+        "to": "app/app/assets"
+      },
+      {
+        "from": "public/vendor",
+        "to": "app/app/vendor"
+      },
+      {
+        "from": "desktop/local-bom-renderer.mjs",
+        "to": "app/desktop/local-bom-renderer.mjs"
+      },
+      {
+        "from": "desktop/rbz-shim.rb",
+        "to": "app/desktop/rbz-shim.rb"
+      },
+      {
+        "from": "electron/ruby/rbz-runner.rb",
+        "to": "app/desktop/rbz-runner.rb"
+      },
+      {
+        "from": "tools",
+        "to": "app/tools"
+      },
+      {
+        "from": "node_modules/three",
+        "to": "app/node_modules/three"
+      },
+      {
+        "from": "node_modules/fflate",
+        "to": "app/node_modules/fflate"
+      },
+      {
+        "from": "resources/marine-cam",
+        "to": "marine-cam"
+      },
+      {
+        "from": "resources/local-catalog",
+        "to": "local-catalog"
+      }
+    ],
+    "win": {
+      "icon": "public/assets/icons/junchen-studio.ico",
+      "artifactName": "峻晨木业Studio-v${version}.${ext}",
+      "target": [
+        "nsis",
+        "dir"
+      ]
+    },
+    "nsis": {
+      "include": "branding/customFinish.nsh",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "峻晨木业Studio",
+      "installerIcon": "branding/installerIcon.ico",
+      "uninstallerIcon": "branding/uninstallerIcon.ico",
+      "installerHeaderIcon": "branding/installerHeaderIcon.ico",
+      "installerSidebar": "branding/installerSidebar.bmp",
+      "installerHeader": "branding/installerHeader.bmp"
+    }
+  }
+}

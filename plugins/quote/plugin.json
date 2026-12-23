@@ -1,0 +1,1 @@
+{"id":"quote","name":"报价表生成器","version":"0.1.0","apiVersion":1,"entry":"index.js","order":35,"description":"沿用原六页报价界面；离线版在本机完成计算与 Excel 导出。"}

@@ -1,0 +1,1 @@
+{"id":"selection-report","name":"选中对象报告","version":"0.1.0","apiVersion":1,"entry":"index.js","description":"独立插件示例：订阅选择事件、注册面板和命令，无需修改主程序。"}

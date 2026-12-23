@@ -1,0 +1,403 @@
+[
+  {
+    "id": "jlcfa-txcx-h3-1515",
+    "abstractId": "PROF15-JLCFA-1515",
+    "sku": "TXCX-H3-1515",
+    "vendor": "JLCFA",
+    "name": "1515铝型材",
+    "category": "PROFILE",
+    "groupId": "T15M",
+    "groupName": "15 MM",
+    "groupOrder": 3,
+    "order": 1.01,
+    "subgroup": "LP",
+    "mesh": "assets/catalog/meshes/jlcfa-txcx-h3-1515.json",
+    "kind": "profile",
+    "color": "#b8bec4",
+    "status": "display-mesh",
+    "minLength": 50,
+    "maxLength": 6000,
+    "sourceHash": "d5bf704e85fe88104d52641b08a8629f7c33511ad49ef60af69d93c7ae3d4343",
+    "geometrySource": "supplier-section-drawing-polyline",
+    "assembly": "manual-placement",
+    "manufacturing": "unverified",
+    "meshHash": "d5bf704e85fe88104d52641b08a8629f7c33511ad49ef60af69d93c7ae3d4343",
+    "bounds": {
+      "min": [
+        -7.5,
+        -7.5,
+        0
+      ],
+      "max": [
+        7.5,
+        7.5,
+        10
+      ],
+      "size": [
+        15,
+        15,
+        10
+      ]
+    },
+    "baseLength": 10,
+    "connectionPorts": {
+      "runtimeCatalogId": "jlcfa-txcx-h3-1515",
+      "sku": "TXCX-H3-1515",
+      "vendor": "JLCFA",
+      "geometrySource": "supplier-section-drawing-polyline",
+      "sourceHash": "d5bf704e85fe88104d52641b08a8629f7c33511ad49ef60af69d93c7ae3d4343",
+      "profileGroup": "JLCFA-T15",
+      "sizeX": 15,
+      "sizeY": 15,
+      "holes": [
+        {
+          "key": "drawing:hole:0",
+          "localAxis": [
+            0,
+            0,
+            -1
+          ],
+          "localPoint": [
+            0,
+            0,
+            0
+          ],
+          "diameter": 3.4,
+          "connectable": true,
+          "profileAttachable": true
+        }
+      ],
+      "slots": [
+        {
+          "key": "drawing:slot:1:0",
+          "localPoint": [
+            0,
+            7.5,
+            0
+          ],
+          "localAxis": [
+            0,
+            1,
+            0
+          ],
+          "faceIndex": 1,
+          "closed": false,
+          "connectable": true,
+          "profileAttachable": true
+        },
+        {
+          "key": "drawing:slot:2:0",
+          "localPoint": [
+            7.5,
+            0,
+            0
+          ],
+          "localAxis": [
+            1,
+            0,
+            0
+          ],
+          "faceIndex": 2,
+          "closed": false,
+          "connectable": true,
+          "profileAttachable": true
+        },
+        {
+          "key": "drawing:slot:3:0",
+          "localPoint": [
+            0,
+            -7.5,
+            0
+          ],
+          "localAxis": [
+            0,
+            -1,
+            0
+          ],
+          "faceIndex": 3,
+          "closed": false,
+          "connectable": true,
+          "profileAttachable": true
+        },
+        {
+          "key": "drawing:slot:4:0",
+          "localPoint": [
+            -7.5,
+            0,
+            0
+          ],
+          "localAxis": [
+            -1,
+            0,
+            0
+          ],
+          "faceIndex": 4,
+          "closed": false,
+          "connectable": true,
+          "profileAttachable": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "jlcfa-txck-h6-3090",
+    "abstractId": "PROF30-JLCFA-3090",
+    "sku": "TXCK-H6-3090",
+    "vendor": "JLCFA",
+    "name": "3090铝型材",
+    "category": "PROFILE",
+    "groupId": "T30M",
+    "groupName": "30 MM",
+    "groupOrder": 6,
+    "order": 1.09,
+    "subgroup": "LP",
+    "mesh": "assets/catalog/meshes/jlcfa-txck-h6-3090.json",
+    "image": "assets/catalog/images/jlcfa-txck-h6-3090.png",
+    "kind": "profile",
+    "color": "#b8bec4",
+    "status": "display-mesh",
+    "minLength": 50,
+    "maxLength": 6000,
+    "sourceHash": "9101c956fcbb82d33ce871e53420f8daa233385700bc31c03f11dab2311ba2b0",
+    "sourceDrawing": "https://static.jlcfa.com/Serial/T01/TXCK/516783832916340738.pdf",
+    "sourceDrawingPage": 4,
+    "geometrySource": "supplier-section-drawing-polyline",
+    "sectionAreaMm2": 804.52,
+    "weightKgPerM": 2.17,
+    "assembly": "manual-placement",
+    "manufacturing": "unverified",
+    "meshHash": "5a971a0e9c7661dc6a5b6dfb5bf0e8607b02e7aacefcc4c3e61776343c4ea169",
+    "bounds": {
+      "min": [
+        -15,
+        -45,
+        0
+      ],
+      "max": [
+        15,
+        45,
+        10
+      ],
+      "size": [
+        30,
+        90,
+        10
+      ]
+    },
+    "baseLength": 10,
+    "connectionPorts": {
+      "runtimeCatalogId": "jlcfa-txck-h6-3090",
+      "sku": "TXCK-H6-3090",
+      "vendor": "JLCFA",
+      "geometrySource": "supplier-section-drawing-polyline",
+      "sourceHash": "9101c956fcbb82d33ce871e53420f8daa233385700bc31c03f11dab2311ba2b0",
+      "profileGroup": "T30M",
+      "sizeX": 30,
+      "sizeY": 90,
+      "holes": [
+        {
+          "key": "drawing:hole:-30",
+          "localAxis": [
+            0,
+            0,
+            -1
+          ],
+          "localPoint": [
+            0,
+            -30,
+            0
+          ],
+          "diameter": 6.8,
+          "connectable": true,
+          "profileAttachable": true
+        },
+        {
+          "key": "drawing:hole:0",
+          "localAxis": [
+            0,
+            0,
+            -1
+          ],
+          "localPoint": [
+            0,
+            0,
+            0
+          ],
+          "diameter": 6.8,
+          "connectable": true,
+          "profileAttachable": true
+        },
+        {
+          "key": "drawing:hole:30",
+          "localAxis": [
+            0,
+            0,
+            -1
+          ],
+          "localPoint": [
+            0,
+            30,
+            0
+          ],
+          "diameter": 6.8,
+          "connectable": true,
+          "profileAttachable": true
+        }
+      ],
+      "slots": [
+        {
+          "key": "drawing:slot:1:0",
+          "localPoint": [
+            0,
+            45,
+            0
+          ],
+          "localAxis": [
+            0,
+            1,
+            0
+          ],
+          "faceIndex": 1,
+          "closed": false,
+          "connectable": true,
+          "profileAttachable": true,
+          "crossBushing": 30,
+          "maytecType": "F"
+        },
+        {
+          "key": "drawing:slot:2:-30",
+          "localPoint": [
+            15,
+            -30,
+            0
+          ],
+          "localAxis": [
+            1,
+            0,
+            0
+          ],
+          "faceIndex": 2,
+          "closed": false,
+          "connectable": true,
+          "profileAttachable": true,
+          "crossBushing": 30,
+          "maytecType": "F"
+        },
+        {
+          "key": "drawing:slot:2:0",
+          "localPoint": [
+            15,
+            0,
+            0
+          ],
+          "localAxis": [
+            1,
+            0,
+            0
+          ],
+          "faceIndex": 2,
+          "closed": false,
+          "connectable": true,
+          "profileAttachable": true,
+          "crossBushing": 30,
+          "maytecType": "F"
+        },
+        {
+          "key": "drawing:slot:2:30",
+          "localPoint": [
+            15,
+            30,
+            0
+          ],
+          "localAxis": [
+            1,
+            0,
+            0
+          ],
+          "faceIndex": 2,
+          "closed": false,
+          "connectable": true,
+          "profileAttachable": true,
+          "crossBushing": 30,
+          "maytecType": "F"
+        },
+        {
+          "key": "drawing:slot:3:0",
+          "localPoint": [
+            0,
+            -45,
+            0
+          ],
+          "localAxis": [
+            0,
+            -1,
+            0
+          ],
+          "faceIndex": 3,
+          "closed": false,
+          "connectable": true,
+          "profileAttachable": true,
+          "crossBushing": 30,
+          "maytecType": "F"
+        },
+        {
+          "key": "drawing:slot:4:-30",
+          "localPoint": [
+            -15,
+            -30,
+            0
+          ],
+          "localAxis": [
+            -1,
+            0,
+            0
+          ],
+          "faceIndex": 4,
+          "closed": false,
+          "connectable": true,
+          "profileAttachable": true,
+          "crossBushing": 30,
+          "maytecType": "F"
+        },
+        {
+          "key": "drawing:slot:4:0",
+          "localPoint": [
+            -15,
+            0,
+            0
+          ],
+          "localAxis": [
+            -1,
+            0,
+            0
+          ],
+          "faceIndex": 4,
+          "closed": false,
+          "connectable": true,
+          "profileAttachable": true,
+          "crossBushing": 30,
+          "maytecType": "F"
+        },
+        {
+          "key": "drawing:slot:4:30",
+          "localPoint": [
+            -15,
+            30,
+            0
+          ],
+          "localAxis": [
+            -1,
+            0,
+            0
+          ],
+          "faceIndex": 4,
+          "closed": false,
+          "connectable": true,
+          "profileAttachable": true,
+          "crossBushing": 30,
+          "maytecType": "F"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>登录 · 峻晨木业Studio</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ws: wss:; object-src 'none'; base-uri 'self'">
+  <link rel="stylesheet" href="/design-tokens.css">
+  <link rel="stylesheet" href="/account.css">
+  <script type="module" src="/account-login.js"></script>
+</head>
+<body>
+  <main class="login-shell">
+    <aside class="login-brand">
+      <div class="brand-head">
+        <img class="brand-logo" src="/assets/icons/junchen-studio.png" alt="峻晨木业Studio">
+        <div>
+          <div class="brand-title">峻晨木业</div>
+          <div class="brand-sub">JUNCHEN STUDIO</div>
+        </div>
+      </div>
+      <div class="brand-hero">
+        <h2>精密工业铝型材<br>三维设计工作台</h2>
+        <p>从型材框架搭建、板材与光轴装配，到一键加工图与采购清单。</p>
+      </div>
+      <ul class="brand-points">
+        <li>实时三维推拉建模与精准吸附</li>
+        <li>自动生成加工孔图、DXF 与下料单</li>
+        <li>工程文件缩略图预览与多窗口协同</li>
+      </ul>
+      <div class="brand-foot">JUNCHEN STUDIO · 离线本地版</div>
+    </aside>
+    <section class="login-panel">
+      <h1>本地账号登录</h1>
+      <p class="lead">离线版账号仅保存在本机，不联网验证。</p>
+      <form id="login-form">
+        <label>手机号<input id="phone" name="phone" inputmode="tel" autocomplete="username" placeholder="请输入 11 位手机号" pattern="1[3-9][0-9]{9}" required maxlength="11"></label>
+        <label>密码<input id="password" name="password" type="password" autocomplete="current-password" placeholder="请输入登录密码" required minlength="1" maxlength="256"></label>
+        <p id="message" role="status">请输入手机号和密码；首次登录会自动创建本地账号</p>
+        <button id="login" type="submit">登录工作台</button>
+      </form>
+      <div class="register-box">
+        <p class="help">本地模式无需联网注册：输入新的手机号和密码登录，即在本机创建账号。</p>
+        <button id="register" type="button">本地账号说明</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

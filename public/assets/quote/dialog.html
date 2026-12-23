@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>铝型材报价表生成器</title>
+<style>
+  :root{
+    --accent:#4A6FA5; --accent-d:#3A5A8C; --accent-l:#EDF3FB;
+    --line:#D8DDE5; --line-s:#E8ECF1; --bg:#F4F6F9; --panel:#FFFFFF;
+    --text:#25303D; --muted:#7B8794; --red:#C0392B; --green:#2E7D5B;
+    --gold:#B57E28;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;}
+  body{
+    background:var(--bg); color:var(--text);
+    font:13px/1.55 "Microsoft YaHei","微软雅黑",Arial,sans-serif;
+    display:flex; flex-direction:column; height:100vh; overflow:hidden;
+  }
+
+  /* ---------- 顶部 ---------- */
+  header{
+    display:flex; align-items:center; gap:10px; padding:10px 14px;
+    background:linear-gradient(180deg,#FFFFFF,#F7F9FC);
+    border-bottom:1px solid var(--line); flex:0 0 auto;
+  }
+  .brand{font-size:15px;font-weight:700;color:#1F3864;letter-spacing:.3px;}
+  .brand .ver{font-size:11px;font-weight:400;color:var(--muted);margin-left:4px;}
+  .spacer{flex:1;}
+  select,input,button,textarea{font-family:inherit;font-size:13px;color:var(--text);}
+  select,input,textarea{
+    border:1px solid var(--line); border-radius:5px; padding:5px 7px; background:#fff; outline:none;
+  }
+  select:focus,input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(74,111,165,.13);}
+  button{
+    border:1px solid var(--line); background:#fff; border-radius:5px; padding:6px 12px;
+    cursor:pointer; transition:.12s;
+  }
+  button:hover{border-color:var(--accent);color:var(--accent-d);background:var(--accent-l);}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;}
+  button.primary:hover{background:var(--accent-d);color:#fff;}
+  button.ghost{background:transparent;border-color:transparent;color:var(--muted);padding:4px 8px;}
+  button.ghost:hover{color:var(--red);background:#FDF0EF;border-color:transparent;}
+  button.mini{padding:3px 9px;font-size:12px;}
+  button:disabled{opacity:.45;cursor:not-allowed;}
+
+  /* ---------- 提示条 ---------- */
+  #toast{
+    flex:0 0 auto; display:none; padding:8px 14px; font-size:12.5px;
+    border-bottom:1px solid var(--line);
+  }
+  #toast.ok{display:block;background:#EAF6F0;color:var(--green);border-color:#CBE7D9;}
+  #toast.err{display:block;background:#FDEEEC;color:var(--red);border-color:#F5CFCA;}
+  #toast.info{display:block;background:var(--accent-l);color:var(--accent-d);}
+
+  /* ---------- 页签 ---------- */
+  nav.tabs{display:flex;gap:2px;padding:8px 14px 0;background:transparent;flex:0 0 auto;overflow-x:auto;}
+  nav.tabs button{
+    border:none;border-bottom:2.5px solid transparent;border-radius:5px 5px 0 0;
+    background:transparent;padding:8px 13px;color:var(--muted);font-weight:600;white-space:nowrap;
+  }
+  nav.tabs button:hover{background:#fff;color:var(--accent-d);border-bottom-color:transparent;}
+  nav.tabs button.active{background:#fff;color:var(--accent-d);border-bottom-color:var(--accent);box-shadow:0 -1px 3px rgba(0,0,0,.04);}
+  .badge{
+    display:inline-block;min-width:19px;padding:0 5px;margin-left:5px;border-radius:9px;
+    background:#E4E9F0;color:#5A6775;font-size:11px;line-height:17px;text-align:center;
+  }
+  nav.tabs button.active .badge{background:var(--accent);color:#fff;}
+
+  /* ---------- 主体 ---------- */
+  main{flex:1 1 auto;overflow:auto;padding:0 14px 14px;}
+  section.tab{display:none;background:#fff;border:1px solid var(--line);border-top:none;
+    border-radius:0 0 8px 8px;padding:14px;min-height:100%;}
+  section.tab.active{display:block;}
+
+  .bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:11px;}
+  .bar .hint{font-size:12px;color:var(--muted);}
+  .field{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#4A5666;}
+  .field input{width:64px;text-align:right;}
+
+  /* ---------- 表格 ---------- */
+  table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  thead th{
+    background:#F7F9FC;border:1px solid var(--line);padding:7px 6px;font-weight:600;
+    color:#4A5666;position:sticky;top:0;z-index:2;white-space:nowrap;
+  }
+  tbody td{border:1px solid var(--line-s);padding:3px 5px;}
+  tbody tr:nth-child(even) td{background:#FCFDFE;}
+  tbody tr:hover td{background:var(--accent-l);}
+  td.num,th.num{text-align:right;}
+  td.ctr,th.ctr{text-align:center;}
+  td.calc{color:var(--accent-d);font-variant-numeric:tabular-nums;}
+  td.amount{color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums;}
+  tbody input{width:100%;border:1px solid transparent;background:transparent;padding:4px 5px;border-radius:4px;}
+  tbody input:hover{border-color:var(--line);background:#fff;}
+  tbody input:focus{border-color:var(--accent);background:#fff;}
+  tbody input.numtxt{text-align:right;}
+  .rowdel{color:#B9C2CC;cursor:pointer;border:none;background:none;font-size:14px;line-height:1;}
+  .rowdel:hover{color:var(--red);}
+  .empty{padding:30px;text-align:center;color:var(--muted);}
+  tfoot td{background:#F7F9FC;font-weight:700;border:1px solid var(--line);padding:7px 6px;}
+
+  /* ---------- 单元格内小三角 / 弹出面板 ---------- */
+  .cellflex{display:flex;align-items:center;gap:3px;}
+  .cellflex input{flex:1;min-width:0;}
+  .tri{border:1px solid var(--line);background:#fff;border-radius:4px;width:22px;height:23px;
+       line-height:1;padding:0;cursor:pointer;color:var(--muted);flex:0 0 auto;font-size:10px;}
+  .tri:hover{border-color:var(--accent);color:var(--accent-d);background:var(--accent-l);}
+  .tri.on{border-color:var(--accent);color:#fff;background:var(--accent);}
+  .ptext{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#4A5666;}
+  .ptext i{color:#B9C2CC;font-style:normal;}
+  .matspec{display:flex;flex-direction:column;line-height:1.25;}
+  .matspec em{font-style:normal;font-size:11px;color:#8A94A0;}
+  .popover{position:fixed;z-index:80;background:#fff;border:1px solid var(--line);border-radius:8px;
+    box-shadow:0 8px 26px rgba(0,0,0,.16);padding:9px 10px;min-width:310px;max-width:430px;
+    max-height:370px;overflow:auto;font-size:12.5px;}
+  .popover h4{margin:0 0 7px;font-size:11.5px;color:var(--accent-d);}
+  .popover .psearch{width:100%;box-sizing:border-box;margin:2px 0 7px;padding:4px 8px;
+    border:1px solid var(--line);border-radius:5px;font-size:12px;outline:none;}
+  .popover .psearch:focus{border-color:var(--accent);}
+  .popover .opt{padding:5px 8px;border-radius:5px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;}
+  .popover .opt:hover{background:var(--accent-l);color:var(--accent-d);}
+  .popover .opt .p{color:var(--muted);font-size:11.5px;white-space:nowrap;}
+  .popover .pgroup{font-size:11px;font-weight:700;color:#8A94A0;margin:9px 0 3px;}
+  .popover .pgroup:first-of-type{margin-top:2px;}
+  .popover .prow{display:flex;align-items:center;gap:7px;padding:3px 2px;}
+  .popover .prow .nm{flex:1;}
+  .popover .prow .p{color:var(--muted);font-size:11.5px;white-space:nowrap;}
+  .popover .prow input[type=number]{width:60px;text-align:right;padding:2px 5px;}
+  .popover .popper-foot{margin-top:9px;padding-top:7px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--muted);}
+
+  /* ---------- 未识别零件 ---------- */
+  .unknown{border:1px solid #EBD6A8;background:#FEFAF0;border-radius:8px;padding:11px 13px;margin-bottom:12px;}
+  .unknown-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:#8A6116;margin-bottom:8px;}
+  .unknown-head b{color:#B57E28;font-size:14px;}
+  .unknown table{margin-top:4px;}
+  .unknown thead th{background:#FBF3E2;border-color:#EDDFC2;color:#8A6116;position:static;}
+  .unknown tbody td{border-color:#EEE2C9;background:#fff;}
+  .unknown tbody tr:nth-child(even) td{background:#FDFAF3;}
+  .uk-btn{font-size:11.5px;padding:2px 8px;border-radius:11px;border:1px solid var(--line);background:#fff;cursor:pointer;}
+  .uk-btn:hover{border-color:var(--accent);color:var(--accent-d);background:var(--accent-l);}
+
+  /* ---------- 配件目录 ---------- */
+  .cat-wrap{max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:7px;padding:9px 11px;background:#FBFCFE;margin-bottom:12px;}
+  .cat-group{margin-bottom:8px;}
+  .cat-group:last-child{margin-bottom:0;}
+  .cat-title{font-size:11.5px;font-weight:700;color:var(--accent-d);margin-bottom:5px;}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;}
+  .chip{
+    display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:13px;
+    border:1px solid var(--line);background:#fff;font-size:12px;cursor:pointer;transition:.12s;
+  }
+  .chip:hover{border-color:var(--accent);background:var(--accent-l);color:var(--accent-d);}
+  .chip .p{color:var(--muted);font-size:11px;}
+  .chip:hover .p{color:var(--accent);}
+  .chip.star{border-color:#EBD6A8;background:#FEFAF0;}
+  .chip.star .p{color:var(--gold);}
+
+  /* ---------- 价格库 ---------- */
+  .card{border:1px solid var(--line);border-radius:8px;padding:13px;margin-bottom:14px;background:#FDFEFF;}
+  .card h3{margin:0 0 10px;font-size:13px;color:#1F3864;display:flex;align-items:center;gap:8px;}
+  .card h3 .tip{font-weight:400;font-size:11.5px;color:var(--muted);}
+  .saveflag{font-weight:400;font-size:11.5px;color:#2E7D32;opacity:0;transition:opacity .25s;}
+  .saveflag.on{opacity:1;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .form-row{display:flex;align-items:center;gap:9px;margin-bottom:8px;}
+  .form-row label{width:82px;flex:0 0 auto;color:#4A5666;font-size:12.5px;}
+  .form-row input,.form-row select{flex:1;min-width:0;}
+  .form-row .btn-row{display:flex;gap:6px;}
+
+  /* ---------- 底栏 ---------- */
+  footer{
+    flex:0 0 auto;display:flex;align-items:center;gap:16px;padding:10px 16px;
+    background:#fff;border-top:1px solid var(--line);box-shadow:0 -2px 8px rgba(0,0,0,.04);
+  }
+  .sumline{display:flex;gap:14px;font-size:12.5px;color:#4A5666;flex-wrap:wrap;}
+  .sumline b{color:var(--accent-d);font-variant-numeric:tabular-nums;}
+  .grand{font-size:20px;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums;}
+  .grand-label{font-size:12.5px;color:var(--muted);text-align:right;line-height:1.2;}
+  .outdir{font-size:11.5px;color:var(--muted);max-width:330px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .spin{display:inline-block;width:12px;height:12px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:5px;}
+  @keyframes sp{to{transform:rotate(360deg);}}
+  #draftChoice{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:rgba(20,38,62,.45);}
+  #draftChoice[hidden]{display:none;}
+  .draft-choice-card{width:min(520px,calc(100% - 32px));padding:22px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 36px #1222384d;}
+  .draft-choice-card h2{margin:0 0 9px;font-size:18px;color:#1F3864;}
+  .draft-choice-card p{margin:0 0 16px;line-height:1.7;}
+  .draft-choice-actions{display:flex;gap:10px;justify-content:flex-end;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">铝型材报价表生成器<span class="ver" id="ver">v1.6.1</span></div>
+  <div class="spacer"></div>
+  <div class="field">
+    <span>扫描范围</span>
+    <select id="scope" style="width:130px">
+      <option value="model">整个模型</option>
+      <option value="selection">仅当前选择</option>
+    </select>
+  </div>
+  <button id="btnScan" class="primary">扫描模型</button>
+</header>
+
+<div id="toast"></div>
+
+<nav class="tabs">
+  <button data-tab="profile" class="active" title="数量为型材支数">① 型材<span class="badge" id="bgProfile">0</span></button>
+  <button data-tab="accessory">② 配件五金<span class="badge" id="bgAcc">0</span></button>
+  <button data-tab="board" title="数量为板材件数">③ 板材<span class="badge" id="bgBoard">0</span></button>
+  <button data-tab="extra">④ 其他费用<span class="badge" id="bgExtra">0</span></button>
+  <button data-tab="catalog">⑤ 价格库</button>
+  <button data-tab="meta">⑥ 客户信息</button>
+</nav>
+
+<main>
+
+  <!-- 未归类零件提示：六个页签都可见 -->
+    <div class="unknown" id="unknownBox" style="display:none">
+      <div class="unknown-head">
+        <span>⚠ 有 <b id="ukCount">0</b> 个零件没能自动判定是型材还是板材，请你点一下归类：</span>
+        <span class="spacer" style="flex:1"></span>
+        <button class="mini" data-ukall="board">全部按板材加入</button>
+        <button class="mini" data-ukall="profile">全部按型材加入</button>
+        <button class="mini" id="ukDismiss">忽略</button>
+      </div>
+      <table id="tblUnknown">
+        <thead><tr>
+          <th style="width:24%">材质名</th>
+          <th style="width:20%">组件定义</th>
+          <th class="num" style="width:9%">长(mm)</th>
+          <th class="num" style="width:9%">宽(mm)</th>
+          <th class="num" style="width:9%">厚(mm)</th>
+          <th class="num" style="width:8%">数量</th>
+          <th class="ctr" style="width:24%">归类为</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+  <!-- ==================== ① 型材 ==================== -->
+  <section class="tab active" id="tab-profile">
+    <div class="bar">
+      <button id="btnScan2" class="primary mini">扫描模型</button>
+      <button id="btnAddProfile" class="mini">＋ 手动加一行</button>
+      <button id="btnClearProfile" class="mini">清空</button>
+      <div class="spacer"></div>
+      <div class="field"><span>切割损耗</span><input id="lossRate" class="numtxt" value="3"><span>%</span></div>
+      <span class="hint">计价米数 = 长×数量÷1000÷(1−损耗率)，与你的历史报价单算法一致</span>
+    </div>
+    <table id="tblProfile">
+      <thead><tr>
+        <th style="width:17%">报价型号</th>
+        <th style="width:15%">模型材质名</th>
+        <th class="num" style="width:7%">长度(mm)</th>
+        <th class="num" style="width:6%">数量</th>
+        <th class="num" style="width:9%">单价(元/米)</th>
+        <th style="width:17%">加工备注</th>
+        <th class="num" style="width:8%">加工费</th>
+        <th class="num" style="width:8%">米数</th>
+        <th class="num" style="width:9%">金额(元)</th>
+        <th class="ctr" style="width:4%"></th>
+      </tr></thead>
+      <tbody></tbody>
+      <tfoot><tr>
+        <td colspan="3">合计</td>
+        <td class="num" id="pfQty">0</td>
+        <td></td>
+        <td></td>
+        <td class="num" id="pfProcess">0.00</td>
+        <td class="num" id="pfMeters">0.000</td>
+        <td class="num" id="pfAmount">0.00</td>
+        <td></td>
+      </tr></tfoot>
+    </table>
+    <div class="empty" id="emptyProfile">还没有型材数据。点左上角「扫描模型」自动读取，或手动加行。</div>
+  </section>
+
+  <!-- ==================== ② 配件 ==================== -->
+  <section class="tab" id="tab-accessory">
+    <div class="bar">
+      <input id="catSearch" placeholder="搜索配件（如：滑轨、角码、福马轮）" style="width:260px">
+      <button id="btnAddAcc" class="mini">＋ 自定义配件</button>
+      <button id="btnClearAcc" class="mini">清空</button>
+      <span class="hint">点目录里的配件直接加入清单，单价自动带出，可改</span>
+    </div>
+    <div class="cat-wrap" id="catWrap"></div>
+    <table id="tblAcc">
+      <thead><tr>
+        <th style="width:24%">配件名称</th>
+        <th style="width:14%">类别</th>
+        <th class="num" style="width:9%">数量</th>
+        <th class="ctr" style="width:8%">单位</th>
+        <th class="num" style="width:11%">单价(元)</th>
+        <th class="num" style="width:12%">金额(元)</th>
+        <th class="ctr" style="width:5%"></th>
+      </tr></thead>
+      <tbody></tbody>
+      <tfoot><tr>
+        <td colspan="5">配件合计</td>
+        <td class="num" id="acAmount">0.00</td>
+        <td></td>
+      </tr></tfoot>
+    </table>
+    <div class="empty" id="emptyAcc">配件清单为空。从上面的目录点选，或点「自定义配件」。</div>
+  </section>
+
+  <!-- ==================== ③ 板材 ==================== -->
+  <section class="tab" id="tab-board">
+    <div class="bar">
+      <button id="btnScan3" class="primary mini">扫描模型</button>
+      <button id="btnAddBoard" class="mini">＋ 手动加一行</button>
+      <button id="btnClearBoard" class="mini">清空</button>
+      <span class="hint">板材按 长×宽÷1000000×数量 算面积，再乘每平米单价</span>
+    </div>
+    <table id="tblBoard">
+      <thead><tr>
+        <th style="width:18%">板材名称</th>
+        <th style="width:14%">模型材质名</th>
+        <th class="num" style="width:8%">长(mm)</th>
+        <th class="num" style="width:8%">宽(mm)</th>
+        <th class="num" style="width:7%">厚(mm)</th>
+        <th class="num" style="width:7%">数量</th>
+        <th class="num" style="width:9%">面积(㎡)</th>
+        <th class="num" style="width:10%">单价(元/㎡)</th>
+        <th class="num" style="width:10%">金额(元)</th>
+        <th class="ctr" style="width:5%"></th>
+      </tr></thead>
+      <tbody></tbody>
+      <tfoot><tr>
+        <td colspan="6">板材合计</td>
+        <td class="num" id="bdArea">0.000</td>
+        <td></td>
+        <td class="num" id="bdAmount">0.00</td>
+        <td></td>
+      </tr></tfoot>
+    </table>
+    <div class="empty" id="emptyBoard">板材清单为空。扫描模型会自动识别板件，也可手动加行。</div>
+  </section>
+
+  <!-- ==================== ④ 其他费用 ==================== -->
+  <section class="tab" id="tab-extra">
+    <div class="bar">
+      <button id="btnAddExtra" class="mini">＋ 加一行</button>
+      <button class="mini" data-preset="运费">运费</button>
+      <button class="mini" data-preset="包装费">包装费</button>
+      <button class="mini" data-preset="打孔加工费">打孔加工费</button>
+      <button class="mini" data-preset="安装费">安装费</button>
+      <button id="btnClearExtra" class="mini">清空</button>
+    </div>
+    <table id="tblExtra">
+      <thead><tr>
+        <th style="width:24%">项目名称</th>
+        <th style="width:20%">说明</th>
+        <th class="num" style="width:9%">数量</th>
+        <th class="ctr" style="width:8%">单位</th>
+        <th class="num" style="width:11%">单价(元)</th>
+        <th class="num" style="width:12%">金额(元)</th>
+        <th class="ctr" style="width:5%"></th>
+      </tr></thead>
+      <tbody></tbody>
+      <tfoot><tr>
+        <td colspan="5">杂费合计</td>
+        <td class="num" id="exAmount">0.00</td>
+        <td></td>
+      </tr></tfoot>
+    </table>
+  </section>
+
+  <!-- ==================== ⑤ 价格库 ==================== -->
+  <!-- 输出设置 v1.6.3 搬到「⑥ 客户信息」了：那页填客户和落款，顺手把存哪儿一起定掉 -->
+  <section class="tab" id="tab-catalog">
+    <div class="card">
+      <h3>型材价格表 <span class="tip">关键词全部命中才匹配，越具体越靠前；如「3030,2.0」排在「3030」前面</span>
+        <span class="spacer" style="flex:1"></span>
+        <span class="saveflag" id="ppSavedTip"></span>
+        <button class="mini" id="btnAddPp">＋ 加一行</button>
+        <button class="mini" id="btnRestore">恢复出厂默认</button>
+      </h3>
+      <table id="tblPp">
+        <thead><tr>
+          <th style="width:26%">关键词（逗号分隔）</th>
+          <th style="width:34%">名称</th>
+          <th class="num" style="width:18%">单价(元/米)</th>
+          <th class="ctr" style="width:8%">上移</th>
+          <th class="ctr" style="width:8%">删除</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="form-row" style="margin-top:10px">
+        <label>未命中兜底</label>
+        <input id="fbProfile" class="numtxt" style="max-width:110px;text-align:right">
+        <span style="color:var(--muted);font-size:12px">元/米</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>板材价格表 <span class="tip">单位：元/㎡</span>
+        <span style="flex:1"></span>
+        <button class="mini" id="btnAddBp">＋ 加一行</button>
+      </h3>
+      <table id="tblBp">
+        <thead><tr>
+          <th style="width:26%">关键词（逗号分隔）</th>
+          <th style="width:34%">名称</th>
+          <th class="num" style="width:18%">单价(元/㎡)</th>
+          <th class="ctr" style="width:8%">上移</th>
+          <th class="ctr" style="width:8%">删除</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="form-row" style="margin-top:10px">
+        <label>未命中兜底</label>
+        <input id="fbBoard" class="numtxt" style="max-width:110px;text-align:right">
+        <span style="color:var(--muted);font-size:12px">元/㎡</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>加工项目录 <span class="tip">「加工备注」三角展开的二级目录就是这里的「类别」；攻丝 1.5 元/面、沉头孔与通孔 2 元/个，按需改</span>
+        <span style="flex:1"></span>
+        <button class="mini" id="btnAddProc">＋ 加一行</button>
+      </h3>
+      <table id="tblProc">
+        <thead><tr>
+          <th style="width:24%">类别（二级目录）</th>
+          <th style="width:32%">加工名称</th>
+          <th class="ctr" style="width:14%">单位</th>
+          <th class="num" style="width:20%">单价(元)</th>
+          <th class="ctr" style="width:10%">删除</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>配件目录 <span class="tip">这里改单价，② 配件页点选时自动带出</span>
+        <span style="flex:1"></span>
+        <button class="mini" id="btnAddCat">＋ 加一行</button>
+      </h3>
+      <div style="max-height:340px;overflow:auto">
+      <table id="tblCat">
+        <thead><tr>
+          <th style="width:26%">类别</th>
+          <th style="width:34%">配件名称</th>
+          <th class="num" style="width:16%">单价(元)</th>
+          <th class="ctr" style="width:12%">单位</th>
+          <th class="ctr" style="width:8%">删除</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      </div>
+    </div>
+
+    <div class="bar" style="margin-bottom:0">
+      <button class="primary" id="btnSaveSettings">保存价格库与设置</button>
+      <span class="hint">改完自动保存（停手 0.7 秒就存），这个按钮是手动再存一次保险用的</span>
+    </div>
+  </section>
+
+  <!-- ==================== ⑥ 客户信息 ==================== -->
+  <section class="tab" id="tab-meta">
+    <div class="grid2">
+      <div class="card">
+        <h3>基础信息</h3>
+        <div class="form-row"><label>工作室名称</label><input id="mStudio"></div>
+        <div class="form-row"><label>客服</label><input id="mService"></div>
+        <div class="form-row"><label>客户名称</label><input id="mCustomer" placeholder="会写进报价单，也用于文件名"></div>
+        <div class="form-row"><label>收货地址</label><input id="mAddress"></div>
+        <div class="form-row"><label>联系方式</label><input id="mContact"></div>
+        <div class="form-row"><label>落款电话</label><input id="mPhone"></div>
+        <div class="form-row"><label>工作表名</label><input id="mSheetName"></div>
+      </div>
+      <div class="card">
+        <h3>报价单文案</h3>
+        <div class="form-row" style="align-items:flex-start">
+          <label style="padding-top:5px">税票说明</label>
+          <input id="mTaxNote">
+        </div>
+        <div class="form-row" style="align-items:flex-start">
+          <label style="padding-top:5px">下单提示</label>
+          <input id="mOrderNotice">
+        </div>
+        <div class="form-row" style="align-items:flex-start">
+          <label style="padding-top:5px">收货提示</label>
+          <textarea id="mNotice" rows="5" style="resize:vertical"></textarea>
+        </div>
+        <div class="form-row" style="align-items:flex-start">
+          <label style="padding-top:5px">落款行</label>
+          <textarea id="mFooterText" rows="2" style="resize:vertical"></textarea>
+        </div>
+        <div class="hint" style="color:var(--muted);font-size:12px;line-height:1.7">
+          标准尺寸一栏可留空让 Excel 自行计算时显示；
+          报价单按「一、铝型材 / 二、配件 / 三、板材 / 四、其他费用 / 总价」的顺序排版。
+        </div>
+      </div>
+    </div>
+
+    <!-- v1.6.3：输出设置从「⑤ 价格库」搬过来。填客户信息的时候顺手定掉存哪儿，
+         不用再切回价格库那一页找。切割损耗率跟①型材页是同一个数，两边改都一样。 -->
+    <div class="card">
+      <h3>输出设置 <span class="tip">生成的文件放这里，文件名自动带客户名和日期</span></h3>
+      <div class="form-row">
+        <label>输出文件夹</label>
+        <input id="outputDir" readonly>
+        <div class="btn-row">
+          <button class="mini" id="btnPickDir">选择…</button>
+          <button class="mini" id="btnOpenDir">打开</button>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>文件格式</label>
+        <div style="font-size:12.5px;color:var(--muted)">只输出标准 .xlsx（Excel / WPS 直接打开，版式与你手调的基准一致）</div>
+      </div>
+      <div class="form-row">
+        <label>切割损耗率</label>
+        <input id="lossRate2" class="numtxt" style="max-width:90px;text-align:right">
+        <span style="color:var(--muted);font-size:12px">%　与①型材页同步</span>
+      </div>
+      <div class="hint" style="color:var(--muted);font-size:12px;line-height:1.7">
+        生成时如果这个文件夹里已经有同名文件，会先问你一句「是替换 / 否另存 / 取消」，不会直接盖掉旧的。
+      </div>
+    </div>
+
+    <div class="bar" style="margin-bottom:0">
+      <button class="primary" id="btnSaveMeta">保存信息</button>
+      <span class="hint">客户信息、输出文件夹、损耗率一起存</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="sumline" id="sumline">
+    <span>型材 <b id="fsP">0.00</b></span>
+    <span>加工 <b id="fsPr">0.00</b></span>
+    <span>配件 <b id="fsA">0.00</b></span>
+    <span>板材 <b id="fsB">0.00</b></span>
+    <span>杂费 <b id="fsE">0.00</b></span>
+  </div>
+  <button id="btnUndo" class="mini" title="撤回上一步改动（快捷键 Ctrl+Z）" style="padding:6px 12px">↩ 撤回</button>
+  <div class="spacer"></div>
+  <div class="grand-label">合计金额<br>（不含税）</div>
+  <div class="grand">¥ <span id="grandTotal">0.00</span></div>
+  <button id="btnExport" class="primary" style="padding:9px 20px;font-size:14px">生成报价表</button>
+</footer>
+
+<div class="popover" id="popover" style="display:none"></div>
+<div id="draftChoice" hidden><div class="draft-choice-card"><h2>发现已有报价草稿</h2><p id="draftChoiceMessage"></p><div class="draft-choice-actions"><button type="button" id="draftNew">新建报价（覆盖旧草稿）</button><button type="button" class="primary" id="draftRestore">恢复已有草稿</button></div></div></div>
+
+<script>
+(function(){
+  'use strict';
+
+  // ============ 与工作台报价插件通信 ============
+  var bridgeReady = false;
+  function send(cmd, payload){
+    window.parent.postMessage({channel:'quote-ui',cmd:cmd,payload:payload === undefined ? {} : payload},window.location.origin);
+  }
+
+  // ============ 状态 ============
+  var state = {
+    settings:null,
+    profiles:[], boards:[], accs:[], extras:[], unknown:[],
+    quote:null,
+    profilePrices:[], boardPrices:[], catalog:[], frequent:[], flat:[],
+    processCatalog:[],
+    lossRate:3, seq:0, sourceProjectId:null, draftResolved:false,
+    // 价格库「上次已保存」的快照 {名称: 单价}。改了价格库要能立刻发现差在哪几条，
+    // 才能把新价推回①型材/③板材里报价型号相同的行。
+    snapProfile:{}, snapBoard:{}
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  function uid(){ state.seq += 1; return 'c' + state.seq + '_' + Math.random().toString(36).slice(2,7); }
+  function num(v){ var n = parseFloat(String(v).replace(/[^\d.\-]/g,'')); return isNaN(n) ? 0 : n; }
+  function f2(v){ return (Math.round(num(v)*100)/100).toFixed(2); }
+  function f3(v){ return (Math.round(num(v)*1000)/1000).toFixed(3); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  var toastTimer = null;
+  function toast(kind, msg){
+    var el = $('toast');
+    el.className = kind;
+    el.innerHTML = msg;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.className = ''; }, kind === 'err' ? 9000 : 4500);
+  }
+
+  // ============ 价格匹配（与 Ruby 端同一规则） ============
+  function matchPrice(text, rules, fallback){
+    var t = String(text||'').toLowerCase();
+    for (var i=0;i<rules.length;i++){
+      var keys = (rules[i].keys||[]).map(function(k){ return String(k).toLowerCase(); });
+      if (!keys.length) continue;
+      var hit = true;
+      for (var j=0;j<keys.length;j++){ if (t.indexOf(keys[j]) < 0){ hit = false; break; } }
+      if (hit) return num(rules[i].price);
+    }
+    return num(fallback);
+  }
+
+  // ============ 页签 ============
+  document.querySelectorAll('nav.tabs button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('nav.tabs button').forEach(function(b){ b.classList.remove('active'); });
+      document.querySelectorAll('section.tab').forEach(function(s){ s.classList.remove('active'); });
+      btn.classList.add('active');
+      $('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // ============ 通用表格渲染 ============
+  function inputCell(rowIdx, field, value, cls, type){
+    return '<input class="' + (cls||'') + '" data-i="' + rowIdx + '" data-f="' + field + '"' +
+           ' value="' + esc(value) + '">';
+  }
+
+  // ---------- 型材 ----------
+  function processText(row){
+    return (row.processes || []).map(function(x){ return x.name + '×' + x.quantity; }).join('；');
+  }
+
+  function renderProfiles(){
+    var tb = $('tblProfile').tBodies[0];
+    tb.innerHTML = state.profiles.map(function(r, i){
+      var ptext = processText(r);
+      var mat = esc(r.material || '');
+      var spec = r.section ? '<em>' + esc(r.section) + '</em>' : '';
+      return '<tr>' +
+        '<td><div class="cellflex">' + inputCell(i,'label',r.label) +
+          '<button class="tri pop-trigger" data-pick="label" data-i="' + i + '"' +
+          ' title="选规格（含壁厚），单价自动对应价格库">▾</button></div></td>' +
+        '<td><div class="cellflex"><div class="matspec"><span>' + mat + '</span>' + spec + '</div>' +
+          '<button class="tri pop-trigger" data-pick="color" data-i="' + i + '"' +
+          ' title="选颜色（银色/黑色），单价按当前壁厚自动带出">▾</button></div></td>' +
+        '<td>' + inputCell(i,'length',r.length,'numtxt') + '</td>' +
+        '<td>' + inputCell(i,'quantity',r.quantity,'numtxt') + '</td>' +
+        '<td>' + inputCell(i,'unit_price',r.unit_price,'numtxt') + '</td>' +
+        '<td><div class="cellflex"><span class="ptext" id="pt-' + i + '">' +
+          (ptext ? esc(ptext) : '<i>未选加工</i>') + '</span>' +
+          '<button class="tri pop-trigger" data-pick="process" data-i="' + i + '"' +
+          ' title="选加工（可叠加，加工数量可单独填）">▾</button></div></td>' +
+        '<td class="num amount" data-c="' + r.id + ':process_amount">0.00</td>' +
+        '<td class="num calc" data-c="' + r.id + ':meters">0.000</td>' +
+        '<td class="num amount" data-c="' + r.id + ':amount">0.00</td>' +
+        '<td class="ctr"><button class="rowdel" data-del="profile" data-i="' + i + '">✕</button></td>' +
+      '</tr>';
+    }).join('');
+    $('emptyProfile').style.display = state.profiles.length ? 'none' : 'block';
+    $('tblProfile').style.display = state.profiles.length ? '' : 'none';
+  }
+
+  // ---------- 弹出面板（报价型号 / 加工备注）----------
+  function closePopover(){
+    var el = $('popover');
+    el.style.display = 'none';
+    el.dataset.kind = '';
+    el.dataset.index = '';
+    document.querySelectorAll('.tri.on').forEach(function(b){ b.classList.remove('on'); });
+  }
+
+  function positionPopover(anchor){
+    var el = $('popover');
+    el.style.visibility = 'hidden';
+    el.style.display = 'block';
+    var rect = anchor.getBoundingClientRect();
+    var w = el.offsetWidth, h = el.offsetHeight;
+    var left = Math.min(rect.left, window.innerWidth - w - 12);
+    var top = rect.bottom + 4;
+    if (top + h > window.innerHeight - 12) top = Math.max(12, rect.top - h - 4);
+    el.style.left = Math.max(10, left) + 'px';
+    el.style.top = top + 'px';
+    el.style.visibility = 'visible';
+  }
+
+  // 行所属的型材类别（3030 / 4040…），「同型号一起改」就按它匹配
+  function rowFamily(row){
+    if (row.family) return row.family;
+    var m = (String(row.material || '') + ' ' + String(row.label || ''))
+      .match(/(1515|2020|2040|2060|3030|3060|3090|4040|4080|5050|6060|8080)/);
+    return m ? m[1] : (String(row.material || row.label || '').trim() || '未识别');
+  }
+
+  function familyRowCount(fam){
+    return state.profiles.filter(function(r){ return rowFamily(r) === fam; }).length;
+  }
+
+  // 把「欧标3030铝型材 壁厚1.8银色」拆成 前缀 / 壁厚 / 颜色
+  function parseLabelParts(label){
+    var t = String(label || '');
+    return {
+      wall: (t.match(/壁厚\s*([\d.]+)/) || [])[1] || '',
+      color: (t.match(/(银色|黑色)/) || [])[1] || '',
+      prefix: t.replace(/壁厚\s*[\d.]+/, '').replace(/(银色|黑色)/, '').replace(/\s+/g, ' ').trim()
+    };
+  }
+
+  function familyRules(fam){
+    return state.profilePrices.filter(function(r){
+      var nm = String(r.name || '');
+      return (r.family && r.family === fam) || (!r.family && nm.indexOf(fam) >= 0);
+    });
+  }
+
+  function ruleWallColor(name){
+    var t = String(name || '');
+    return {
+      wall: (t.match(/壁厚\s*([\d.]+)/) || [])[1] || '',
+      color: (t.match(/(银色|黑色)/) || [])[1] || ''
+    };
+  }
+
+  function labelFor(parts, wall, color, rules){
+    var hit = null;
+    rules.forEach(function(r){
+      var wc = ruleWallColor(r.name);
+      if (!hit && wc.wall === wall && (!color || wc.color === color)) hit = r;
+    });
+    if (!hit && !color){
+      rules.forEach(function(r){
+        var wc = ruleWallColor(r.name);
+        if (!hit && wc.wall === wall) hit = r;
+      });
+    }
+    return hit ? hit.name : null;
+  }
+
+  function firstRuleWithColor(rules, color){
+    var hit = null;
+    rules.forEach(function(r){
+      var wc = ruleWallColor(r.name);
+      if (!hit && wc.color === color) hit = r;
+    });
+    return hit ? hit.name : null;
+  }
+
+  function openLabelPicker(anchor, i){
+    var row = state.profiles[i];
+    if (!row) return;
+    var fam = rowFamily(row);
+    var sameCount = familyRowCount(fam);
+    var rules = familyRules(fam);
+    var parts = parseLabelParts(row.label);
+    var splittable = rules.length > 0 && parts.prefix;
+
+    var html = '<h4>选择壁厚（单价自动带出）</h4>';
+    html += '<input class="psearch" id="popSearch" placeholder="输入关键词筛选，如 3030 / 1.8 / 黑…">';
+    html += '<div class="prow" style="margin-bottom:4px">' +
+      '<input type="checkbox" id="applyAllFam" checked>' +
+      '<span class="nm">同型号一起改：<b>' + esc(fam) + '</b>（' + sameCount + ' 行）</span></div>';
+
+    if (splittable){
+      // ---------- 只列壁厚（颜色在「模型材质名」那栏的小三角里选） ----------
+      var walls = [];
+      rules.forEach(function(r){
+        var w = ruleWallColor(r.name).wall;
+        if (w && walls.indexOf(w) < 0) walls.push(w);
+      });
+      html += '<div class="pgroup">壁厚（当前 ' + (parts.wall ? esc(parts.wall) : '未定') + '；颜色去右边材质名那栏选）</div>';
+      if (!walls.length) html += '<div class="opt" style="color:#8A94A0">价格库里这个型号没有可选壁厚</div>';
+      walls.forEach(function(w){
+        var nm = labelFor(parts, w, parts.color, rules) ||
+                 (parts.prefix + ' 壁厚' + w + parts.color);
+        html += '<div class="opt" data-setwall="' + esc(w) + '" data-i="' + i + '">' +
+                '<span>壁厚' + esc(w) + '</span>' +
+                '<span class="p">' + f2(matchPrice(nm, state.profilePrices, state.fbProfile)) + ' 元/米</span></div>';
+      });
+      html += '<div class="popper-foot">勾着「同型号一起改」时，选一条壁厚，<b>这个型号的所有行一起换</b>；只想改这一行就把勾去掉。' +
+              '缺规格去「⑤ 价格库 → 型材价格表」加一行。</div>';
+    } else {
+      // 型号拆不出壁厚/颜色时，退回整条规格列表
+      var names = [];
+      state.profilePrices.forEach(function(rule){
+        var nm = rule.name || (rule.keys || []).join(',');
+        if (nm && names.indexOf(nm) < 0) names.push(nm);
+      });
+      if (!names.length) html += '<div class="opt" style="color:#8A94A0">价格库是空的，先去「⑤ 价格库」加两条</div>';
+      names.forEach(function(nm){
+        html += '<div class="opt" data-setlabel="' + esc(nm) + '" data-i="' + i + '">' +
+                '<span>' + esc(nm) + '</span>' +
+                '<span class="p">' + f2(matchPrice(nm, state.profilePrices, state.fbProfile)) + ' 元/米</span></div>';
+      });
+      html += '<div class="popper-foot">这个型号名拆不出壁厚/颜色，先选一条完整规格；之后就能分栏选了。</div>';
+    }
+
+    var el = $('popover');
+    el.innerHTML = html;
+    el.dataset.kind = 'label';
+    el.dataset.index = String(i);
+    wirePopoverSearch(el);
+    positionPopover(anchor);
+  }
+
+  // 弹层搜索：按关键词隐藏不匹配的选项
+  function wirePopoverSearch(el){
+    var searchEl = $('popSearch');
+    if (!searchEl) return;
+    searchEl.addEventListener('input', function(){
+      var kw = this.value.trim().toLowerCase();
+      Array.prototype.forEach.call(el.querySelectorAll('.opt'), function(o){
+        o.style.display = (!kw || o.textContent.toLowerCase().indexOf(kw) >= 0) ? '' : 'none';
+      });
+    });
+  }
+
+  // 「模型材质名」栏的小三角：只选颜色
+  function openColorPicker(anchor, i){
+    var row = state.profiles[i];
+    if (!row) return;
+    var fam = rowFamily(row);
+    var sameCount = familyRowCount(fam);
+    var rules = familyRules(fam);
+    var parts = parseLabelParts(row.label);
+
+    var colors = [];
+    rules.forEach(function(r){
+      var wc = ruleWallColor(r.name);
+      if (wc.color && (!parts.wall || wc.wall === parts.wall) && colors.indexOf(wc.color) < 0) colors.push(wc.color);
+    });
+    if (!colors.length) colors = ['银色', '黑色'];
+
+    var html = '<h4>选择颜色（单价按当前壁厚自动带出）</h4>';
+    html += '<div class="prow" style="margin-bottom:4px">' +
+      '<input type="checkbox" id="applyAllFam" checked>' +
+      '<span class="nm">同型号一起改：<b>' + esc(fam) + '</b>（' + sameCount + ' 行）</span></div>';
+    if (parts.wall) html += '<div class="pgroup">当前壁厚 ' + esc(parts.wall) + '</div>';
+    colors.forEach(function(c){
+      var nm = (rules.length ? (labelFor(parts, parts.wall, c, rules) ||
+                                (!parts.wall ? firstRuleWithColor(rules, c) : null)) : null) ||
+               (parts.prefix + ' 壁厚' + parts.wall + c);
+      html += '<div class="opt" data-setcolor="' + esc(c) + '" data-i="' + i + '">' +
+              '<span>' + esc(c) + '</span>' +
+              '<span class="p">' + f2(matchPrice(nm, state.profilePrices, state.fbProfile)) + ' 元/米</span></div>';
+    });
+    html += '<div class="popper-foot">勾着「同型号一起改」时，选银色或黑色，<b>这个型号的所有行一起换</b>，单价按资料表的银/黑差价自动换。</div>';
+    var el = $('popover');
+    el.innerHTML = html;
+    el.dataset.kind = 'color';
+    el.dataset.index = String(i);
+    positionPopover(anchor);
+  }
+
+  // 壁厚 / 颜色 选中后的统一应用
+  function applySpecPick(el, kind){
+    var oi = parseInt(el.dataset.i, 10);
+    var src = state.profiles[oi];
+    if (!src) return;
+    var fam = rowFamily(src);
+    var rules = familyRules(fam);
+    var parts = parseLabelParts(src.label);
+    var wall = kind === 'wall' ? el.dataset.setwall : parts.wall;
+    var color = kind === 'color' ? el.dataset.setcolor : parts.color;
+
+    var hit = null;
+    rules.forEach(function(r){
+      var wc = ruleWallColor(r.name);
+      if (!hit && wc.wall === wall && (!color || wc.color === color)) hit = r;
+    });
+    if (!hit && !color){
+      rules.forEach(function(r){
+        var wc = ruleWallColor(r.name);
+        if (!hit && wc.wall === wall) hit = r;
+      });
+    }
+    if (!hit && !wall){
+      rules.forEach(function(r){
+        var wc = ruleWallColor(r.name);
+        if (!hit && wc.color === color) hit = r;
+      });
+    }
+    var nm = hit ? hit.name : (parts.prefix + (wall ? ' 壁厚' + wall : '') + color);
+    var price = hit ? hit.price : matchPrice(nm, state.profilePrices, state.fbProfile);
+
+    var applyAll = $('applyAllFam') && $('applyAllFam').checked;
+    var changed = 0;
+    state.profiles.forEach(function(r){
+      if (r === src || (applyAll && rowFamily(r) === fam)){
+        r.label = nm;
+        r.unit_price = price;
+        changed++;
+      }
+    });
+    renderProfiles();
+    schedule();
+    closePopover();
+    toast('ok', '已改为「' + nm + '」单价 ' + f2(price) + ' 元/米' +
+                 (applyAll && changed > 1 ? '，同型号 ' + changed + ' 行一起更新' : ''));
+  }
+
+  function openProcessPicker(anchor, i){
+    var row = state.profiles[i];
+    if (!row) return;
+    if (!row.processes) row.processes = [];
+    var html = '<h4>加工备注（可多选叠加，加工数量可单独填）</h4>';
+    if (!state.processCatalog.length){
+      html += '<div class="opt" style="color:#8A94A0">加工项目录是空的，先去「⑤ 价格库」加两条</div>';
+    }
+    state.processCatalog.forEach(function(g){
+      html += '<div class="pgroup">' + esc(g.group) + '</div>';
+      (g.items || []).forEach(function(it){
+        var picked = row.processes.find(function(x){ return x.name === it.name; });
+        var qty = picked ? picked.quantity : (num(row.quantity) || 1);
+        html += '<div class="prow">' +
+          '<input type="checkbox" data-ptoggle="' + i + '" data-name="' + esc(it.name) + '"' + (picked ? ' checked' : '') + '>' +
+          '<span class="nm">' + esc(it.name) + '</span>' +
+          '<span class="p">' + f2(it.price) + '/' + esc(it.unit) + '</span>' +
+          '<input type="number" min="0" step="1" data-pqty="' + i + '" data-name="' + esc(it.name) + '" value="' + qty + '">' +
+        '</div>';
+      });
+    });
+    html += '<div class="popper-foot">勾选后数量默认等于该行型材数量；<b>只有部分需要加工时，把数量改小即可</b>（比如 4 支只攻 2 支）。</div>';
+    var el = $('popover');
+    el.innerHTML = html;
+    el.dataset.kind = 'process';
+    el.dataset.index = String(i);
+    positionPopover(anchor);
+  }
+
+  function syncProcessRow(i){
+    var row = state.profiles[i];
+    if (!row) return;
+    var el = $('pt-' + i);
+    if (el){
+      var t = processText(row);
+      el.innerHTML = t ? esc(t) : '<i>未选加工</i>';
+    }
+    schedule();
+  }
+
+  // ---------- 板材 ----------
+  function renderBoards(){
+    var tb = $('tblBoard').tBodies[0];
+    tb.innerHTML = state.boards.map(function(r, i){
+      return '<tr>' +
+        '<td>' + inputCell(i,'label',r.label) + '</td>' +
+        '<td>' + inputCell(i,'material',r.material) + '</td>' +
+        '<td>' + inputCell(i,'length',r.length,'numtxt') + '</td>' +
+        '<td>' + inputCell(i,'width',r.width,'numtxt') + '</td>' +
+        '<td>' + inputCell(i,'thickness',r.thickness,'numtxt') + '</td>' +
+        '<td>' + inputCell(i,'quantity',r.quantity,'numtxt') + '</td>' +
+        '<td class="num calc" data-c="' + r.id + ':area">0.000</td>' +
+        '<td>' + inputCell(i,'unit_price',r.unit_price,'numtxt') + '</td>' +
+        '<td class="num amount" data-c="' + r.id + ':amount">0.00</td>' +
+        '<td class="ctr"><button class="rowdel" data-del="board" data-i="' + i + '">✕</button></td>' +
+      '</tr>';
+    }).join('');
+    $('emptyBoard').style.display = state.boards.length ? 'none' : 'block';
+    $('tblBoard').style.display = state.boards.length ? '' : 'none';
+    $('bgBoard').textContent = state.boards.length;
+  }
+
+  // ---------- 未识别零件 ----------
+  function renderUnknown(){
+    var list = state.unknown || [];
+    $('unknownBox').style.display = list.length ? '' : 'none';
+    // （原来这里还有一行想更新导航栏上的「未归类」角标，但那个角标从来没做过，
+    //   靠 && 短路保护着一直是空操作 —— 2026-10-07 清掉，别留着误导人）
+    var total = list.reduce(function(sum, x){ return sum + num(x.quantity); }, 0);
+    $('ukCount').textContent = total;
+    $('tblUnknown').tBodies[0].innerHTML = list.map(function(u, i){
+      return '<tr>' +
+        '<td>' + esc(u.material || '（无材质）') + '</td>' +
+        '<td style="color:#8A94A0">' + esc(u.definition || '') + '</td>' +
+        '<td class="num">' + f3(u.length) + '</td>' +
+        '<td class="num">' + f3(u.width) + '</td>' +
+        '<td class="num">' + f3(u.height) + '</td>' +
+        '<td class="num">' + esc(u.quantity) + '</td>' +
+        '<td class="ctr">' +
+          '<button class="uk-btn" data-uk="profile" data-i="' + i + '">→ 型材</button> ' +
+          '<button class="uk-btn" data-uk="board" data-i="' + i + '">→ 板材</button> ' +
+          '<button class="uk-btn" data-uk="acc" data-i="' + i + '">→ 配件</button>' +
+        '</td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  function addUnknownTo(kind, i){
+    var u = state.unknown[i];
+    if (!u) return;
+    var material = u.material || '';
+    var definition = u.definition || '';
+
+    if (kind === 'acc') {
+      var aname = definition || material || '配件';
+      var hit = null;
+      state.flat.forEach(function(x){ if (!hit && x.name === aname) hit = x; });
+      var compatible = hit && (!u.unit || u.unit === hit.unit);
+      state.accs.push({
+        id: uid(), name: compatible ? hit.name : aname, group: compatible ? hit.group : '自定义',
+        quantity: num(u.quantity) || 1, unit: u.unit || (compatible ? hit.unit : '套'),
+        unit_price: compatible ? num(hit.price) : 0,
+        sku:u.sku || '', kind:u.kind || '', series:u.series || '', productCode:u.productCode || '',
+        catalogKey:compatible ? hit.name : (u.catalogKey || ''), source:definition
+      });
+      renderAccs();
+    } else if (kind === 'board') {
+      var blabel = definition || material || '板材';
+      state.boards.push({
+        id: uid(), label: blabel, material: material,
+        length: num(u.length), width: num(u.width), thickness: num(u.height),
+        quantity: num(u.quantity) || 1,
+        unit_price: matchPrice(blabel + ' ' + material + ' ' + num(u.height) + 'mm',
+                               state.boardPrices, state.fbBoard)
+      });
+      renderBoards();
+    } else {
+      state.profiles.push({
+        id: uid(), label: material || definition || '未命名型材', material: material,
+        section: '', length: num(u.length), quantity: num(u.quantity) || 1,
+        demand: '',
+        unit_price: matchPrice(material + ' ' + definition, state.profilePrices, state.fbProfile)
+      });
+      renderProfiles();
+    }
+    state.unknown.splice(i, 1);
+    renderUnknown();
+    schedule();
+    toast('ok', '已加入' + (kind === 'board' ? '板材' : (kind === 'acc' ? '配件五金' : '型材')) + '，单价请核对');
+  }
+
+  // ---------- 配件 ----------
+  function renderAccs(){
+    var tb = $('tblAcc').tBodies[0];
+    tb.innerHTML = state.accs.map(function(r, i){
+      return '<tr>' +
+        '<td>' + inputCell(i,'name',r.name) + '</td>' +
+        '<td>' + inputCell(i,'group',r.group) + '</td>' +
+        '<td>' + inputCell(i,'quantity',r.quantity,'numtxt') + '</td>' +
+        '<td>' + inputCell(i,'unit',r.unit,'ctr') + '</td>' +
+        '<td>' + inputCell(i,'unit_price',r.unit_price,'numtxt') + '</td>' +
+        '<td class="num amount" data-c="' + r.id + ':amount">0.00</td>' +
+        '<td class="ctr"><button class="rowdel" data-del="acc" data-i="' + i + '">✕</button></td>' +
+      '</tr>';
+    }).join('');
+    $('emptyAcc').style.display = state.accs.length ? 'none' : 'block';
+    $('tblAcc').style.display = state.accs.length ? '' : 'none';
+    $('bgAcc').textContent = state.accs.length;
+  }
+
+  // ---------- 其他费用 ----------
+  function renderExtras(){
+    var tb = $('tblExtra').tBodies[0];
+    tb.innerHTML = state.extras.map(function(r, i){
+      return '<tr>' +
+        '<td>' + inputCell(i,'name',r.name) + '</td>' +
+        '<td>' + inputCell(i,'remark',r.remark) + '</td>' +
+        '<td>' + inputCell(i,'quantity',r.quantity,'numtxt') + '</td>' +
+        '<td>' + inputCell(i,'unit',r.unit,'ctr') + '</td>' +
+        '<td>' + inputCell(i,'unit_price',r.unit_price,'numtxt') + '</td>' +
+        '<td class="num amount" data-c="' + r.id + ':amount">0.00</td>' +
+        '<td class="ctr"><button class="rowdel" data-del="extra" data-i="' + i + '">✕</button></td>' +
+      '</tr>';
+    }).join('');
+    $('bgExtra').textContent = state.extras.length;
+  }
+
+  // ============ 输入绑定 ============
+  var FIELDS = { profile:{list:'profiles'}, board:{list:'boards'}, acc:{list:'accs'}, extra:{list:'extras'} };
+
+  document.addEventListener('input', function(ev){
+    if (onProcessQty(ev)) return;
+
+    var el = ev.target;
+    if (!el || !el.dataset || el.dataset.f === undefined) return;
+    var kind = el.closest('table').id.replace('tbl','').toLowerCase();
+    var map = { profile:'profiles', board:'boards', acc:'accs', extra:'extras' };
+    var key = map[kind];
+    if (!key) return;
+    var i = parseInt(el.dataset.i, 10);
+    var field = el.dataset.f;
+    if (!state[key][i]) return;
+    state[key][i][field] = el.value;
+    if (key === 'accs' && field === 'unit_price') state.accs[i].manualPrice = true;
+
+    // 型号/名称变了，自动重查单价
+    if (field === 'label' || field === 'material'){
+      if (key === 'profiles'){
+        state.profiles[i].unit_price = matchPrice(el.value + ' ' + state.profiles[i].material,
+                                                  state.profilePrices, state.fbProfile);
+      } else if (key === 'boards'){
+        state.boards[i].unit_price = matchPrice(el.value + ' ' + state.boards[i].material,
+                                                state.boardPrices, state.fbBoard);
+      }
+      renderKey(key);
+    }
+    if (field === 'name' && key === 'accs'){
+      var hit = state.flat.find(function(x){ return x.name === el.value; });
+      if (hit){ state.accs[i].catalogKey = hit.name; if (!state.accs[i].manualPrice) state.accs[i].unit_price = hit.price; state.accs[i].unit = hit.unit; state.accs[i].group = hit.group; renderKey('accs'); }
+    }
+    schedule();
+  });
+
+  function renderKey(key){
+    if (key === 'profiles') renderProfiles();
+    if (key === 'boards') renderBoards();
+    if (key === 'accs') renderAccs();
+    if (key === 'extras') renderExtras();
+  }
+
+  document.addEventListener('click', function(ev){
+    // 弹出面板：点小三角开关
+    var trig = ev.target.closest('.pop-trigger');
+    if (trig){
+      var pkind = trig.dataset.pick, pidx = parseInt(trig.dataset.i, 10);
+      var pel = $('popover');
+      var already = pel.style.display !== 'none' && pel.dataset.kind === pkind && pel.dataset.index === String(pidx);
+      closePopover();
+      if (!already){
+        trig.classList.add('on');
+        if (pkind === 'label') openLabelPicker(trig, pidx);
+        else if (pkind === 'color') openColorPicker(trig, pidx);
+        else openProcessPicker(trig, pidx);
+      }
+      ev.stopPropagation();
+      return;
+    }
+    // 弹出面板：选项命中 / 点空白关闭
+    var pop = $('popover');
+    if (pop.style.display !== 'none'){
+      var wopt = ev.target.closest('.opt[data-setwall]');
+      if (wopt){ applySpecPick(wopt, 'wall'); return; }
+      var copt = ev.target.closest('.opt[data-setcolor]');
+      if (copt){ applySpecPick(copt, 'color'); return; }
+
+      var opt = ev.target.closest('.opt[data-setlabel]');
+      if (opt){
+        var oi = parseInt(opt.dataset.i, 10);
+        var nm = opt.dataset.setlabel;
+        var src = state.profiles[oi];
+        if (src){
+          var applyAll = $('applyAllFam') && $('applyAllFam').checked;
+          var fam = rowFamily(src);
+          var price = matchPrice(nm, state.profilePrices, state.fbProfile);
+          var changed = 0;
+          state.profiles.forEach(function(r){
+            if (r === src || (applyAll && rowFamily(r) === fam)){
+              r.label = nm;
+              r.unit_price = price;
+              changed++;
+            }
+          });
+          renderProfiles();
+          schedule();
+          toast('ok', '已选「' + nm + '」单价 ' + f2(price) + ' 元/米' +
+                       (applyAll && changed > 1 ? '，同型号 ' + changed + ' 行一起更新' : ''));
+        }
+        closePopover();
+        return;
+      }
+      if (!ev.target.closest('#popover')) closePopover();
+    }
+
+    var del = ev.target.closest('button.rowdel');
+    if (del){
+      var kind = del.dataset.del, i = parseInt(del.dataset.i, 10);
+      var key = { profile:'profiles', board:'boards', acc:'accs', extra:'extras' }[kind];
+      state[key].splice(i, 1);
+      renderKey(key);
+      schedule();
+      return;
+    }
+    var uk = ev.target.closest('button[data-uk]');
+    if (uk){ addUnknownTo(uk.dataset.uk, parseInt(uk.dataset.i, 10)); return; }
+
+    var ukAll = ev.target.closest('button[data-ukall]');
+    if (ukAll){
+      var kind = ukAll.dataset.ukall;
+      while (state.unknown.length){ addUnknownTo(kind, 0); }
+      toast('ok', '全部已归类为' + (kind === 'board' ? '板材' : '型材'));
+      return;
+    }
+
+    var chip = ev.target.closest('.chip');
+    if (chip && chip.dataset.name){
+      addAccessory(chip.dataset.name, chip.dataset.group, num(chip.dataset.price), chip.dataset.unit);
+    }
+  });
+
+  function findProcessDef(name){
+    for (var i = 0; i < state.processCatalog.length; i++){
+      var g = state.processCatalog[i];
+      var hit = (g.items || []).find(function(x){ return x.name === name; });
+      if (hit) return hit;
+    }
+    return null;
+  }
+
+  function onProcessToggle(ev){
+    var t = ev.target.closest('[data-ptoggle]');
+    if (!t) return false;
+    var i = parseInt(t.dataset.ptoggle, 10), name = t.dataset.name;
+    var row = state.profiles[i];
+    if (!row) return true;
+    if (!row.processes) row.processes = [];
+    if (t.checked){
+      var def = findProcessDef(name);
+      row.processes.push({
+        name: name,
+        quantity: num(row.quantity) || 1,
+        unit_price: def ? num(def.price) : 0,
+        unit: def ? def.unit : ''
+      });
+    } else {
+      row.processes = row.processes.filter(function(x){ return x.name !== name; });
+    }
+    syncProcessRow(i);
+    return true;
+  }
+
+  function onProcessQty(ev){
+    var q = ev.target.closest('[data-pqty]');
+    if (!q) return false;
+    var i = parseInt(q.dataset.pqty, 10), name = q.dataset.name;
+    var row = state.profiles[i];
+    if (!row) return true;
+    var item = (row.processes || []).find(function(x){ return x.name === name; });
+    if (item) item.quantity = Math.max(0, Math.round(num(q.value)));
+    syncProcessRow(i);
+    return true;
+  }
+
+  document.addEventListener('change', function(ev){ onProcessToggle(ev); });
+
+  function addAccessory(name, group, price, unit){
+    var found = state.accs.find(function(x){ return x.name === name; });
+    if (found){ found.quantity = num(found.quantity) + 1; }
+    else { state.accs.push({ id:uid(), name:name, group:group||'', quantity:1, unit:unit||'套', unit_price:price||0, catalogKey:name, manualPrice:false }); }
+    renderAccs();
+    schedule();
+  }
+
+  // ============ 计算（送到 Ruby，Ruby 是唯一计算源） ============
+  var timer = null;
+  function schedule(){
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(compute, 180);
+  }
+
+  // ---------- 数据记忆 + 撤回 ----------
+  // 每次改动（schedule→compute）都会：①把当前工作数据整体存进 SketchUp 偏好
+  // （关掉对话框 / 重启 SketchUp 后原样还原）；②把改动前的快照压入撤回栈。
+  var undoStack = [];
+  var lastSnap = null;
+
+  function quoteState(){
+    return {
+      sourceProjectId: state.sourceProjectId,
+      profiles: state.profiles,
+      boards: state.boards,
+      accs: state.accs,
+      extras: state.extras,
+      meta: readMeta(),
+      loss_rate: $('lossRate').value
+    };
+  }
+
+  function applyQuoteState(q){
+    q = q || {};
+    state.profiles = q.profiles || [];
+    state.boards = q.boards || [];
+    state.accs = q.accs || [];
+    state.extras = q.extras || [];
+    if (q.meta) writeMeta(q.meta);
+    if (q.loss_rate != null){
+      $('lossRate').value = q.loss_rate;
+      $('lossRate2').value = q.loss_rate;
+    }
+    renderProfiles(); renderBoards(); renderAccs(); renderExtras();
+    schedule();
+  }
+
+  function updateUndoBtn(){
+    var b = $('btnUndo');
+    if (b) b.textContent = undoStack.length ? ('↩ 撤回(' + undoStack.length + ')') : '↩ 撤回';
+  }
+
+  function undo(){
+    if (!undoStack.length){ toast('info', '没有可撤回的改动了'); return; }
+    var snap = undoStack.pop();
+    applyQuoteState(JSON.parse(snap));
+    lastSnap = snap;
+    updateUndoBtn();
+    toast('ok', '已撤回一步');
+  }
+
+  function payload(){
+    return {
+      meta: readMeta(),
+      loss_rate: $('lossRate').value,
+      profile_rows: state.profiles,
+      board_rows: state.boards,
+      accessory_rows: state.accs,
+      extra_rows: state.extras
+    };
+  }
+
+  function compute(){
+    var snap = JSON.stringify(quoteState());
+    if (lastSnap === null){
+      lastSnap = snap;
+    } else if (snap !== lastSnap){
+      undoStack.push(lastSnap);
+      if (undoStack.length > 50) undoStack.shift();
+      lastSnap = snap;
+      updateUndoBtn();
+    }
+    send('compute', payload());
+    if (state.draftResolved) send('saveQuote', quoteState());
+  }
+
+  function applyQuote(quote){
+    state.quote = quote;
+    var calc = quote.row_calc || {};
+
+    document.querySelectorAll('[data-c]').forEach(function(el){
+      var parts = el.dataset.c.split(':');
+      var hit = calc[parts[0]];
+      if (!hit) { el.textContent = parts[1] === 'meters' ? '0.000' : (parts[1] === 'area' ? '0.000' : '0.00'); return; }
+      var v = hit[parts[1]];
+      if (v === undefined || v === null) return;
+      el.textContent = (parts[1] === 'meters' || parts[1] === 'area') ? f3(v) : f2(v);
+    });
+
+    var pt = quote.profile_total || {};
+    var prt = quote.process_total || {};
+    $('pfQty').textContent = pt.quantity || 0;
+    $('pfMeters').textContent = f3(pt.meters);
+    $('pfAmount').textContent = f2(pt.amount);
+    $('pfProcess').textContent = f2(prt.amount);
+
+    var bt = quote.board_total || {};
+    $('bdArea').textContent = f3(bt.area);
+    $('bdAmount').textContent = f2(bt.amount);
+
+    $('acAmount').textContent = f2((quote.accessory_total||{}).amount);
+    $('exAmount').textContent = f2((quote.extra_total||{}).amount);
+
+    // 页签上显示件数，有没有遗漏一眼可见
+    $('bgProfile').textContent = pt.quantity || 0;
+    $('bgBoard').textContent = (quote.boards || []).reduce(function(sum, b){ return sum + num(b.quantity); }, 0);
+    $('bgExtra').textContent = (quote.extras || []).length;
+
+    $('fsP').textContent = f2(pt.amount);
+    $('fsPr').textContent = f2(prt.amount);
+    $('fsA').textContent = f2((quote.accessory_total||{}).amount);
+    $('fsB').textContent = f2(bt.amount);
+    $('fsE').textContent = f2((quote.extra_total||{}).amount);
+    $('grandTotal').textContent = f2(quote.grand_total);
+  }
+
+  // ============ 客户信息 ============
+  var META_FIELDS = {
+    mStudio:'studio', mService:'service', mCustomer:'customer', mAddress:'address',
+    mContact:'contact', mPhone:'phone', mTaxNote:'tax_note', mNotice:'notice',
+    mOrderNotice:'order_notice', mFooterText:'footer_text', mSheetName:'sheet_name'
+  };
+
+  function readMeta(){
+    var meta = {};
+    Object.keys(META_FIELDS).forEach(function(id){
+      var el = $(id);
+      if (el) meta[META_FIELDS[id]] = el.value;
+    });
+    return meta;
+  }
+
+  function writeMeta(meta){
+    meta = meta || {};
+    Object.keys(META_FIELDS).forEach(function(id){
+      var key = META_FIELDS[id];
+      if ($(id)) $(id).value = meta[key] == null ? '' : meta[key];
+    });
+  }
+
+  // ============ 价格库渲染 ============
+  function renderPriceRules(tbodyId, list, unitLabel){
+    var tb = $(tbodyId).tBodies[0];
+    tb.innerHTML = list.map(function(rule, i){
+      return '<tr>' +
+        '<td><input data-pr="' + tbodyId + '" data-i="' + i + '" data-k="keys" value="' + esc((rule.keys||[]).join(',')) + '"></td>' +
+        '<td><input data-pr="' + tbodyId + '" data-i="' + i + '" data-k="name" value="' + esc(rule.name) + '"></td>' +
+        '<td><input class="numtxt" data-pr="' + tbodyId + '" data-i="' + i + '" data-k="price" value="' + esc(rule.price) + '"></td>' +
+        '<td class="ctr"><button class="mini" data-up="' + tbodyId + '" data-i="' + i + '">↑</button></td>' +
+        '<td class="ctr"><button class="rowdel" data-delrule="' + tbodyId + '" data-i="' + i + '">✕</button></td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  function renderCatalogRules(){
+    var tb = $('tblCat').tBodies[0];
+    var rows = [];
+    state.catalog.forEach(function(group, gi){
+      (group.items||[]).forEach(function(item, ii){
+        rows.push('<tr>' +
+          '<td><input data-cat="1" data-g="' + gi + '" data-i="' + ii + '" data-k="group" value="' + esc(group.group) + '"></td>' +
+          '<td><input data-cat="1" data-g="' + gi + '" data-i="' + ii + '" data-k="name" value="' + esc(item.name) + '"></td>' +
+          '<td><input class="numtxt" data-cat="1" data-g="' + gi + '" data-i="' + ii + '" data-k="price" value="' + esc(item.price) + '"></td>' +
+          '<td class="ctr"><input class="ctr" style="text-align:center" data-cat="1" data-g="' + gi + '" data-i="' + ii + '" data-k="unit" value="' + esc(item.unit) + '"></td>' +
+          '<td class="ctr"><button class="rowdel" data-delcat="1" data-g="' + gi + '" data-i="' + ii + '">✕</button></td>' +
+        '</tr>');
+      });
+    });
+    tb.innerHTML = rows.join('');
+  }
+
+  function renderProcessRules(){
+    var rows = [];
+    state.processCatalog.forEach(function(g, gi){
+      (g.items || []).forEach(function(it, ii){
+        rows.push('<tr>' +
+          '<td><input data-proc="1" data-g="' + gi + '" data-i="' + ii + '" data-k="group" value="' + esc(g.group) + '"></td>' +
+          '<td><input data-proc="1" data-g="' + gi + '" data-i="' + ii + '" data-k="name" value="' + esc(it.name) + '"></td>' +
+          '<td class="ctr"><input style="text-align:center" data-proc="1" data-g="' + gi + '" data-i="' + ii + '" data-k="unit" value="' + esc(it.unit) + '"></td>' +
+          '<td><input class="numtxt" data-proc="1" data-g="' + gi + '" data-i="' + ii + '" data-k="price" value="' + esc(it.price) + '"></td>' +
+          '<td class="ctr"><button class="rowdel" data-delproc="1" data-g="' + gi + '" data-i="' + ii + '">✕</button></td>' +
+        '</tr>');
+      });
+    });
+    $('tblProc').tBodies[0].innerHTML = rows.join('');
+  }
+
+  function listsFor(tbodyId){
+    return tbodyId === 'tblPp' ? state.profilePrices : state.boardPrices;
+  }
+
+  document.addEventListener('input', function(ev){
+    var el = ev.target;
+    if (el.dataset.pr){
+      var list = listsFor(el.dataset.pr);
+      var rule = list[parseInt(el.dataset.i,10)];
+      if (!rule) return;
+      if (el.dataset.k === 'keys'){
+        rule.keys = el.value.split(/[,，;；\s]+/).filter(Boolean);
+      } else if (el.dataset.k === 'price'){
+        rule.price = num(el.value);
+      } else {
+        rule[el.dataset.k] = el.value;
+      }
+      markSettingsDirty();
+      return;
+    }
+    if (el.dataset.proc){
+      var pgi = parseInt(el.dataset.g, 10), pii = parseInt(el.dataset.i, 10);
+      var pgrp = state.processCatalog[pgi];
+      if (!pgrp || !pgrp.items[pii]) return;
+      var pk = el.dataset.k;
+      var ptgt = (pk === 'group') ? pgrp : pgrp.items[pii];
+      if (pk === 'price') ptgt.price = num(el.value); else ptgt[pk] = el.value;
+      markSettingsDirty();
+      return;
+    }
+    if (el.dataset.cat){
+      var gi = parseInt(el.dataset.g,10), ii = parseInt(el.dataset.i,10);
+      var group = state.catalog[gi];
+      if (!group || !group.items[ii]) return;
+      var key = el.dataset.k;
+      var target = key === 'group' ? group : group.items[ii];
+      if (key === 'price') target.price = num(el.value);
+      else target[key] = el.value;
+      markSettingsDirty();
+    }
+  });
+
+  document.addEventListener('click', function(ev){
+    var up = ev.target.closest('button[data-up]');
+    if (up){
+      var list = listsFor(up.dataset.up);
+      var i = parseInt(up.dataset.i,10);
+      if (i > 0){ var tmp = list[i-1]; list[i-1] = list[i]; list[i] = tmp; }
+      renderPriceRules(up.dataset.up, list);
+      markSettingsDirtyNow();
+      return;
+    }
+    var dr = ev.target.closest('button[data-delrule]');
+    if (dr){
+      var l = listsFor(dr.dataset.delrule);
+      l.splice(parseInt(dr.dataset.i,10), 1);
+      renderPriceRules(dr.dataset.delrule, l);
+      markSettingsDirtyNow();
+      return;
+    }
+    var dp = ev.target.closest('button[data-delproc]');
+    if (dp){
+      var pg = parseInt(dp.dataset.g, 10), pi = parseInt(dp.dataset.i, 10);
+      if (state.processCatalog[pg]) state.processCatalog[pg].items.splice(pi, 1);
+      renderProcessRules();
+      markSettingsDirtyNow();
+      return;
+    }
+    var dc = ev.target.closest('button[data-delcat]');
+    if (dc){
+      var g = parseInt(dc.dataset.g,10), idx = parseInt(dc.dataset.i,10);
+      if (state.catalog[g]) state.catalog[g].items.splice(idx, 1);
+      renderCatalogRules();
+      rebuildCatalogView();
+      markSettingsDirtyNow();
+      return;
+    }
+  });
+
+  // ============ 配件目录视图 ============
+  function rebuildCatalogView(){
+    state.flat = [];
+    state.catalog.forEach(function(g){
+      (g.items||[]).forEach(function(it){
+        state.flat.push({ group:g.group, name:it.name, price:num(it.price), unit:it.unit });
+      });
+    });
+    renderCatalogChips('');
+  }
+
+  function renderCatalogChips(keyword){
+    var kw = String(keyword||'').trim().toLowerCase();
+    var html = '';
+    var stars = state.flat.filter(function(x){ return state.frequent.indexOf(x.name) >= 0; });
+    if (!kw && stars.length){
+      html += '<div class="cat-group"><div class="cat-title">★ 常用</div><div class="chips">' +
+        stars.map(chipHtml).join('') + '</div></div>';
+    }
+    state.catalog.forEach(function(g){
+      var items = (g.items||[]).filter(function(it){
+        if (!kw) return true;
+        return (g.group + it.name).toLowerCase().indexOf(kw) >= 0;
+      });
+      if (!items.length) return;
+      html += '<div class="cat-group"><div class="cat-title">' + esc(g.group) + '</div><div class="chips">' +
+        items.map(function(it){
+          return chipHtml({ group:g.group, name:it.name, price:num(it.price), unit:it.unit });
+        }).join('') + '</div></div>';
+    });
+    if (!html) html = '<div class="empty" style="padding:14px">没有匹配的配件，可点「＋ 自定义配件」手动添加。</div>';
+    $('catWrap').innerHTML = html;
+  }
+
+  function chipHtml(x){
+    return '<span class="chip' + (state.frequent.indexOf(x.name) >= 0 ? ' star' : '') + '"' +
+      ' data-name="' + esc(x.name) + '" data-group="' + esc(x.group) + '"' +
+      ' data-price="' + esc(x.price) + '" data-unit="' + esc(x.unit) + '">' +
+      esc(x.name) + '<span class="p">' + f2(x.price) + '/' + esc(x.unit) + '</span></span>';
+  }
+
+  // ============ 按钮 ============
+  function doScan(){
+    var scope = $('scope').value;
+    send('scanModel', scope);
+    toast('info', '正在扫描模型…');
+  }
+
+  $('btnScan').onclick = doScan;
+  $('btnScan2').onclick = doScan;
+  $('btnScan3').onclick = doScan;
+
+  $('lossRate').addEventListener('input', function(){ $('lossRate2').value = this.value; schedule(); });
+  $('lossRate2').addEventListener('input', function(){ $('lossRate').value = this.value; schedule(); });
+
+  $('btnAddProfile').onclick = function(){
+    state.profiles.push({ id:uid(), label:'', material:'', section:'', length:0, quantity:1,
+      unit_price:num(state.fbProfile), demand:'' });
+    renderProfiles(); schedule();
+  };
+  $('btnAddBoard').onclick = function(){
+    state.boards.push({ id:uid(), label:'', material:'', length:0, width:0, thickness:18,
+      quantity:1, unit_price:num(state.fbBoard) });
+    renderBoards(); schedule();
+  };
+  $('btnAddAcc').onclick = function(){
+    state.accs.push({ id:uid(), name:'', group:'自定义', quantity:1, unit:'套', unit_price:0 });
+    renderAccs(); schedule();
+  };
+  $('btnAddExtra').onclick = function(){
+    state.extras.push({ id:uid(), name:'', remark:'', quantity:1, unit:'次', unit_price:0 });
+    renderExtras(); schedule();
+  };
+  document.querySelectorAll('button[data-preset]').forEach(function(btn){
+    btn.onclick = function(){
+      var name = btn.dataset.preset;
+      var known = state.flat.find(function(x){ return x.name === name; });
+      state.extras.push({ id:uid(), name:name, remark:'', quantity:1,
+        unit: known ? known.unit : '次', unit_price: known ? known.price : 0 });
+      renderExtras(); schedule();
+    };
+  });
+
+  $('btnClearProfile').onclick = function(){ state.profiles = []; renderProfiles(); schedule(); };
+  $('btnClearBoard').onclick = function(){ state.boards = []; renderBoards(); schedule(); };
+  $('btnClearAcc').onclick = function(){ state.accs = []; renderAccs(); schedule(); };
+  $('btnClearExtra').onclick = function(){ state.extras = []; renderExtras(); schedule(); };
+
+  $('ukDismiss').onclick = function(){ state.unknown = []; renderUnknown(); };
+  $('catSearch').addEventListener('input', function(){ renderCatalogChips(this.value); });
+
+  $('btnAddPp').onclick = function(){ state.profilePrices.push({ keys:[], name:'', price:0 }); renderPriceRules('tblPp', state.profilePrices); markSettingsDirtyNow(); };
+  $('btnAddBp').onclick = function(){ state.boardPrices.push({ keys:[], name:'', price:0 }); renderPriceRules('tblBp', state.boardPrices); markSettingsDirtyNow(); };
+  $('btnAddProc').onclick = function(){
+    state.processCatalog.push({ group: '其他加工', items: [{ name: '新加工项', price: 0, unit: '个' }] });
+    renderProcessRules();
+    markSettingsDirtyNow();
+  };
+  $('btnAddCat').onclick = function(){
+    state.catalog.push({ group:'自定义', items:[{ name:'新配件', price:0, unit:'套' }] });
+    renderCatalogRules(); rebuildCatalogView();
+    markSettingsDirtyNow();
+  };
+
+  $('btnRestore').onclick = function(){
+    if (!confirm('恢复出厂默认价格库？你当前的修改会被覆盖。')) return;
+    send('restoreCatalog');
+  };
+
+  // ============ 价格库改了就自动存，并推回①型材 / ③板材 ============
+  // 原来只在⑤价格库最底下有个「保存价格库与设置」按钮，中间隔着好几张表，
+  // 改完一行价格根本看不到那个按钮 —— 以为存了，其实关掉窗口就没了（用户报的）。
+  // 现在：改完停手 0.7 秒自动落盘，并把新价推到报价型号相同的行上。
+  var settingsTimer = null;
+
+  function priceMap(rules){
+    var m = {};
+    (rules || []).forEach(function(r){
+      var nm = String(r.name || '');
+      if (nm) m[nm] = num(r.price);
+    });
+    return m;
+  }
+
+  function snapshotPrices(){
+    state.snapProfile = priceMap(state.profilePrices);
+    state.snapBoard = priceMap(state.boardPrices);
+    state.snapAcc = accessoryPriceMap();
+  }
+
+  function accessoryPriceMap(){
+    var result = {};
+    state.catalog.forEach(function(group){ (group.items || []).forEach(function(item){ result[item.name] = {price:num(item.price),unit:item.unit}; }); });
+    return result;
+  }
+
+  // 旧版扫描把已知配件写成“型号 SKU”的普通行；只迁移能精确对应的新扫描行。
+  function knownAccessorySku(row){
+    var pattern = /^(?:型号\s+)?(USER-CUBE-(?:2020|3030|4040)|SLIDER-KIT-(?:2020|3030|4040)|CORNER-(?:2028B|3030A|4040A))$/;
+    var found = [];
+    [row.name, row.source].forEach(function(value){
+      var match = pattern.exec(String(value || '').trim());
+      if (match && found.indexOf(match[1]) < 0) found.push(match[1]);
+    });
+    return found.length === 1 ? found[0] : '';
+  }
+
+  function mergeScannedAccessories(existing, incoming){
+    var oldAuto = {}, legacy = {}, consumed = {};
+    (existing || []).forEach(function(row, index){
+      var key = (row.sku || row.catalogKey || row.name) + '|' + (row.unit || '');
+      if (row.auto) (oldAuto[key] ||= []).push({row:row,index:index});
+      else {
+        var sku = knownAccessorySku(row);
+        if (sku) (legacy[sku + '|' + (row.unit || '')] ||= []).push({row:row,index:index});
+      }
+    });
+    var scanned = (incoming || []).map(function(row){
+      var key = (row.sku || row.catalogKey || row.name) + '|' + (row.unit || '');
+      var old = (oldAuto[key] || []).shift() || (legacy[key] || []).shift();
+      if (!old) return row;
+      consumed[old.index] = true;
+      return Object.assign({}, row, {unit_price:old.row.unit_price,manualPrice:!!old.row.manualPrice || !old.row.auto});
+    });
+    return (existing || []).filter(function(row,index){ return !row.auto && !consumed[index]; }).concat(scanned);
+  }
+
+  // 把价格表里变过的价，推到 rows 里「报价型号 == 价格表名称」的行上。
+  // 只认这种能一一对上的行；型号对不上的（手填的、目录外的）一律不碰。
+  function backfillRows(rows, rules, snap){
+    var changed = {};
+    (rules || []).forEach(function(r){
+      var nm = String(r.name || '');
+      if (!nm || !snap.hasOwnProperty(nm)) return;
+      var now = num(r.price);
+      if (snap[nm] !== now) changed[nm] = now;
+    });
+    var hit = 0;
+    (rows || []).forEach(function(row){
+      var nm = String(row.label || '');
+      if (!changed.hasOwnProperty(nm)) return;
+      if (num(row.unit_price) !== changed[nm]) hit++;
+      row.unit_price = changed[nm];
+    });
+    return hit;
+  }
+
+  function applyPriceBackfill(){
+    var n1 = backfillRows(state.profiles, state.profilePrices, state.snapProfile);
+    var n2 = backfillRows(state.boards, state.boardPrices, state.snapBoard);
+    var catalog = accessoryPriceMap(), n3 = 0;
+    state.accs.forEach(function(row){
+      var key = row.catalogKey || row.name, before = state.snapAcc[key], after = catalog[key];
+      if (!before || !after || before.price === after.price || row.unit !== after.unit || row.manualPrice || num(row.unit_price) !== before.price) return;
+      row.unit_price = after.price; n3++;
+    });
+    if (n1) renderProfiles();
+    if (n2) renderBoards();
+    if (n3) renderAccs();
+    return n1 + n2 + n3;
+  }
+
+  function flagSaved(text){
+    var tip = $('ppSavedTip');
+    if (!tip) return;
+    tip.textContent = text;
+    tip.classList.add('on');
+    setTimeout(function(){ tip.classList.remove('on'); }, 2800);
+  }
+
+  function flushSettings(){
+    settingsTimer = null;
+    var n = applyPriceBackfill();
+    send('saveSettings', collectSettings());
+    snapshotPrices();
+    flagSaved(n ? ('✓ 已保存 · ' + n + ' 行单价已跟着更新') : '✓ 已自动保存');
+    if (n) compute();
+  }
+
+  function markSettingsDirty(){
+    if (settingsTimer) clearTimeout(settingsTimer);
+    settingsTimer = setTimeout(flushSettings, 700);
+  }
+
+  // 表格里「上移 / 删除 / 加一行」不是 input 事件，得手动补一脚
+  function markSettingsDirtyNow(){
+    if (settingsTimer) clearTimeout(settingsTimer);
+    flushSettings();
+  }
+
+  function collectSettings(){
+    return {
+      meta: readMeta(),
+      loss_rate: num($('lossRate').value),
+      profile_prices: state.profilePrices,
+      board_prices: state.boardPrices,
+      accessories: state.catalog,
+      processes: state.processCatalog,
+      fallback_profile_price: num($('fbProfile').value),
+      fallback_board_price: num($('fbBoard').value),
+      output_dir: $('outputDir').value,
+      last_scope: $('scope').value
+    };
+  }
+
+  $('btnUndo').onclick = function(){ undo(); };
+  document.addEventListener('keydown', function(ev){
+    if ((ev.ctrlKey || ev.metaKey) && !ev.shiftKey && !ev.altKey && String.fromCharCode(ev.keyCode || 0).toLowerCase() === 'z'){
+      ev.preventDefault();
+      undo();
+    }
+  });
+
+  // 「保存价格库与设置」：手动存一次，顺便把价格推回前面的表
+  $('btnSaveSettings').onclick = function(){
+    if (settingsTimer){ clearTimeout(settingsTimer); }
+    flushSettings();
+  };
+  // 「保存信息」：客户信息 + 输出设置（输出文件夹 / 损耗率）一起存
+  $('btnSaveMeta').onclick = function(){
+    if (settingsTimer){ clearTimeout(settingsTimer); settingsTimer = null; }
+    send('saveSettings', collectSettings());
+    snapshotPrices();
+  };
+
+  $('btnPickDir').onclick = function(){ send('pickFolder', $('outputDir').value); };
+  $('btnOpenDir').onclick = function(){ send('openPath', $('outputDir').value); };
+
+  $('btnExport').onclick = function(){
+    // 客户名称必填，不填不给生成
+    var customer = (readMeta().customer || '').trim();
+    if (!customer){
+      toast('err', '请先在「⑥ 客户信息」填写客户名称，再生成报价表。');
+      return;
+    }
+    var btn = this;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spin"></span>生成中…';
+    var data = payload();
+    data.output_dir = $('outputDir').value;
+    send('export', data);
+    setTimeout(function(){ btn.disabled = false; btn.textContent = '生成报价表'; }, 6000);
+  };
+
+  // ============ Ruby 回调 ============
+  window.QuoteUI = {
+    loadSettings: function(res){
+      bridgeReady = true;
+      state.sourceProjectId = res.sourceProjectId || null;
+      state.settings = res.settings;
+      state.profilePrices = res.settings.profile_prices || [];
+      state.boardPrices = res.settings.board_prices || [];
+      state.catalog = res.settings.accessories || [];
+      state.processCatalog = res.settings.processes || res.processCatalog || [];
+      state.frequent = res.frequent || [];
+      state.fbProfile = res.settings.fallback_profile_price;
+      state.fbBoard = res.settings.fallback_board_price;
+      $('ver').textContent = 'v' + res.version;
+      $('lossRate').value = res.settings.loss_rate;
+      $('lossRate2').value = res.settings.loss_rate;
+      $('outputDir').value = res.settings.output_dir || '';
+      $('scope').value = res.settings.last_scope || 'model';
+      writeMeta(res.settings.meta);
+      $('fbProfile').value = res.settings.fallback_profile_price;
+      $('fbBoard').value = res.settings.fallback_board_price;
+
+      // 旧来源或其他工程草稿须由用户明确选择；在此之前只计算，不写草稿。
+      var saved = res.quoteState;
+      if (saved && typeof saved === 'object'){
+        if (saved.sourceProjectId && saved.sourceProjectId === state.sourceProjectId){
+          applyQuoteState(saved);
+          state.draftResolved = true;
+          toast('ok', '已恢复上次的工作数据（' + state.profiles.length + ' 行型材 / ' +
+                      state.boards.length + ' 行板材 / ' + state.accs.length + ' 行配件）。' +
+                      '点「扫描模型」可重新从模型读取。');
+        } else {
+          state.draftResolved = false;
+          state.pendingDraft = saved;
+          $('draftChoiceMessage').textContent = saved.sourceProjectId ?
+            '已有草稿属于其他工程。恢复后会把该草稿用于当前工程；新建报价将覆盖原草稿。' :
+            '已有草稿没有记录来源工程。请明确选择恢复，或新建报价覆盖原草稿。';
+          $('draftChoice').hidden = false;
+        }
+      } else state.draftResolved = true;
+
+      renderProfiles(); renderBoards(); renderAccs(); renderExtras();
+      renderPriceRules('tblPp', state.profilePrices);
+      renderPriceRules('tblBp', state.boardPrices);
+      renderCatalogRules();
+      renderProcessRules();
+      rebuildCatalogView();
+      snapshotPrices();          // 记下「已保存的价」，之后改了才认得出来
+      compute();
+    },
+
+    scanResult: function(res){
+      if (!res.ok){ toast('err', esc(res.message)); return; }
+      state.profiles = res.profiles || [];
+      state.boards = res.boards || [];
+      state.unknown = res.unknown || [];
+      // 按真实 SKU 和单位一对一迁移旧行，保留手填价并用本次扫描数量。
+      state.accs = mergeScannedAccessories(state.accs, res.accessories || []);
+      renderProfiles(); renderBoards(); renderAccs(); renderUnknown();
+      schedule();
+      toast(res.unknown && res.unknown.length ? 'info' : 'ok',
+            esc(res.message) + '。可手动修改长度/数量/单价，改完直接生成。');
+      var tab = document.querySelector('nav.tabs button[data-tab="profile"]');
+      if (tab) tab.click();
+    },
+
+    computed: function(res){
+      if (!res.ok){ toast('err', esc(res.message)); return; }
+      applyQuote(res.quote);
+    },
+
+    settingsSaved: function(res){
+      toast(res.ok ? 'ok' : 'err', esc(res.message));
+    },
+
+    catalogRestored: function(res){
+      state.profilePrices = res.profilePriceDefaults || [];
+      state.boardPrices = res.boardPriceDefaults || [];
+      state.catalog = res.accessoryCatalog || [];
+      state.processCatalog = res.processCatalog || [];
+      // 恢复默认后也要把新价推回①型材/③板材，不然表里还挂着旧价
+      var n = applyPriceBackfill();
+      renderPriceRules('tblPp', state.profilePrices);
+      renderPriceRules('tblBp', state.boardPrices);
+      renderCatalogRules();
+      renderProcessRules();
+      rebuildCatalogView();
+      snapshotPrices();
+      compute();
+      toast('ok', '已恢复出厂默认价格库' + (n ? '，' + n + ' 行单价跟着更新了' : ''));
+    },
+
+    exportResult: function(res){
+      var btn = $('btnExport');
+      btn.disabled = false;
+      btn.textContent = '生成报价表';
+      if (res.cancelled){ toast('info', esc(res.message)); return; }
+      if (!res.ok){ toast('err', esc(res.message)); return; }
+      var links = (res.paths||[]).map(function(p){
+        return '<a href="#" data-open="' + esc(p) + '" style="color:#3A5A8C">' +
+               esc(p.split(/[\\\/]/).pop()) + '</a>';
+      }).join('　');
+      toast('ok', '✅ ' + esc(res.message) + '：' + links +
+            '　<a href="#" data-open="' + esc(res.folder) + '" style="color:#3A5A8C">打开文件夹</a>');
+    },
+
+    folderPicked: function(res){
+      if (res.dir) $('outputDir').value = res.dir;
+      if (res.warn) toast('err', res.warn);
+    },
+    bridgeError: function(res){
+      $('btnExport').disabled = false;
+      $('btnExport').textContent = '生成报价表';
+      toast('err', esc(res.message || '报价操作失败'));
+    }
+  };
+  window.addEventListener('message',function(event){
+    if(event.source!==window.parent||event.origin!==window.location.origin||event.data?.channel!=='quote-host')return;
+    var method=event.data.method;
+    if(Object.prototype.hasOwnProperty.call(window.QuoteUI,method)&&typeof window.QuoteUI[method]==='function')window.QuoteUI[method](event.data.payload);
+  });
+  $('draftRestore').onclick = function(){
+    if (!state.pendingDraft) return;
+    var saved = state.pendingDraft;
+    state.pendingDraft = null;
+    state.draftResolved = true;
+    $('draftChoice').hidden = true;
+    applyQuoteState(saved);
+    toast('ok', '已按你的选择恢复已有草稿；原有手填单价保留。');
+  };
+  $('draftNew').onclick = function(){
+    state.pendingDraft = null;
+    state.draftResolved = true;
+    $('draftChoice').hidden = true;
+    compute();
+    toast('info', '已新建当前工程报价，原草稿已由这次选择覆盖。');
+  };
+
+  document.addEventListener('click', function(ev){
+    var a = ev.target.closest('a[data-open]');
+    if (a){ ev.preventDefault(); send('openPath', a.dataset.open); }
+  });
+
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Enter' && ev.target.tagName === 'INPUT'){
+      var table = ev.target.closest('table');
+      if (!table) return;
+      var cells = Array.prototype.slice.call(table.querySelectorAll('input'));
+      var i = cells.indexOf(ev.target);
+      if (i >= 0 && cells[i+1]){ ev.preventDefault(); cells[i+1].focus(); cells[i+1].select(); }
+    }
+  });
+
+  // 启动
+  send('ready');
+  setTimeout(function(){
+    if (!bridgeReady) toast('err', '未能连接工作台报价服务，请关闭窗口后重试。');
+  }, 3000);
+})();
+</script>
+</body>
+</html>

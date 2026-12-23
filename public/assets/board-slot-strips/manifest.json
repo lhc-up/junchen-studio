@@ -1,0 +1,120 @@
+{
+  "sourceSha256": "6765f8a60eb504494bddb063866cd778f5abc177ec8985eeb66b075f7fe98d70",
+  "items": {
+    "H04.2": {
+      "file": "H04-2.json",
+      "sha256": "4d1c09be8c285acf74b2efd739af931b1e13fe6e85fe38b6a198dcd5f404c6d9",
+      "bounds": {
+        "min": [
+          -3.6,
+          -0.5,
+          0.0
+        ],
+        "max": [
+          3.6,
+          4.3,
+          10.0
+        ],
+        "size": [
+          7.2,
+          4.8,
+          10.0
+        ]
+      },
+      "sourceVisual": "PROF_FR_1.41.H04.2",
+      "sourceColor": "#666666FF"
+    },
+    "F14.2": {
+      "file": "F14-2.json",
+      "sha256": "d83420fe3fceba014c24c879ccabb19d0e305566f5865636f0f388559b58de3c",
+      "bounds": {
+        "min": [
+          -4.6,
+          -0.3319,
+          0.0
+        ],
+        "max": [
+          4.6,
+          6.1,
+          10.0
+        ],
+        "size": [
+          9.2,
+          6.4319,
+          10.0
+        ]
+      },
+      "sourceVisual": "PROF_FR_1.41.F14.2",
+      "sourceColor": "#666666FF"
+    },
+    "F46.2": {
+      "file": "F46-2.json",
+      "sha256": "1cb3ec219755af007206a0c7dd6b253edcd392406d08b5512f540a065b8663a4",
+      "bounds": {
+        "min": [
+          -4.6,
+          -0.5,
+          0.0
+        ],
+        "max": [
+          4.6,
+          6.0,
+          10.0
+        ],
+        "size": [
+          9.2,
+          6.5,
+          10.0
+        ]
+      },
+      "sourceVisual": "PROF_FR_1.41.F46.2",
+      "sourceColor": "#333333FF"
+    },
+    "E314.2": {
+      "file": "E314-2.json",
+      "sha256": "88b87d9a267954092358af25204803661b1a223e2de45748b3c2b82418ed870a",
+      "bounds": {
+        "min": [
+          -4.6,
+          -0.8418,
+          0.0
+        ],
+        "max": [
+          4.6,
+          10.599999,
+          10.0
+        ],
+        "size": [
+          9.2,
+          11.441799,
+          10.0
+        ]
+      },
+      "sourceVisual": "PROF_FR_1.41.E314.2",
+      "sourceColor": "#666666FF"
+    },
+    "E346.2": {
+      "file": "E346-2.json",
+      "sha256": "c1ac27598f45478dc2b1d0dcafb30fce0acaa9fa91763047a00caa2135f5beed",
+      "bounds": {
+        "min": [
+          -4.6,
+          -0.5,
+          0.0
+        ],
+        "max": [
+          4.6,
+          11.0,
+          10.0
+        ],
+        "size": [
+          9.2,
+          11.5,
+          10.0
+        ]
+      },
+      "sourceVisual": "PROF_FR_1.41.E346.2",
+      "sourceColor": "#666666FF"
+    }
+  }
+}

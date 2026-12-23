@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:sketch="http://www.bohemiancoding.com/sketch/ns">
+    <!-- Generator: Sketch 3.3.3 (12072) - http://www.bohemiancoding.com/sketch -->
+    <title>cursor_no_move</title>
+    <desc>Created with Sketch.</desc>
+    <defs></defs>
+    <g id="Page-1-Icons-24x24" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" sketch:type="MSPage">
+        <g id="cursor_no_move" sketch:type="MSArtboardGroup">
+            <g id="Group" sketch:type="MSLayerGroup" transform="translate(17.000000, 17.000000)" stroke="#FF0300" stroke-width="0.5">
+                <path d="M0.687369663,0.663869022 C1.36427921,-0.0129563407 2.46393475,-0.0129563407 3.14075534,0.663869022 C3.81766489,1.34079224 3.81766489,2.44042884 3.14075534,3.11730758 C2.46393475,3.79423081 1.36427921,3.79423081 0.687369663,3.11730758 C0.0104601123,2.44042884 0.0104601123,1.34079224 0.687369663,0.663869022 L0.687369663,0.663869022 Z" id="Stroke-20764" sketch:type="MSShapeGroup"></path>
+                <path d="M3.18149038,0.58984375 L0.713341346,3.05799279" id="Stroke-20765" sketch:type="MSShapeGroup"></path>
+            </g>
+            <g id="MoveIcon" sketch:type="MSLayerGroup" transform="translate(3.000000, 4.000000)">
+                <g id="Shadow" transform="translate(0.000000, 1.000000)" sketch:type="MSShapeGroup">
+                    <path d="M6.984375,12.8384726 L11.109375,12.390625 L9.34251538,15.390625 L6.984375,12.8384726 L6.984375,12.8384726 Z" id="Fill-24910" fill-opacity="0.1216" fill="#000000"></path>
+                    <path d="M6.984375,12.8385091 L11.109375,12.390625 L9.34251538,15.390625 L6.984375,12.8385091 L6.984375,12.8385091 Z" id="Stroke-24911" stroke-opacity="0.1255" stroke="#000000" stroke-width="1.875" stroke-linecap="round"></path>
+                    <path d="M13.5729735,9.25 L13.125,5.125 L16.125,6.89178834 L13.5729735,9.25 L13.5729735,9.25 Z" id="Fill-24914" fill-opacity="0.1216" fill="#000000"></path>
+                    <path d="M13.5729735,9.25 L13.125,5.125 L16.125,6.89175806 L13.5729735,9.25 L13.5729735,9.25 Z" id="Stroke-24915" stroke-opacity="0.1255" stroke="#000000" stroke-width="1.875" stroke-linecap="round"></path>
+                    <path d="M9.984375,2.6615086 L5.859375,3.109375 L7.62603864,0.109375 L9.984375,2.6615086 L9.984375,2.6615086 Z" id="Fill-24918" fill-opacity="0.1216" fill="#000000"></path>
+                    <path d="M9.984375,2.66148023 L5.859375,3.109375 L7.62603864,0.109375 L9.984375,2.66148023 L9.984375,2.66148023 Z" id="Stroke-24919" stroke-opacity="0.1255" stroke="#000000" stroke-width="1.875" stroke-linecap="round"></path>
+                    <path d="M3.5365086,6.109375 L3.984375,10.234375 L0.984375,8.46756879 L3.5365086,6.109375 L3.5365086,6.109375 Z" id="Fill-24922" fill-opacity="0.1216" fill="#000000"></path>
+                    <path d="M3.5365086,6.109375 L3.984375,10.234375 L0.984375,8.46759196 L3.5365086,6.109375 L3.5365086,6.109375 Z" id="Stroke-24923" stroke-opacity="0.1255" stroke="#000000" stroke-width="1.875" stroke-linecap="round"></path>
+                </g>
+                <g id="BlackLines" transform="translate(4.000000, 3.000000)" stroke="#000000" stroke-opacity="0.9882" stroke-width="1.875" sketch:type="MSShapeGroup">
+                    <path d="M3,5 L0.341064453,5" id="Stroke-24940"></path>
+                    <path d="M5,3 L5,0.437866211" id="Stroke-24947"></path>
+                    <path d="M9.65893555,5 L7,5" id="Stroke-24940" transform="translate(8.329468, 5.000000) rotate(-180.000000) translate(-8.329468, -5.000000) "></path>
+                    <path d="M5,9.56213379 L5,7" id="Stroke-24947" transform="translate(5.000000, 8.281067) rotate(-180.000000) translate(-5.000000, -8.281067) "></path>
+                </g>
+                <path d="M9,0 L11.5,4 L10,4 L10,6 L8,6 L8,4 L6.5,4 L9,0 Z" id="Path-7969" stroke="#FFFFFF" stroke-width="0.5" fill="#000000" sketch:type="MSShapeGroup"></path>
+                <path d="M4,5 L6.5,9 L5,9 L5,11 L3,11 L3,9 L1.5,9 L4,5 Z" id="Path-7969-Copy" stroke="#FFFFFF" stroke-width="0.5" fill="#000000" sketch:type="MSShapeGroup" transform="translate(4.000000, 8.000000) rotate(-90.000000) translate(-4.000000, -8.000000) "></path>
+                <path d="M9,10 L11.5,14 L10,14 L10,16 L8,16 L8,14 L6.5,14 L9,10 Z" id="Path-7969-Copy-2" stroke="#FFFFFF" stroke-width="0.5" fill="#000000" sketch:type="MSShapeGroup" transform="translate(9.000000, 13.000000) rotate(-180.000000) translate(-9.000000, -13.000000) "></path>
+                <path d="M14,5 L16.5,9 L15,9 L15,11 L13,11 L13,9 L11.5,9 L14,5 Z" id="Path-7969-Copy-3" stroke="#FFFFFF" stroke-width="0.5" fill="#000000" sketch:type="MSShapeGroup" transform="translate(14.000000, 8.000000) rotate(90.000000) translate(-14.000000, -8.000000) "></path>
+            </g>
+        </g>
+    </g>
+</svg>

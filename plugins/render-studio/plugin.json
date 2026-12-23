@@ -1,0 +1,10 @@
+{
+  "id": "render-studio",
+  "name": "效果图渲染工作室",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "entry": "index.js",
+  "order": 36,
+  "description": "面向铝型材家具的照片级 GPU 路径追踪渲染工作室，内置 3 套棚景与 5 种画幅导出。",
+  "permissions": ["document.read", "ui.dialog", "command.register"]
+}

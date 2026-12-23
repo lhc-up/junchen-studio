@@ -1,0 +1,102 @@
+[
+  {
+    "path": "core.rb",
+    "sha256": "DB009E20B7EC74BBFB40258FF8B134654ADF373F09D13F05D0BBD2E0616F4588",
+    "bytes": 33552
+  },
+  {
+    "path": "board_profile.rb",
+    "sha256": "5086FD976D861903725A415CA6FF617D0A9BB536006600675E0783CD07C826DF",
+    "bytes": 17148
+  },
+  {
+    "path": "rectilinear_region.rb",
+    "sha256": "DAB3E65A3ED7E2FDB8799CE5A0AADDB7BD63FA11A781C403AAE5CB7097CC5E8F",
+    "bytes": 11879
+  },
+  {
+    "path": "geometry.rb",
+    "sha256": "C96531A5673BEAF939DC0C64A3B5D54D0E981C37A32B85BFB1C98A4D309B590F",
+    "bytes": 61366
+  },
+  {
+    "path": "panel_pattern.rb",
+    "sha256": "522B3911C263100D0EDFEA752B8CE20299C0FAF7F7B56B9C8CE51E35BAA6E81E",
+    "bytes": 10085
+  },
+  {
+    "path": "dxf_exporter.rb",
+    "sha256": "DA48470CAA2AC46B64EB8E2E45843A196E10EFB6E0132E7A7C2135AF723B9CDE",
+    "bytes": 29648
+  },
+  {
+    "path": "production_profile_processor.rb",
+    "sha256": "1170AC617B1EE0744B32069AC3AB2BC299E7B9ED9810BF36E1D81B0D09149F0A",
+    "bytes": 47375
+  },
+  {
+    "path": "production_source_adapter.rb",
+    "sha256": "DCE40E75E6A7935EA1BC2A76B178D52DBF2DBA569FDA30BCCC37290772FC4D2E",
+    "bytes": 173802
+  },
+  {
+    "path": "production_curve_smoother.rb",
+    "sha256": "76151A8046DF84262235B8F43F2958062339D0EF20C9BE35EF9D8FE87FA38E42",
+    "bytes": 7317
+  },
+  {
+    "path": "production_exporter.rb",
+    "sha256": "024050C7E5DEA16F88333374527B9EC10EA8EA016795A7AF7430B2FBA988AA69",
+    "bytes": 106354
+  },
+  {
+    "path": "storage.rb",
+    "sha256": "748615F4CBFA54C20A00B4AF866FF52B48463830953E6972617C5FAA2E043F69",
+    "bytes": 14360
+  },
+  {
+    "path": "profile_composer.rb",
+    "sha256": "F57EE3328342EB60F4D9D7B3D382C677068D4D407557BDAD23D7EDB81A727954",
+    "bytes": 21514
+  },
+  {
+    "path": "rectilinear_profile_composer.rb",
+    "sha256": "6ECC30BF03039CCE3AAE69D4B8E9F49893161BD673BD60DA602B73BBB168FC5F",
+    "bytes": 15629
+  },
+  {
+    "path": "round_corner.rb",
+    "sha256": "04DE7383F8C4541E049341A41B6BA4D8E66F8345A1E1EFD8CCA0B2152797E3D6",
+    "bytes": 8653
+  },
+  {
+    "path": "cam/machine_profile.rb",
+    "sha256": "E00F91BE5C0ED27DACE1C53045AA9F8C24767AA82AB9029213FA4B0613A250DB",
+    "bytes": 14057
+  },
+  {
+    "path": "cam/prepared_job_compiler.rb",
+    "sha256": "165AB79288A0409786C0EA51450CE768DAEBF1EA1441E19415AD51D082EC3C83",
+    "bytes": 20930
+  },
+  {
+    "path": "cam/polygon_toolpath.rb",
+    "sha256": "06AC5F6D7B94454CCEE895620AF2265F4C7FE27D81915497C97CD566C8330C54",
+    "bytes": 7834
+  },
+  {
+    "path": "cam/toolpath_planner.rb",
+    "sha256": "A0CF7AEDBB50C5672295B26863C03954051CC2F21FBA9210233C223619B0F256",
+    "bytes": 20425
+  },
+  {
+    "path": "cam/nc_postprocessor.rb",
+    "sha256": "8ACB5913749FA5028F85CBECC5481350C59107B5AED57DF1AEB9AB1EBDDFAE8A",
+    "bytes": 4840
+  },
+  {
+    "path": "cam/external_dxf_importer.rb",
+    "sha256": "1C1EBB032D6B5359EEF69E88EF8B9196EC2A2857889D7BC988FF2C023A543A8D",
+    "bytes": 13468
+  }
+]

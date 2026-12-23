@@ -1,0 +1,516 @@
+{
+  "design": "精密细线",
+  "iconCount": 61,
+  "tabler": {
+    "version": "3.49.0",
+    "url": "https://github.com/tabler/tabler-icons",
+    "license": "MIT"
+  },
+  "images": {
+    "reference": "evidence/icon-implementation-20261026/approved-design.png",
+    "resizedPx": 72
+  },
+  "icons": [
+    {
+      "id": "new",
+      "label": "新建",
+      "file": "new.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/file-plus.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "open",
+      "label": "打开",
+      "file": "open.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/folder-open.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "save",
+      "label": "保存",
+      "file": "save.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/device-floppy.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "cut",
+      "label": "剪切",
+      "file": "cut.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/cut.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "copy",
+      "label": "复制",
+      "file": "copy.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/copy.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "paste",
+      "label": "粘贴",
+      "file": "paste.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/clipboard.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "delete",
+      "label": "删除",
+      "file": "delete.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/trash.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "undo",
+      "label": "撤销",
+      "file": "undo.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/arrow-back-up.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "redo",
+      "label": "重做",
+      "file": "redo.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/arrow-forward-up.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "select",
+      "label": "选择",
+      "file": "select.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/pointer.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "navigation.orbit",
+      "label": "环绕观察",
+      "file": "navigation-orbit.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/rotate-3d.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "navigation.pan",
+      "label": "平移视图",
+      "file": "navigation-pan.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/hand-stop.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "move",
+      "label": "移动",
+      "file": "move.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/arrows-move.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "rotate",
+      "label": "旋转",
+      "file": "rotate.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/rotate-clockwise.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "pushpull",
+      "label": "推拉",
+      "file": "pushpull.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/arrow-big-up.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "group",
+      "label": "成组",
+      "file": "group.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/box-multiple.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "ungroup",
+      "label": "解组",
+      "file": "ungroup.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/layers-subtract.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "eraser",
+      "label": "橡皮擦",
+      "file": "eraser.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/eraser.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "line",
+      "label": "直线",
+      "file": "line.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/line.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "arc.center",
+      "label": "圆心弧",
+      "file": "arc.center.png",
+      "source": "ImageGen",
+      "sourceFile": "exec-d11e5b74-d8b7-4230-a5db-497b0e3320cb.png",
+      "reference": "approved precision-line proposal; arc semantics reviewed 2026-10-26"
+    },
+    {
+      "id": "rectangle",
+      "label": "矩形",
+      "file": "rectangle.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/square.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "offset",
+      "label": "偏移",
+      "file": "offset.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/layers-difference.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "scale",
+      "label": "缩放",
+      "file": "scale.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/arrows-diagonal.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "flip",
+      "label": "翻转",
+      "file": "flip.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/flip-horizontal.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "paint",
+      "label": "油漆桶",
+      "file": "paint.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/paint.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "component.create",
+      "label": "创建组件",
+      "file": "component-create.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/cube-plus.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "measure",
+      "label": "卷尺",
+      "file": "measure.png",
+      "source": "ImageGen",
+      "sourceFile": "exec-0a514522-40af-49a6-838b-d01f4ba0942f.png",
+      "reference": "selected precision-line proposal, 2026-10-26"
+    },
+    {
+      "id": "dimension.create",
+      "label": "尺寸标注",
+      "file": "dimension-create.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/dimensions.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "dimension.frame",
+      "label": "一键框架标注",
+      "file": "dimension-frame.png",
+      "source": "ImageGen",
+      "sourceFile": "exec-ad8e5520-1f87-4aa6-ab4b-a11d65129015.png",
+      "resizedPx": 64,
+      "reference": "approved automatic frame dimension icon, 2026-11-17"
+    },
+    {
+      "id": "grid",
+      "label": "辅助网格",
+      "file": "grid.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/grid-4x4.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "snaps",
+      "label": "捕捉",
+      "file": "snaps.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/magnetic.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "fit",
+      "label": "缩放全图",
+      "file": "fit.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/focus-2.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "freehand",
+      "label": "手绘",
+      "file": "freehand.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/pencil.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "arc.two",
+      "label": "两点弧",
+      "file": "arc.two.png",
+      "source": "ImageGen",
+      "sourceFile": "exec-f35676f6-f944-4ea1-a549-14c74421ee1d.png",
+      "reference": "approved precision-line proposal; arc semantics reviewed 2026-10-26"
+    },
+    {
+      "id": "arc.three",
+      "label": "三点弧",
+      "file": "arc.three.png",
+      "source": "ImageGen",
+      "sourceFile": "exec-67d57b56-271d-477a-a604-7992b64835cc.png",
+      "reference": "approved precision-line proposal; arc semantics reviewed 2026-10-26"
+    },
+    {
+      "id": "arc.sector",
+      "label": "扇形",
+      "file": "arc.sector.png",
+      "source": "ImageGen",
+      "sourceFile": "exec-5d28951c-1c93-4f85-819d-011680989d45.png",
+      "reference": "approved precision-line proposal; arc semantics reviewed 2026-10-26"
+    },
+    {
+      "id": "rotated-rectangle",
+      "label": "旋转矩形",
+      "file": "rotated-rectangle.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/rotate-rectangle.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "circle",
+      "label": "圆",
+      "file": "circle.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/circle.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "polygon",
+      "label": "正多边形",
+      "file": "polygon.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/polygon.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "units",
+      "label": "mm",
+      "file": "units.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/ruler-2.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "component-library",
+      "label": "组件库",
+      "file": "component-library.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/packages.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "component.project",
+      "label": "项目组件",
+      "file": "component-project.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/cube.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "bom.show",
+      "label": "物料清单",
+      "file": "bom-show.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/list-details.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "entry.add-part",
+      "label": "添加零件",
+      "file": "entry-add-part.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/package-import.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "frame.edit",
+      "label": "成品参数更改",
+      "file": "frame-edit.png",
+      "source": "OpenAI ImageGen",
+      "reference": "成品参数滑杆图标，2026-11-19"
+    },
+    {
+      "id": "plugins",
+      "label": "插件",
+      "file": "plugins.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/puzzle.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "display.settings",
+      "label": "设置 / 背景",
+      "file": "display-settings.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/settings.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "profile-library",
+      "label": "铝型材(E)",
+      "file": "profile-library.png",
+      "source": "ImageGen",
+      "sourceFile": "exec-f1fb15ca-40ae-4100-a99a-8c37b17008e7.png",
+      "reference": "selected precision-line proposal, 2026-10-26"
+    },
+    {
+      "id": "main.angle-profile",
+      "label": "斜切型材",
+      "file": "main.angle-profile.png",
+      "source": "ImageGen",
+      "sourceFile": "exec-dd52a45f-9e67-4854-9dfb-fbac25b6e914.png",
+      "reference": "selected precision-line proposal, 2026-10-26"
+    },
+    {
+      "id": "frame.create",
+      "label": "箱体(B)",
+      "file": "frame.create.png",
+      "source": "ImageGen",
+      "sourceFile": "exec-3e298b2f-c75e-44b2-a2d2-1b5ba8286032.png",
+      "reference": "selected precision-line proposal, 2026-10-26"
+    },
+    {
+      "id": "main.door",
+      "label": "门",
+      "file": "main-door.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/door.svg",
+      "license": "MIT"
+    },
+    {
+      "id": "main.edit-connector",
+      "label": "编辑连接件",
+      "file": "main.edit-connector.png",
+      "source": "ImageGen",
+      "sourceFile": "exec-c66decc4-9c79-4514-94ee-04cc92c45fa1.png",
+      "reference": "selected precision-line proposal, 2026-10-26"
+    },
+    {
+      "id": "main.panel-slot",
+      "label": "插槽面板",
+      "file": "main.panel-slot.png",
+      "source": "ImageGen",
+      "sourceFile": "exec-07d307b3-e5b3-4c2a-825b-cb3fd3075d52.png",
+      "reference": "selected precision-line proposal, 2026-10-26"
+    },
+    {
+      "id": "main.panel-contour",
+      "label": "洞洞板",
+      "file": "pegboard.png",
+      "source": "OpenAI ImageGen",
+      "reference": "洞洞板图标，2026-11-19"
+    },
+    {
+      "id": "library.END_CAP",
+      "label": "端盖",
+      "file": "library.END_CAP.png",
+      "source": "ImageGen",
+      "sourceFile": "exec-0c5ebf67-347b-469a-a78f-702fdb456a02.png",
+      "reference": "selected precision-line proposal, 2026-10-26"
+    },
+    {
+      "id": "library.CORNER_PIECE",
+      "label": "三通连接件",
+      "file": "library.CORNER_PIECE.png",
+      "source": "ImageGen",
+      "sourceFile": "exec-5b82d075-6b8c-48f1-9900-a2df0aec4843.png",
+      "reference": "selected precision-line proposal, 2026-10-26"
+    },
+    {
+      "id": "library.SLOT_COVER",
+      "label": "封槽条",
+      "file": "library.SLOT_COVER.png",
+      "source": "ImageGen",
+      "sourceFile": "exec-e605e45d-ce2a-4c4a-930f-c107ca7229fd.png",
+      "reference": "selected precision-line proposal, 2026-10-26"
+    },
+    {
+      "id": "library.ACCESSORY",
+      "label": "配件",
+      "file": "library.ACCESSORY.png",
+      "source": "ImageGen",
+      "sourceFile": "exec-4ed4b5ec-1860-45be-a8f6-59d64a55b597.png",
+      "reference": "selected precision-line proposal, 2026-10-26"
+    },
+    {
+      "id": "library.FLOOR",
+      "label": "地脚",
+      "file": "library.FLOOR.png",
+      "source": "ImageGen",
+      "sourceFile": "exec-afa913f0-af10-4ad5-91ef-9d58a793b0d1.png",
+      "reference": "selected precision-line proposal, 2026-10-26"
+    },
+    {
+      "id": "library.FASTENERS",
+      "label": "紧固件",
+      "file": "library.FASTENERS.png",
+      "source": "ImageGen",
+      "sourceFile": "exec-91fb6bcd-fe02-417b-a9b4-d4233d5703c3.png",
+      "reference": "selected precision-line proposal, 2026-10-26"
+    },
+    {
+      "id": "main.angle-slice",
+      "label": "角切割",
+      "file": "main.angle-slice.png",
+      "source": "ImageGen",
+      "sourceFile": "exec-81826ea7-e0d8-428c-bc57-7ffec8673555.png",
+      "reference": "selected precision-line proposal, 2026-10-26"
+    }
+  ],
+  "sourceCounts": {
+    "tablerSvg": 41,
+    "imageGenPng": 20,
+    "uniqueDisplayKeys": 60
+  },
+  "extraAssets": [
+    {
+      "file": "family-toggle.svg",
+      "source": "Tabler Icons 3.49.0",
+      "sourceFile": "icons/outline/chevron-down.svg",
+      "license": "MIT",
+      "purpose": "three family menu disclosure buttons"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"id":"frame","name":"箱体框架","version":"0.1.0","apiVersion":1,"entry":"index.js","order":20,"requires":["profiles"],"description":"用本机真实方形型材创建十二根杆件的框架，一次事务撤销；连接件由用户另行放置。"}
