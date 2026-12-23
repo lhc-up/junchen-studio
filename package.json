@@ -12,7 +12,11 @@
     "package": "node scripts/build.cjs && electron-builder --win",
     "package:dir": "node scripts/build.cjs && electron-builder --win dir",
     "format": "prettier --write \"dist/**/*.js\" \"plugins/**/*.js\" \"electron/**/*.{cjs,js}\" \"scripts/**/*.cjs\"",
-    "decrypt": "node scripts/decrypt-enc.cjs"
+    "decrypt": "node scripts/decrypt-enc.cjs",
+    "baseline": "node baseline/run.cjs",
+    "baseline:record": "node baseline/run.cjs --record",
+    "baseline:ui": "node baseline/run.cjs --screenshots",
+    "baseline:list": "node baseline/run.cjs --list"
   },
   "dependencies": {
     "@zip.js/zip.js": "2.25.0",

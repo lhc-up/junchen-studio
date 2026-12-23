@@ -1,0 +1,48 @@
+{
+  "id": "bom-dialog",
+  "title": "「清单与图纸」物料清单弹窗",
+  "kind": "electron",
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "eval": {
+    "buttons": [
+      "−",
+      "□",
+      "×",
+      "单根铝型材加工图导出",
+      "全部铝型材加工图导出",
+      "板材下单图下载",
+      "安装步骤",
+      "安装示例",
+      "汇总与切割方案",
+      "编辑采购",
+      "新增配件",
+      "导出物料清单",
+      "下载 PDF 清单",
+      "关闭",
+      "返回物料清单"
+    ],
+    "clicked": true,
+    "dialogClass": "bom-dialog",
+    "dialogText": "物料清单 模型用量与采购设置 − □ × 铝型材物料清单 项目名称 方形框架示例 客户名称 — 外形尺寸 1200 × 600 × 800 mm（外形尺寸） 设计师 / 单位 — 联系方式 — 日期 <DATE> 资料目录 单根铝型材加工图导出 全部铝型材加工图导出 板材下单图下载 安装步骤 安装示例 汇总与切割方案 铝型材 3 种 编号 图片 / 名称 规格 壁厚 mm 颜色 长度 mm 采购数量 单位 加工信息 备注 1 欧标 3030 铝型材 编辑采购 30 × 30 mm 铝型材 选择 1.5 mm 1.8 mm 2 mm 2.5 mm 3 mm 自定义 选择 银色 黑色 白色 自定义 800 4 支 × 2 欧标 3030 铝型材 编辑采购 30 × 30 mm 铝型材 选择 1.5 mm 1.8 mm 2 mm 2.5 mm 3 mm 自定义 选择 银色 黑色 白色 自定义 1140 4 支 × 3 欧标 3030 铝型材 编辑采购 30 × 30 mm 铝型材 选择 1.5 mm 1.8 mm 2 mm 2.5 mm 3 mm 自定义 选择 银色 黑色 白色 自定义 540 4 支 × 配件五金 0 种 新增配件 编号 图片 / 名称 规格 连接方式 颜色 尺寸 mm 采购数量 单位 加工信息 备注 无 总配件数量：无 板材 0 种 编号 图片 / 名称 规格 厚度 mm 尺寸 mm 面积 m² 采购数量 单位 加工信息 备注 无 总面积：0 m² 数量按单位汇总：支 12。 清单设置 · 项目、客户、原料长与锯缝 汇总与切割方案 · 详细加工状态 下载 PDF 清单 关闭",
+    "dialogsOpen": 1,
+    "opened": true
+  },
+  "smoke": {
+    "appInert": false,
+    "errors": [],
+    "hasDesktop": true,
+    "hasLoginForm": false,
+    "openDialogs": 1,
+    "recentShell": false,
+    "title": "方形框架示例.YJL * · 峻晨木业Studio",
+    "toastText": ""
+  },
+  "markers": {
+    "evalErrors": [],
+    "loadFailures": [],
+    "rendererErrors": [],
+    "rendererWarningCount": 0
+  }
+}

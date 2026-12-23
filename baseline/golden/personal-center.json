@@ -1,0 +1,37 @@
+{
+  "id": "personal-center",
+  "title": "个人中心弹窗（本地账号信息）",
+  "kind": "electron",
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "eval": {
+    "buttons": [
+      "−",
+      "□",
+      "关闭",
+      "退出登录",
+      "关闭"
+    ],
+    "clicked": true,
+    "dialogClass": "",
+    "dialogText": "个人中心\n−\n□\n关闭\n00\n13800138000\n本地离线模式\n账号仅保存在本机 · 不联网验证 · 数据仅在本机\n导出权益\n不限次\n加工图、DXF、报价表与物料清单本地直出\n工程隐私\n纯本地\n不上传工程文件，不产生在线扣点\n账号状态\n已登录 · 本地账号\n退出登录\n关闭",
+    "opened": true
+  },
+  "smoke": {
+    "appInert": false,
+    "errors": [],
+    "hasDesktop": true,
+    "hasLoginForm": false,
+    "openDialogs": 1,
+    "recentShell": false,
+    "title": "方形框架示例.YJL * · 峻晨木业Studio",
+    "toastText": ""
+  },
+  "markers": {
+    "evalErrors": [],
+    "loadFailures": [],
+    "rendererErrors": [],
+    "rendererWarningCount": 0
+  }
+}

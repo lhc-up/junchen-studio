@@ -1,0 +1,38 @@
+{
+  "id": "renderer-pdf",
+  "title": "本地 BOM 渲染器加载 + 隐藏窗口 PDF 打印",
+  "kind": "electron",
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "eval": {
+    "hasDesktop": true,
+    "title": "最近工程 · 峻晨木业Studio"
+  },
+  "smoke": {
+    "appInert": true,
+    "errors": [],
+    "hasDesktop": true,
+    "hasLoginForm": false,
+    "openDialogs": 0,
+    "recentShell": true,
+    "title": "最近工程 · 峻晨木业Studio",
+    "toastText": ""
+  },
+  "markers": {
+    "evalErrors": [],
+    "loadFailures": [],
+    "rendererErrors": [],
+    "rendererWarningCount": 0
+  },
+  "rendererKeys": [
+    "profileLengthMm",
+    "renderLocalBom"
+  ],
+  "pdf": {
+    "exists": true,
+    "prefix": "%PDF-",
+    "sizeOk": true,
+    "marker": "present"
+  }
+}

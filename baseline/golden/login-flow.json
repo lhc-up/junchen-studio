@@ -1,0 +1,46 @@
+{
+  "id": "login-flow",
+  "title": "本地账号登录 → 进入工作台",
+  "kind": "electron",
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "eval": {
+    "before": {
+      "loggedIn": false,
+      "notice": "首次使用：输入任意 11 位手机号和密码即可创建本地账号",
+      "phone": ""
+    },
+    "loginResult": {
+      "message": "登录成功，正在打开工作台…",
+      "ok": true
+    },
+    "title": "登录 · 峻晨木业Studio"
+  },
+  "smoke": {
+    "appInert": true,
+    "errors": [],
+    "hasDesktop": true,
+    "hasLoginForm": false,
+    "openDialogs": 0,
+    "recentShell": true,
+    "title": "最近工程 · 峻晨木业Studio",
+    "toastText": ""
+  },
+  "markers": {
+    "evalErrors": [],
+    "loadFailures": [],
+    "rendererErrors": [],
+    "rendererWarningCount": 0
+  },
+  "after": {
+    "account": {
+      "hasTimestamps": true,
+      "loggedIn": true,
+      "passwordHashMatches": true,
+      "phone": "13912345678",
+      "username": "13912345678"
+    },
+    "accountFileExists": true
+  }
+}

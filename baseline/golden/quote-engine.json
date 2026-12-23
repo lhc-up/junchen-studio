@@ -1,0 +1,188 @@
+{
+  "id": "quote-engine",
+  "title": "本地报价引擎：设置/计算/XLSX 导出",
+  "kind": "electron",
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "eval": {
+    "compute": {
+      "method": "computed",
+      "payload": {
+        "ok": true,
+        "quote": {
+          "accessory_total": {
+            "amount": 16
+          },
+          "board_total": {
+            "amount": 28.8,
+            "area": 0.24
+          },
+          "boards": [
+            {
+              "id": "b1",
+              "label": "台面",
+              "length": 600,
+              "material": "海洋板",
+              "quantity": 1,
+              "thickness": 18,
+              "unit_price": 120,
+              "width": 400
+            }
+          ],
+          "extra_total": {
+            "amount": 20
+          },
+          "extras": [
+            {
+              "id": "e1",
+              "name": "运费",
+              "quantity": 1,
+              "unit": "次",
+              "unit_price": 20
+            }
+          ],
+          "grand_total": 203.88,
+          "process_total": {
+            "amount": 3
+          },
+          "profile_total": {
+            "amount": 136.08,
+            "meters": 5.154639,
+            "quantity": 6
+          },
+          "profiles": [
+            {
+              "id": "p1",
+              "label": "3030 欧标",
+              "length": 1000,
+              "material": "铝材",
+              "processes": [
+                {
+                  "name": "打孔",
+                  "quantity": 2,
+                  "unit_price": 1.5
+                }
+              ],
+              "quantity": 4,
+              "section": "3030",
+              "unit_price": 25
+            },
+            {
+              "id": "p2",
+              "label": "4040 国标",
+              "length": 500,
+              "material": "铝材",
+              "quantity": 2,
+              "section": "4040",
+              "unit_price": 32
+            }
+          ],
+          "row_calc": {
+            "a1": {
+              "amount": 16
+            },
+            "b1": {
+              "amount": 28.8,
+              "area": 0.24
+            },
+            "e1": {
+              "amount": 20
+            },
+            "p1": {
+              "amount": 103.09,
+              "meters": 4.123711,
+              "process_amount": 3
+            },
+            "p2": {
+              "amount": 32.99,
+              "meters": 1.030928,
+              "process_amount": 0
+            }
+          }
+        }
+      }
+    },
+    "export": {
+      "fileCount": 1,
+      "fileName": "报价表_基线客户_<STAMP>.xlsx",
+      "message": "报价表已生成",
+      "method": "exportResult",
+      "ok": true
+    },
+    "ready": {
+      "frequent": [],
+      "loss_rate": 3,
+      "method": "loadSettings",
+      "processes": [
+        {
+          "group": "常用加工",
+          "items": [
+            {
+              "name": "打孔",
+              "price": 0,
+              "unit": "个"
+            },
+            {
+              "name": "攻丝",
+              "price": 0,
+              "unit": "个"
+            },
+            {
+              "name": "开槽",
+              "price": 0,
+              "unit": "米"
+            }
+          ]
+        }
+      ],
+      "quoteState": null,
+      "version": "1.6.3-offline"
+    },
+    "ready2": {
+      "customer": "基线客户",
+      "loss_rate": 3,
+      "notice": "仅用于基线回归",
+      "outputBasename": "quote-out",
+      "project": "基线工程"
+    },
+    "saveSettings": {
+      "method": "settingsSaved",
+      "payload": {
+        "message": "报价设置已保存",
+        "ok": true
+      }
+    }
+  },
+  "smoke": {
+    "appInert": true,
+    "errors": [],
+    "hasDesktop": true,
+    "hasLoginForm": false,
+    "openDialogs": 0,
+    "recentShell": true,
+    "title": "最近工程 · 峻晨木业Studio",
+    "toastText": ""
+  },
+  "markers": {
+    "evalErrors": [],
+    "loadFailures": [],
+    "rendererErrors": [],
+    "rendererWarningCount": 0
+  },
+  "after": {
+    "exportDirExists": true,
+    "fileNamePattern": "报价表_基线客户_<STAMP>.xlsx",
+    "sheetXml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\">\n<dimension ref=\"A1:A30\"/>\n<cols><col min=\"1\" max=\"1\" width=\"14\" customWidth=\"1\"/><col min=\"2\" max=\"2\" width=\"26\" customWidth=\"1\"/><col min=\"3\" max=\"3\" width=\"24\" customWidth=\"1\"/><col min=\"4\" max=\"4\" width=\"12\" customWidth=\"1\"/><col min=\"5\" max=\"5\" width=\"10\" customWidth=\"1\"/><col min=\"6\" max=\"6\" width=\"12\" customWidth=\"1\"/><col min=\"7\" max=\"7\" width=\"12\" customWidth=\"1\"/><col min=\"8\" max=\"8\" width=\"12\" customWidth=\"1\"/><col min=\"9\" max=\"9\" width=\"14\" customWidth=\"1\"/></cols>\n<sheetData><row r=\"1\"><c r=\"A1\" t=\"inlineStr\"><is><t xml:space=\"preserve\">铝型材报价表</t></is></c></row><row r=\"2\"></row><row r=\"3\"><c r=\"A3\" t=\"inlineStr\"><is><t xml:space=\"preserve\">客户</t></is></c><c r=\"B3\" t=\"inlineStr\"><is><t xml:space=\"preserve\">基线客户</t></is></c><c r=\"C3\" t=\"inlineStr\"><is><t xml:space=\"preserve\">项目</t></is></c><c r=\"D3\" t=\"inlineStr\"><is><t xml:space=\"preserve\">基线工程</t></is></c></row><row r=\"4\"><c r=\"A4\" t=\"inlineStr\"><is><t xml:space=\"preserve\">联系人</t></is></c><c r=\"C4\" t=\"inlineStr\"><is><t xml:space=\"preserve\">电话</t></is></c></row><row r=\"5\"><c r=\"A5\" t=\"inlineStr\"><is><t xml:space=\"preserve\">日期</t></is></c><c r=\"B5\" t=\"inlineStr\"><is><t xml:space=\"preserve\"><DATE></t></is></c><c r=\"C5\" t=\"inlineStr\"><is><t xml:space=\"preserve\">损耗率</t></is></c><c r=\"D5\" t=\"inlineStr\"><is><t xml:space=\"preserve\">3%</t></is></c></row><row r=\"6\"></row><row r=\"7\"><c r=\"A7\" t=\"inlineStr\"><is><t xml:space=\"preserve\">一、型材</t></is></c></row><row r=\"8\"><c r=\"A8\" t=\"inlineStr\"><is><t xml:space=\"preserve\">序号</t></is></c><c r=\"B8\" t=\"inlineStr\"><is><t xml:space=\"preserve\">报价型号</t></is></c><c r=\"C8\" t=\"inlineStr\"><is><t xml:space=\"preserve\">模型材质</t></is></c><c r=\"D8\" t=\"inlineStr\"><is><t xml:space=\"preserve\">长度(mm)</t></is></c><c r=\"E8\" t=\"inlineStr\"><is><t xml:space=\"preserve\">数量</t></is></c><c r=\"F8\" t=\"inlineStr\"><is><t xml:space=\"preserve\">单价(元/米)</t></is></c><c r=\"G8\" t=\"inlineStr\"><is><t xml:space=\"preserve\">加工费</t></is></c><c r=\"H8\" t=\"inlineStr\"><is><t xml:space=\"preserve\">米数</t></is></c><c r=\"I8\" t=\"inlineStr\"><is><t xml:space=\"preserve\">金额(元)</t></is></c></row><row r=\"9\"><c r=\"A9\"><v>1</v></c><c r=\"B9\" t=\"inlineStr\"><is><t xml:space=\"preserve\">3030 欧标</t></is></c><c r=\"C9\" t=\"inlineStr\"><is><t xml:space=\"preserve\">铝材 3030</t></is></c><c r=\"D9\"><v>1000</v></c><c r=\"E9\"><v>4</v></c><c r=\"F9\"><v>25</v></c><c r=\"G9\"><v>3</v></c><c r=\"H9\"><v>4.124</v></c><c r=\"I9\"><v>103.09</v></c></row><row r=\"10\"><c r=\"A10\"><v>2</v></c><c r=\"B10\" t=\"inlineStr\"><is><t xml:space=\"preserve\">4040 国标</t></is></c><c r=\"C10\" t=\"inlineStr\"><is><t xml:space=\"preserve\">铝材 4040</t></is></c><c r=\"D10\"><v>500</v></c><c r=\"E10\"><v>2</v></c><c r=\"F10\"><v>32</v></c><c r=\"G10\"><v>0</v></c><c r=\"H10\"><v>1.031</v></c><c r=\"I10\"><v>32.99</v></c></row><row r=\"11\"><c r=\"A11\" t=\"inlineStr\"><is><t xml:space=\"preserve\">型材合计</t></is></c><c r=\"E11\"><v>6</v></c><c r=\"G11\"><v>3</v></c><c r=\"H11\"><v>5.155</v></c><c r=\"I11\"><v>136.08</v></c></row><row r=\"12\"></row><row r=\"13\"><c r=\"A13\" t=\"inlineStr\"><is><t xml:space=\"preserve\">二、板材</t></is></c></row><row r=\"14\"><c r=\"A14\" t=\"inlineStr\"><is><t xml:space=\"preserve\">序号</t></is></c><c r=\"B14\" t=\"inlineStr\"><is><t xml:space=\"preserve\">板材名称</t></is></c><c r=\"C14\" t=\"inlineStr\"><is><t xml:space=\"preserve\">模型材质</t></is></c><c r=\"D14\" t=\"inlineStr\"><is><t xml:space=\"preserve\">长(mm)</t></is></c><c r=\"E14\" t=\"inlineStr\"><is><t xml:space=\"preserve\">宽(mm)</t></is></c><c r=\"F14\" t=\"inlineStr\"><is><t xml:space=\"preserve\">厚(mm)</t></is></c><c r=\"G14\" t=\"inlineStr\"><is><t xml:space=\"preserve\">数量</t></is></c><c r=\"H14\" t=\"inlineStr\"><is><t xml:space=\"preserve\">面积(㎡)</t></is></c><c r=\"I14\" t=\"inlineStr\"><is><t xml:space=\"preserve\">单价(元/㎡)</t></is></c><c r=\"J14\" t=\"inlineStr\"><is><t xml:space=\"preserve\">金额(元)</t></is></c></row><row r=\"15\"><c r=\"A15\"><v>1</v></c><c r=\"B15\" t=\"inlineStr\"><is><t xml:space=\"preserve\">台面</t></is></c><c r=\"C15\" t=\"inlineStr\"><is><t xml:space=\"preserve\">海洋板</t></is></c><c r=\"D15\"><v>600</v></c><c r=\"E15\"><v>400</v></c><c r=\"F15\"><v>18</v></c><c r=\"G15\"><v>1</v></c><c r=\"H15\"><v>0.24</v></c><c r=\"I15\"><v>120</v></c><c r=\"J15\"><v>28.8</v></c></row><row r=\"16\"><c r=\"A16\" t=\"inlineStr\"><is><t xml:space=\"preserve\">板材合计</t></is></c><c r=\"H16\"><v>0.24</v></c><c r=\"J16\"><v>28.8</v></c></row><row r=\"17\"></row><row r=\"18\"><c r=\"A18\" t=\"inlineStr\"><is><t xml:space=\"preserve\">三、配件</t></is></c></row><row r=\"19\"><c r=\"A19\" t=\"inlineStr\"><is><t xml:space=\"preserve\">序号</t></is></c><c r=\"B19\" t=\"inlineStr\"><is><t xml:space=\"preserve\">配件名称</t></is></c><c r=\"C19\" t=\"inlineStr\"><is><t xml:space=\"preserve\">类别</t></is></c><c r=\"D19\" t=\"inlineStr\"><is><t xml:space=\"preserve\">数量</t></is></c><c r=\"E19\" t=\"inlineStr\"><is><t xml:space=\"preserve\">单位</t></is></c><c r=\"F19\" t=\"inlineStr\"><is><t xml:space=\"preserve\">单价(元)</t></is></c><c r=\"G19\" t=\"inlineStr\"><is><t xml:space=\"preserve\">金额(元)</t></is></c></row><row r=\"20\"><c r=\"A20\"><v>1</v></c><c r=\"B20\" t=\"inlineStr\"><is><t xml:space=\"preserve\">角码</t></is></c><c r=\"C20\" t=\"inlineStr\"><is><t xml:space=\"preserve\">配件</t></is></c><c r=\"D20\"><v>8</v></c><c r=\"E20\" t=\"inlineStr\"><is><t xml:space=\"preserve\">个</t></is></c><c r=\"F20\"><v>2</v></c><c r=\"G20\"><v>16</v></c></row><row r=\"21\"><c r=\"A21\" t=\"inlineStr\"><is><t xml:space=\"preserve\">配件合计</t></is></c><c r=\"G21\"><v>16</v></c></row><row r=\"22\"></row><row r=\"23\"><c r=\"A23\" t=\"inlineStr\"><is><t xml:space=\"preserve\">四、其他费用</t></is></c></row><row r=\"24\"><c r=\"A24\" t=\"inlineStr\"><is><t xml:space=\"preserve\">序号</t></is></c><c r=\"B24\" t=\"inlineStr\"><is><t xml:space=\"preserve\">项目名称</t></is></c><c r=\"C24\" t=\"inlineStr\"><is><t xml:space=\"preserve\">说明</t></is></c><c r=\"D24\" t=\"inlineStr\"><is><t xml:space=\"preserve\">数量</t></is></c><c r=\"E24\" t=\"inlineStr\"><is><t xml:space=\"preserve\">单位</t></is></c><c r=\"F24\" t=\"inlineStr\"><is><t xml:space=\"preserve\">单价(元)</t></is></c><c r=\"G24\" t=\"inlineStr\"><is><t xml:space=\"preserve\">金额(元)</t></is></c></row><row r=\"25\"><c r=\"A25\"><v>1</v></c><c r=\"B25\" t=\"inlineStr\"><is><t xml:space=\"preserve\">运费</t></is></c><c r=\"D25\"><v>1</v></c><c r=\"E25\" t=\"inlineStr\"><is><t xml:space=\"preserve\">次</t></is></c><c r=\"F25\"><v>20</v></c><c r=\"G25\"><v>20</v></c></row><row r=\"26\"><c r=\"A26\" t=\"inlineStr\"><is><t xml:space=\"preserve\">杂费合计</t></is></c><c r=\"G26\"><v>20</v></c></row><row r=\"27\"></row><row r=\"28\"><c r=\"A28\" t=\"inlineStr\"><is><t xml:space=\"preserve\">总计（元）</t></is></c><c r=\"B28\"><v>203.88</v></c></row><row r=\"29\"></row><row r=\"30\"><c r=\"A30\" t=\"inlineStr\"><is><t xml:space=\"preserve\">备注</t></is></c><c r=\"B30\" t=\"inlineStr\"><is><t xml:space=\"preserve\">仅用于基线回归</t></is></c></row></sheetData>\n</worksheet>",
+    "sheetXmlSha256": "46a82c2b40bc0b666498d8d2807a154ad52851ec235a0a968e2680d6ff088f4a",
+    "xlsxCount": 1,
+    "zipEntries": [
+      "[Content_Types].xml",
+      "_rels/.rels",
+      "xl/_rels/workbook.xml.rels",
+      "xl/styles.xml",
+      "xl/workbook.xml",
+      "xl/worksheets/sheet1.xml"
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "recent-page",
+  "title": "最近工程起始页",
+  "kind": "electron",
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "eval": {
+    "actions": [
+      "新建工程",
+      "打开文件"
+    ],
+    "appInert": true,
+    "brandName": "峻晨木业",
+    "cards": [
+      {
+        "className": "recent-card recent-sample",
+        "date": "示例 · 12 根可编辑型材",
+        "hasImage": true,
+        "name": "方形框架示例"
+      }
+    ],
+    "hasAccountEntry": true,
+    "heading": "最近工程",
+    "logo": {
+      "alt": "峻晨木业",
+      "naturalWidth": 1024,
+      "src": "/assets/icons/junchen-studio.png"
+    },
+    "me": {
+      "id": "local-workbench",
+      "local": true,
+      "phone": "13800138000",
+      "role": "local",
+      "username": "13800138000"
+    },
+    "navItems": [
+      "最近工程",
+      "个人中心"
+    ],
+    "recentShell": true,
+    "status": {
+      "channel": "local",
+      "loggedIn": true,
+      "phone": "13800138000",
+      "version": "0.0.1"
+    },
+    "title": "最近工程 · 峻晨木业Studio",
+    "versionText": "峻晨木业Studio · mm"
+  },
+  "smoke": {
+    "appInert": true,
+    "errors": [],
+    "hasDesktop": true,
+    "hasLoginForm": false,
+    "openDialogs": 0,
+    "recentShell": true,
+    "title": "最近工程 · 峻晨木业Studio",
+    "toastText": ""
+  },
+  "markers": {
+    "evalErrors": [],
+    "loadFailures": [],
+    "rendererErrors": [],
+    "rendererWarningCount": 0
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "settings-roundtrip",
+  "title": "设置持久化 IPC：写入/读回",
+  "kind": "electron",
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "eval": {
+    "initial": {
+      "drawer": null,
+      "manual": {},
+      "pegboard": null,
+      "shortcuts": null,
+      "tool": null,
+      "view": null
+    },
+    "reads": {
+      "drawer": {
+        "depth": 500,
+        "width": 600
+      },
+      "manual": {
+        "notes": "baseline"
+      },
+      "manualMissing": {},
+      "pegboard": {
+        "holeSpacing": 32
+      },
+      "shortcuts": {
+        "edit.undo": [
+          "Ctrl",
+          "Z"
+        ],
+        "file.save": [
+          "Ctrl",
+          "S"
+        ]
+      },
+      "tool": {
+        "defaultLength": 800,
+        "thickness": 2
+      },
+      "toolMissing": null,
+      "view": {
+        "camera": {
+          "position": [
+            1,
+            2,
+            3
+          ]
+        },
+        "grid": true,
+        "projection": "perspective",
+        "snap": {
+          "enabled": true,
+          "size": 10
+        }
+      }
+    },
+    "writes": {
+      "drawer": true,
+      "manual": true,
+      "pegboard": true,
+      "shortcuts": true,
+      "tool": true,
+      "view": true
+    }
+  },
+  "smoke": {
+    "appInert": true,
+    "errors": [],
+    "hasDesktop": true,
+    "hasLoginForm": false,
+    "openDialogs": 0,
+    "recentShell": true,
+    "title": "最近工程 · 峻晨木业Studio",
+    "toastText": ""
+  },
+  "markers": {
+    "evalErrors": [],
+    "loadFailures": [],
+    "rendererErrors": [],
+    "rendererWarningCount": 0
+  }
+}

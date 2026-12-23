@@ -1,0 +1,38 @@
+{
+  "id": "open-sample-frame",
+  "title": "打开内置「方形框架示例」",
+  "kind": "electron",
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "eval": {
+    "appInert": false,
+    "canvasCount": 1,
+    "canvasPositive": true,
+    "clicked": true,
+    "dialogsOpen": 0,
+    "errors": [],
+    "objectTreeText": "P001 · 立柱\n800 mm\nP002 · 立柱\n800 mm\nP003 · 立柱\n800 mm\nP004 · 立柱\n800 mm\nP005 · 横梁\n1140 mm\nP006 · 横梁\n1140 mm\nP007 · 纵梁\n540 mm\nP008 · 纵梁\n540 mm\nP009 · 横梁\n1140 mm\nP010 · 横梁\n1140 mm\nP011 · 纵梁\n540 mm\nP012 · 纵梁\n540 mm",
+    "partCount": "12 个对象",
+    "recentVisible": false,
+    "title": "方形框架示例.YJL * · 峻晨木业Studio",
+    "toastText": "",
+    "viewLabel": "透视图"
+  },
+  "smoke": {
+    "appInert": false,
+    "errors": [],
+    "hasDesktop": true,
+    "hasLoginForm": false,
+    "openDialogs": 0,
+    "recentShell": false,
+    "title": "方形框架示例.YJL * · 峻晨木业Studio",
+    "toastText": ""
+  },
+  "markers": {
+    "evalErrors": [],
+    "loadFailures": [],
+    "rendererErrors": [],
+    "rendererWarningCount": 0
+  }
+}

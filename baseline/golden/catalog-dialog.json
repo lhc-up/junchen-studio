@@ -1,0 +1,44 @@
+{
+  "id": "catalog-dialog",
+  "title": "本地成品库弹窗（7 个离线成品）",
+  "kind": "electron",
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "eval": {
+    "buttons": [
+      "本地模板",
+      "导出分享文件",
+      "发布到本地成品库",
+      "−",
+      "□",
+      "×",
+      "全部",
+      "离线成品",
+      "插入当前工程",
+      "☆",
+      "发布评论"
+    ],
+    "clicked": true,
+    "dialogClass": "product-catalog-dialog",
+    "dialogText": "成品库 本地模板 导出分享文件 发布到本地成品库 − □ × 全部 离线成品 12-17抖音衣柜 离线成品 0.0 ★ · 0 人评分 洗碗机支架-11-16 离线成品 0.0 ★ · 0 人评分 铝型材海洋板餐柜 离线成品 0.0 ★ · 0 人评分 未命名 离线成品 0.0 ★ · 0 人评分 方形框架示例 离线成品 0.0 ★ · 0 人评分 未命名 离线成品 0.0 ★ · 0 人评分 闲鱼miss-1-11-12 离线成品 0.0 ★ · 0 人评分 模型预览 12-17抖音衣柜 离线内置成品（由本机成品缓存导入，可插入当前工程） 上传者：本地 · 离线成品 插入当前工程 评分 0.0 / 5 · 0 人 ☆ ☆ ☆ ☆ ☆ 评论 0 暂无评论 发布评论 7 个公开成品",
+    "dialogsOpen": 1,
+    "opened": true
+  },
+  "smoke": {
+    "appInert": false,
+    "errors": [],
+    "hasDesktop": true,
+    "hasLoginForm": false,
+    "openDialogs": 1,
+    "recentShell": false,
+    "title": "方形框架示例.YJL * · 峻晨木业Studio",
+    "toastText": ""
+  },
+  "markers": {
+    "evalErrors": [],
+    "loadFailures": [],
+    "rendererErrors": [],
+    "rendererWarningCount": 0
+  }
+}

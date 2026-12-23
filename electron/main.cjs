@@ -55,6 +55,7 @@ const PROJECT_ROOT = path.resolve(__dirname, '..');
 const IS_PACKAGED = app.isPackaged;
 const DEV_SERVER_URL = process.env.ALU_DEV_SERVER_URL || '';
 const SMOKE_TEST = process.env.ALU_SMOKE === '1';
+const SMOKE_SHOW_WINDOW = SMOKE_TEST && process.env.ALU_SMOKE_SHOW === '1';
 
 const RUNTIME = IS_PACKAGED
   ? {
@@ -1087,7 +1088,7 @@ function createWindow() {
   });
 
   mainWindow.once('ready-to-show', () => {
-    if (!SMOKE_TEST) mainWindow.show();
+    if (!SMOKE_TEST || SMOKE_SHOW_WINDOW) mainWindow.show();
   });
 
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
@@ -1183,7 +1184,7 @@ function createLoginWindow() {
   });
   loginWindow.setMenuBarVisibility(false);
   loginWindow.once('ready-to-show', () => {
-    if (!SMOKE_TEST) loginWindow.show();
+    if (!SMOKE_TEST || SMOKE_SHOW_WINDOW) loginWindow.show();
   });
   loginWindow.webContents.setWindowOpenHandler(({ url }) => {
     if (/^https?:\/\//i.test(url)) shell.openExternal(url);
