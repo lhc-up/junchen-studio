@@ -4,13 +4,13 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
-const pluginsDir = path.join(root, 'plugins');
+const pluginsDir = path.join(root, 'src', 'plugins');
 
 /**
  * 读取 plugins/<id>/plugin.json，生成与原 Electron 主进程 /api/plugins 一致的清单。
  * 前端会按 manifest.url 动态 import() 插件入口。
  */
-function readPluginManifests() {
+function readPluginManifests(urlPrefix = '/plugins') {
   if (!fs.existsSync(pluginsDir)) return [];
   const manifests = [];
   for (const name of fs.readdirSync(pluginsDir)) {
@@ -20,9 +20,9 @@ function readPluginManifests() {
       const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'plugin.json'), 'utf8'));
       const id = manifest.id || name;
       const entry = manifest.entry || 'index.js';
-      manifests.push({ ...manifest, id, url: `/plugins/${id}/${entry}` });
+      manifests.push({ ...manifest, id, url: `${urlPrefix}/${id}/${entry}` });
     } catch (error) {
-      manifests.push({ id: name, error: String(error && error.message ? error.message : error), url: `/plugins/${name}/index.js` });
+      manifests.push({ id: name, error: String(error && error.message ? error.message : error), url: `${urlPrefix}/${name}/index.js` });
     }
   }
   return manifests;
@@ -33,20 +33,21 @@ function readText(file) {
 }
 
 function pluginsApiPlugin() {
-  const middleware = (req, res, next) => {
+  const makeMiddleware = (urlPrefix) => (req, res, next) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return next();
     res.statusCode = 200;
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader('Cache-Control', 'no-store');
-    res.end(JSON.stringify(readPluginManifests()));
+    res.end(JSON.stringify(readPluginManifests(urlPrefix)));
   };
   return {
     name: 'aluminum-plugins-api',
     configureServer(server) {
-      server.middlewares.use('/api/plugins', middleware);
+      // 开发态直接从 src/plugins 按源码加载
+      server.middlewares.use('/api/plugins', makeMiddleware('/src/plugins'));
     },
     configurePreviewServer(server) {
-      server.middlewares.use('/api/plugins', middleware);
+      server.middlewares.use('/api/plugins', makeMiddleware('/plugins'));
     },
     generateBundle() {
       // 纯静态部署时可直接访问 /api/plugins

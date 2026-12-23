@@ -1002,9 +1002,9 @@ function registerIpcHandlers() {
     const id = String(manifest.id || path.basename(source)).replace(/[^\w.-]/g, '_');
     const entry = manifest.entry || 'index.js';
     if (!fs.existsSync(path.join(source, entry))) throw new Error('插件入口文件不存在：' + entry);
-    // 开发：复制到工程 plugins 目录（vite 实时提供 /api/plugins 与 /plugins/<id>/index.js）
+    // 开发：复制到工程 src/plugins 目录（vite 实时提供 /api/plugins 与 /src/plugins/<id>/index.js）
     // 打包：复制到 userData/plugins（由 app:// 协议与 /api/plugins 合并提供）
-    const targetRoot = IS_PACKAGED ? store.pluginsDir : path.join(PROJECT_ROOT, 'plugins');
+    const targetRoot = IS_PACKAGED ? store.pluginsDir : path.join(PROJECT_ROOT, 'src', 'plugins');
     const targetDir = path.join(targetRoot, id);
     fs.mkdirSync(targetDir, { recursive: true });
     const copyDeep = (from, to) => {
@@ -1021,7 +1021,7 @@ function registerIpcHandlers() {
     return manifest.id || id;
   });
   ipcMain.handle('plugin:folder', async () => {
-    const dir = IS_PACKAGED ? store.pluginsDir : path.join(PROJECT_ROOT, 'plugins');
+    const dir = IS_PACKAGED ? store.pluginsDir : path.join(PROJECT_ROOT, 'src', 'plugins');
     fs.mkdirSync(dir, { recursive: true });
     await shell.openPath(dir);
     return true;

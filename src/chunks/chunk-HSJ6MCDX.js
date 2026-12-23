@@ -1,0 +1,228 @@
+import { a as chunk_x7uxpp6e_a } from "./chunk-X7UXPP6E.js";
+import { Wb as chunk_womnmx6q_Wb } from "./chunk-WOMNMX6Q.js";
+import { a as chunk_gish4tra_a } from "./chunk-GISH4TRA.js";
+import { a as chunk_fdz32dbg_a } from "./chunk-FDZ32DBG.js";
+import * as THREE from "three";
+function fn1(arg1) {
+  return [
+    {
+      id: "outer",
+      points: arg1.polygon,
+    },
+    ...(arg1.holes || []).map((arg2, arg3) => ({
+      id: "hole:" + arg3,
+      points: arg2,
+    })),
+  ];
+}
+function export_a(arg4) {
+  let local1 = [],
+    local2 = arg4.depth;
+  for (let local3 of fn1(arg4))
+    for (let local4 = 0; local4 < local3.points.length; local4++) {
+      let local5 = local3.points[local4],
+        local6 = local3.points[(local4 + 1) % local3.points.length],
+        local7 = local3.id + ":" + local4,
+        local8 =
+          local3.id +
+          ":" +
+          ((local4 + local3.points.length - 1) % local3.points.length);
+      (local1.push({
+        id: local7 + ":base",
+        a: [...local5, 0],
+        b: [...local6, 0],
+        surfaces: Math.abs(local2) < 1e-8 ? ["cap"] : ["base", local7],
+      }),
+        Math.abs(local2) > 1e-8 &&
+          local1.push(
+            {
+              id: local7 + ":cap",
+              a: [...local5, local2],
+              b: [...local6, local2],
+              surfaces: ["cap", local7],
+            },
+            {
+              id: local7 + ":vertical",
+              a: [...local5, 0],
+              b: [...local5, local2],
+              surfaces: [local8, local7],
+            },
+          ));
+    }
+  return local1;
+}
+function export_b(arg5, arg6) {
+  let local9 = arg6.getAttribute("position"),
+    local10 =
+      arg6.index?.array ||
+      Array.from(
+        {
+          length: local9.count,
+        },
+        (arg7, arg8) => arg8,
+      ),
+    local11 = fn1(arg5).flatMap((arg9) =>
+      arg9.points.map((arg10, arg11) => ({
+        id: arg9.id + ":" + arg11,
+        a: arg10,
+        b: arg9.points[(arg11 + 1) % arg9.points.length],
+      })),
+    ),
+    local12 = Math.max(0.00001, Math.abs(arg5.depth) * 2e-7),
+    local13 = [];
+  for (let local14 = 0; local14 < local10.length; local14 += 3) {
+    let local15 = Array.from(local10.slice(local14, local14 + 3), (arg12) =>
+      new THREE.Vector3().fromBufferAttribute(local9, arg12),
+    );
+    if (
+      Math.abs(arg5.depth) < 1e-8 ||
+      local15.every((arg13) => Math.abs(arg13.z - arg5.depth) < local12)
+    ) {
+      local13.push("cap");
+      continue;
+    }
+    if (local15.every((arg14) => Math.abs(arg14.z) < local12)) {
+      local13.push("base");
+      continue;
+    }
+    let local16;
+    for (let local17 of local11) {
+      let local18 = local17.b[0] - local17.a[0],
+        local19 = local17.b[1] - local17.a[1],
+        local20 = Math.hypot(local18, local19),
+        local21 = local15.reduce(
+          (arg15, arg16) =>
+            arg15 +
+            Math.abs(
+              local18 * (arg16.y - local17.a[1]) -
+                local19 * (arg16.x - local17.a[0]),
+            ) /
+              local20,
+          0,
+        );
+      (!local16 || local21 < local16.distance) &&
+        (local16 = {
+          id: local17.id,
+          distance: local21,
+        });
+    }
+    local13.push(local16.id);
+  }
+  return local13;
+}
+function export_c(arg17, arg18) {
+  let local22 = arg17.index ? arg17.toNonIndexed() : arg17,
+    local23 = new Map();
+  for (let local25 = 0; local25 < arg18.length; local25++)
+    (local23.has(arg18[local25]) || local23.set(arg18[local25], []),
+      local23
+        .get(arg18[local25])
+        .push(local25 * 3, local25 * 3 + 1, local25 * 3 + 2));
+  let local24 = [];
+  for (let [local26, local27] of local23) {
+    let local28 = new THREE.BufferGeometry();
+    for (let [local29, local30] of Object.entries(local22.attributes)) {
+      let local31 = [];
+      for (let local32 of local27)
+        for (let local33 = 0; local33 < local30.itemSize; local33++)
+          local31.push(local30.array[local32 * local30.itemSize + local33]);
+      local28.setAttribute(
+        local29,
+        new THREE.Float32BufferAttribute(local31, local30.itemSize),
+      );
+    }
+    (local28.computeBoundingBox(),
+      local28.computeBoundingSphere(),
+      local24.push({
+        id: local26,
+        geometry: local28,
+      }));
+  }
+  return (local22 !== arg17 && local22.dispose(), local24);
+}
+function export_d(arg19, arg20) {
+  let local34 = chunk_fdz32dbg_a(arg19, arg20),
+    local35 = new THREE.Matrix3().getNormalMatrix(local34),
+    local36 = [],
+    fn2 = (arg21, arg22, arg23, arg24) => {
+      let local38 = arg21.map((arg25) =>
+          new THREE.Vector3(...arg25).applyMatrix4(local34),
+        ),
+        local39 = arg24.clone().applyNormalMatrix(local35),
+        local40 = chunk_x7uxpp6e_a(local38);
+      new THREE.Vector3(0, 0, 1)
+        .applyQuaternion(new THREE.Quaternion(...local40.quaternion))
+        .dot(local39) < 0 && local38.reverse();
+      let local41 = chunk_x7uxpp6e_a(local38),
+        local42 = chunk_womnmx6q_Wb("face", {
+          ...local41,
+          name: "开放壳 / " + arg19.name,
+          groupId: arg19.groupId,
+          openShell: true,
+          materialId: arg19.surfaceMaterials?.[arg23] || arg19.materialId,
+          color: arg19.color,
+        }),
+        local43 = chunk_fdz32dbg_a(local42, arg20),
+        local44 = local43.clone().invert();
+      local42.holes = arg22.map((arg26) =>
+        arg26.map((arg27) => {
+          let local46 = new THREE.Vector3(...arg27)
+            .applyMatrix4(local34)
+            .applyMatrix4(local44);
+          return [local46.x, local46.y];
+        }),
+      );
+      let local45 = new THREE.Matrix4().makeScale(
+        ...(arg19.scale || [1, 1, 1]).map(Math.abs),
+      );
+      (arg19.textureMatrix &&
+        local45.multiply(new THREE.Matrix4().fromArray(arg19.textureMatrix)),
+        (local42.textureMatrix = local45
+          .multiply(local34.clone().invert())
+          .multiply(local43)
+          .toArray()),
+        local36.push({
+          id: arg23,
+          entity: local42,
+        }));
+    },
+    local37 = arg19.depth < 0 ? -1 : 1;
+  for (let [local47, local48, local49] of [
+    ["base", 0, -local37],
+    ["cap", arg19.depth, local37],
+  ])
+    fn2(
+      arg19.polygon.map((arg28) => [...arg28, local48]),
+      (arg19.holes || []).map((arg29) =>
+        arg29.map((arg30) => [...arg30, local48]),
+      ),
+      local47,
+      new THREE.Vector3(0, 0, local49),
+    );
+  for (let local50 of fn1(arg19))
+    for (let local51 = 0; local51 < local50.points.length; local51++) {
+      let local52 = local50.points[local51],
+        local53 = local50.points[(local51 + 1) % local50.points.length],
+        local54 =
+          Math.sign(chunk_gish4tra_a(local50.points)) *
+          (local50.id === "outer" ? 1 : -1),
+        local55 = new THREE.Vector3(
+          (local53[1] - local52[1]) * local54,
+          -(local53[0] - local52[0]) * local54,
+          0,
+        );
+      fn2(
+        [
+          [...local52, 0],
+          [...local53, 0],
+          [...local53, arg19.depth],
+          [...local52, arg19.depth],
+        ],
+        [],
+        local50.id + ":" + local51,
+        local55,
+      );
+    }
+  return local36;
+}
+export { export_a as a, export_b as b, export_c as c, export_d as d };

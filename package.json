@@ -11,7 +11,7 @@
     "start": "electron .",
     "package": "node scripts/build.cjs && electron-builder --win",
     "package:dir": "node scripts/build.cjs && electron-builder --win dir",
-    "format": "prettier --write \"dist/**/*.js\" \"plugins/**/*.js\" \"electron/**/*.{cjs,js}\" \"scripts/**/*.cjs\"",
+    "format": "prettier --write \"src/**/*.js\" \"electron/**/*.{cjs,js}\" \"scripts/**/*.cjs\"",
     "decrypt": "node scripts/decrypt-enc.cjs",
     "baseline": "node baseline/run.cjs",
     "baseline:record": "node baseline/run.cjs --record",
@@ -25,6 +25,10 @@
     "three": "0.183.2"
   },
   "devDependencies": {
+    "@babel/generator": "^7.29.21",
+    "@babel/parser": "^7.29.21",
+    "@babel/traverse": "^7.29.20",
+    "@babel/types": "^7.29.20",
     "electron": "44.9.3",
     "electron-builder": "^26.18.0",
     "prettier": "^3.10.3",

@@ -1,0 +1,237 @@
+import {
+  i as chunk_womnmx6q_i,
+  u as chunk_womnmx6q_u,
+  v as chunk_womnmx6q_v,
+} from "./chunk-WOMNMX6Q.js";
+import * as THREE from "three";
+var fn1 = (arg1) => arg1?.bounds || arg1?.meshData?.bounds,
+  fn2 = (arg2) => new THREE.Vector3().setComponent(arg2, 1),
+  fn3 = (arg3, arg4) =>
+    arg4
+      .applyQuaternion(new THREE.Quaternion(...arg3.quaternion))
+      .add(new THREE.Vector3(...arg3.position)),
+  value1 = new WeakMap();
+function fn4(arg5, arg6) {
+  let local1 = value1.get(arg5);
+  if (!local1) {
+    local1 = new Map();
+    let local4 = arg5.entities.filter(
+      (arg7) =>
+        !arg7.hidden && arg5.definitions[arg7.componentId]?.kind === "profile",
+    );
+    for (let local5 of local4) local1.set(local5.id, new Set());
+    for (let local6 = 0; local6 < local4.length; local6++)
+      for (let local7 = local6 + 1; local7 < local4.length; local7++) {
+        let local8 = local4[local6],
+          local9 = local4[local7],
+          local10 = arg5.definitions[local8.componentId],
+          local11 = arg5.definitions[local9.componentId];
+        [0, 1].some(
+          (arg8) =>
+            chunk_womnmx6q_u(local8, local10, local9, local11, arg8, 0)
+              ?.state === "valid" ||
+            chunk_womnmx6q_u(local9, local11, local8, local10, arg8, 0)
+              ?.state === "valid",
+        ) &&
+          (local1.get(local8.id).add(local9.id),
+          local1.get(local9.id).add(local8.id));
+      }
+    value1.set(arg5, local1);
+  }
+  let local2 = new Set([arg6]),
+    local3 = [[arg6, 0]];
+  for (let [local12, local13] of local3)
+    if (local13 !== 2) {
+      for (let local14 of local1.get(local12) || [])
+        local2.has(local14) ||
+          (local2.add(local14), local3.push([local14, local13 + 1]));
+    }
+  return local2;
+}
+function fn5(arg9, arg10) {
+  let local15 = fn1(arg10),
+    local16 = [];
+  for (let local18 of [0, 1]) {
+    let local19 = local18 ? arg9.length : 0,
+      local20 = fn2(2)
+        .multiplyScalar(local18 ? 1 : -1)
+        .applyQuaternion(new THREE.Quaternion(...arg9.quaternion)),
+      local21 = [];
+    for (let local22 of [local15.min[0], local15.max[0]])
+      for (let local23 of [local15.min[1], local15.max[1]])
+        local21.push(fn3(arg9, new THREE.Vector3(local22, local23, local19)));
+    local16.push({
+      axis: 2,
+      sign: local18 ? 1 : -1,
+      end: local18,
+      normal: local20,
+      corners: local21,
+      point: fn3(
+        arg9,
+        new THREE.Vector3(
+          (local15.min[0] + local15.max[0]) / 2,
+          (local15.min[1] + local15.max[1]) / 2,
+          local19,
+        ),
+      ),
+    });
+  }
+  let local17 = chunk_womnmx6q_i(arg10).planes;
+  for (let local24 of [0, 1])
+    for (let local25 of [-1, 1]) {
+      if (!local17[local24 + ":" + local25]) continue;
+      let local26 = local25 > 0 ? local15.max[local24] : local15.min[local24],
+        local27 = 1 - local24,
+        local28 = fn2(local24)
+          .multiplyScalar(local25)
+          .applyQuaternion(new THREE.Quaternion(...arg9.quaternion)),
+        local29 = [];
+      for (let local31 of [local15.min[local27], local15.max[local27]])
+        for (let local32 of [0, arg9.length]) {
+          let local33 = new THREE.Vector3()
+            .setComponent(local24, local26)
+            .setComponent(local27, local31)
+            .setZ(local32);
+          local29.push(fn3(arg9, local33));
+        }
+      let local30 = new THREE.Vector3(0, 0, arg9.length / 2)
+        .setComponent(local24, local26)
+        .setComponent(
+          local27,
+          (local15.min[local27] + local15.max[local27]) / 2,
+        );
+      local16.push({
+        axis: local24,
+        sign: local25,
+        end: null,
+        normal: local28,
+        corners: local29,
+        point: fn3(arg9, local30),
+      });
+    }
+  return local16;
+}
+function fn6(arg11, arg12) {
+  let local34 = arg12.corners[0],
+    local35 = arg12.corners[1].clone().sub(local34),
+    local36 = arg12.corners[2].clone().sub(local34),
+    local37 = arg11.clone().sub(local34),
+    local38 = local35.lengthSq()
+      ? local37.dot(local35) / local35.lengthSq()
+      : 0,
+    local39 = local36.lengthSq()
+      ? local37.dot(local36) / local36.lengthSq()
+      : 0;
+  return local34
+    .clone()
+    .addScaledVector(local35, THREE.MathUtils.clamp(local38, 0, 1))
+    .addScaledVector(local36, THREE.MathUtils.clamp(local39, 0, 1))
+    .distanceTo(arg11);
+}
+function export_a(
+  arg13,
+  {
+    source: arg14,
+    ends: arg15 = [0, 1],
+    axis: arg16 = null,
+    referenceId: arg17 = null,
+    referencePoint: arg18 = null,
+    linkSeedId: arg19 = null,
+    previousTargetId: arg20 = null,
+    excludeIds: arg21 = [],
+    tolerance: arg22 = 5,
+  } = {},
+) {
+  let local40 = arg13.definitions[arg14?.componentId],
+    local41 = fn1(local40);
+  if (local40?.kind !== "profile" || !local41 || !Number.isFinite(arg14.length))
+    return null;
+  let local42 = fn5(arg14, local40).filter(
+      (arg23) => arg23.axis === 2 && arg15.includes(arg23.end),
+    ),
+    local43 = new Set([...arg21, arg14.id]),
+    local44 = arg19 ? fn4(arg13, arg19) : new Set(),
+    local45 = [];
+  for (let local46 of arg13.entities) {
+    let local47 = arg13.definitions[local46.componentId],
+      local48 = fn1(local47);
+    if (!(
+      local43.has(local46.id) ||
+      local46.hidden ||
+      local47?.kind !== "profile" ||
+      !local48
+    )) {
+      for (let local49 of fn5(local46, local47))
+        for (let local50 of local42) {
+          if (Math.abs(local50.normal.dot(local49.normal)) < 0.9999) continue;
+          let local51 = local50.normal,
+            local52 = local49.point.clone().sub(local50.point).dot(local51),
+            local53 = local46.id === arg20 ? 7 : arg22;
+          if (Math.abs(local52) > local53 + 0.000001) continue;
+          let local54 = arg16 ? arg16.clone().normalize() : local51.clone(),
+            local55 = local51.dot(local54);
+          if (Math.abs(local55) < 0.9999) continue;
+          let local56 = local54.multiplyScalar(local52 / local55),
+            local57 = local50.point.clone().add(local56),
+            local58 = fn6(local57, local49),
+            local59 = Math.max(
+              local41.max[0] - local41.min[0],
+              local41.max[1] - local41.min[1],
+              local48.max[0] - local48.min[0],
+              local48.max[1] - local48.min[1],
+            ),
+            local60 = arg18?.isVector3
+              ? arg18
+              : arg18
+                ? new THREE.Vector3(...arg18)
+                : null,
+            local61 =
+              local46.id === arg17 &&
+              local60 &&
+              Math.abs(
+                local60.clone().sub(local49.point).dot(local49.normal),
+              ) <= arg22 &&
+              fn6(local60, local49) <= arg22,
+            local62 =
+              local49.axis === 2 &&
+              (local44.has(local46.id) || local61) &&
+              !chunk_womnmx6q_v(arg13, local46, local47, local49.end, 0);
+          (local58 > local59 + arg22 && !local62) ||
+            local45.push({
+              kind: "coplanar",
+              alignmentKind: "coplanar",
+              sourceId: arg14.id,
+              sourceEnd: local50.end,
+              targetId: local46.id,
+              targetFace: {
+                axis: local49.axis,
+                sign: local49.sign,
+                end: local49.end,
+              },
+              position: new THREE.Vector3(...arg14.position).add(local56),
+              delta: local56,
+              activePoint: local57,
+              planePoint: local49.point,
+              normal: local49.normal,
+              referenceCorners: local49.corners,
+              activeCorners: local50.corners.map((arg24) => arg24.add(local56)),
+              distanceMm: local52,
+              remote: local62,
+              score:
+                Math.abs(local52) +
+                (local46.id === arg17 ? -2 : 0) +
+                local58 * 0.001,
+            });
+        }
+    }
+  }
+  return (
+    local45.sort(
+      (arg25, arg26) =>
+        arg25.score - arg26.score ||
+        arg25.targetId.localeCompare(arg26.targetId) ||
+        arg25.sourceEnd - arg26.sourceEnd,
+    )[0] || null
+  );
+}
+export { export_a as a };

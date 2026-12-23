@@ -13,7 +13,7 @@ npm run build          # 构建前端产物到 build/（由 Electron 内置 Node
 npm start              # Electron 加载 build/ 运行
 npm run package:dir    # 打包免安装目录 release/win-unpacked
 npm run package        # 生成 NSIS 安装包到 release/
-npm run format         # Prettier 格式化 dist/、plugins/、electron/、scripts/
+npm run format         # Prettier 格式化 src/、electron/、scripts/
 ```
 
 ## 关键约定
@@ -37,7 +37,7 @@ npm run format         # Prettier 格式化 dist/、plugins/、electron/、scrip
   `electron/main.cjs` 会自动创建 `app/assets` 目录联接指向 `public/assets`。
 - 离线资源均已本地化：页面只请求同源 `/api/plugins` 与 `/assets/**`；云端成品库改为 `userData/catalog` 本地库；
   报价引擎本地计算/导出 xlsx；报告导出直接放行。
-- 项目 `dist/`、`plugins/` 是还原后的构建产物级源码（`_0x…` 标识符，无 sourcemap/TS/JSX）。
+- 前端源码在 `src/`：`src/main.js` + `src/chunks/*.js`（50 个）+ `src/plugins/<id>/{plugin.json,index.js}`（11 个）；已做机械反混淆（无 `_0x`，变量为确定性占位名，分包文件名/导出别名为原样），由 Vite 直接构建；没有原始 TS/JSX/sourcemap。原 `dist/`、`plugins/` 仅存在于 `baseline-v1` 及更早提交。
 - 原安装目录 `D:\software\yujing-aluminum-workbench` 与 `resources/app.asar` 保持原样，不要改动。
 - 原项目还原细节：`scripts/decrypt-enc.cjs`、`README.md`「原还原过程记录」。
 
