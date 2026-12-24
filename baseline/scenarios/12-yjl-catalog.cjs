@@ -15,7 +15,7 @@ module.exports = {
   title: '本地成品库 7 个 YJL 容器解析/校验',
   kind: 'node',
   run: ({ root }) => {
-    const { decodeProjectJson, extractPreviewPng } = require(path.join(root, 'electron/lib/yjl.cjs'));
+    const { decodeProjectJson, extractPreviewPng } = require(path.join(root, 'src/main/lib/yjl.cjs'));
     const catalog = JSON.parse(fs.readFileSync(path.join(root, 'resources/local-catalog/catalog.json'), 'utf8'));
     const items = (catalog.items || []).slice().sort((a, b) => String(a.id).localeCompare(String(b.id)));
     const rows = items.map((item) => {

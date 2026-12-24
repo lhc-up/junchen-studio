@@ -35,7 +35,7 @@ function cellXml(ref, value) {
  * @returns {Promise<Buffer>}
  */
 async function buildSingleSheetXlsx({ sheetName = 'Sheet1', rows = [], colWidths = [] } = {}) {
-  const { zipSync, strToU8 } = await import('fflate');
+  const { zipSync, strToU8 } = require('fflate');
   const safeSheetName = String(sheetName || 'Sheet1').replace(/[\\/?*[\]:]/g, '_').slice(0, 31) || 'Sheet1';
   const colsXml = colWidths.length
     ? `<cols>${colWidths

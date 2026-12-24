@@ -111,10 +111,10 @@ const RUNTIME = IS_PACKAGED
       webRoot: path.join(PROJECT_ROOT, 'build'),
       assetsRoot: path.join(PROJECT_ROOT, 'public', 'assets'),
       vendorRoot: path.join(PROJECT_ROOT, 'public', 'vendor'),
-      rendererPath: path.join(PROJECT_ROOT, 'desktop', 'local-bom-renderer.mjs'),
-      rbzShim: path.join(PROJECT_ROOT, 'desktop', 'rbz-shim.rb'),
+      rendererPath: path.join(PROJECT_ROOT, 'resources', 'desktop', 'local-bom-renderer.mjs'),
+      rbzShim: path.join(PROJECT_ROOT, 'resources', 'desktop', 'rbz-shim.rb'),
       rbzRunner: path.join(PROJECT_ROOT, 'resources', 'ruby', 'rbz-runner.rb'),
-      toolsDir: path.join(PROJECT_ROOT, 'tools'),
+      toolsDir: path.join(PROJECT_ROOT, 'resources', 'tools'),
     };
 
 let mainWindow = null;
