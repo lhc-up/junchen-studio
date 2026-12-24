@@ -1,3 +1,7 @@
+> **当前分支（phase3/base-client-integration）构建基座已切换为 `@base-client/frame` + `@base-client/toolkit` + Electron 22.3.1**
+> （webpack，宿主+业务包模型）。最新命令、目录与迁移状态见 [`docs/frame-migration.md`](docs/frame-migration.md)；
+> 下文 Vite 8 / Electron 44 / 旧 `release/` 相关描述为迁移前历史记录。
+>
 # 峻晨木业Studio · 离线桌面版（二次开发工程）
 
 由原 Electron 安装包（`D:\software\yujing-aluminum-workbench`，v0.5.22）还原并改造的**全离线桌面客户端**。

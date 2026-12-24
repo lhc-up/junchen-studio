@@ -1,3 +1,11 @@
+## 当前基座（2026-12-24 起）
+
+- 构建已迁移到 `@base-client/frame@0.1.2` + `@base-client/toolkit@0.1.4` + Electron 22.3.1（webpack，非 Vite），入口：
+  `bc.config.js`、`electron-builder.config.js`、`src/main/index.js`（宿主）、`src/main/pkg.js`（业务包）、`src/preload/index.js`、`src/renderer/{index,account}.js`。
+- 常用命令：`npm run dev`（base-client dev:app）、`npm run dev:web`、`npm run build`、`npm run package:dir`、`npm run package`、`npm run installer`；基线 `npm run baseline` / `baseline:ui` 自动用 `dist/win-unpacked/` 打包版。
+- 旧 `vite.config.mjs`、`scripts/build.cjs`、`scripts/dev.cjs`、根 `index.html`/`account.html` 已移除；`electron/main.cjs` 仍被宿主加载，后续迁入 `pkg`/capability。
+- 详见 `docs/frame-migration.md`；以下历史说明中 Vite/Electron 44 部分保留作参考。
+
 # 峻晨木业Studio（junchen-studio 离线桌面版）
 
 由原 Electron 安装包 `D:\software\yujing-aluminum-workbench`（v0.5.22）还原前端源码、移除云端授权，
