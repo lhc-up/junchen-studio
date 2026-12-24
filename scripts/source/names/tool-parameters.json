@@ -1,0 +1,30 @@
+{
+  "exports": {
+    "a": "readToolParameters",
+    "b": "writeToolParameters",
+    "c": "bindToolParameterInputs"
+  },
+  "bindings": {
+    "arg1": "toolId",
+    "local1": "stored",
+    "local2": "error",
+    "arg2": "writeToolId",
+    "arg3": "parameters",
+    "arg4": "bindToolId",
+    "arg5": "inputs",
+    "arg6": "scope",
+    "arg7": "isActive",
+    "arg8": "onRestore",
+    "arg9": "onError",
+    "arg10": "input",
+    "local3": "watchedInputs",
+    "local4": "hasUserEdited",
+    "local5": "storedPromise",
+    "local6": "watchedInput",
+    "local7": "nextValues",
+    "local8": "saved",
+    "local9": "fieldName",
+    "local10": "fieldInput",
+    "local11": "previousValue"
+  }
+}

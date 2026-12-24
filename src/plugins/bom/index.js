@@ -39,15 +39,15 @@ import {
 import { b as meshSlicing_b } from "../../modules/mesh-slicing.js";
 import { l as hardwareGeometry_l } from "../../modules/hardware-geometry.js";
 import {
-  a as reportAccess_a,
-  b as reportAccess_b,
-  c as reportAccess_c,
-  d as reportAccess_d,
-  e as reportAccess_e,
+  canAccessReports as reportAccess_canAccessReports,
+  canPreviewReports as reportAccess_canPreviewReports,
+  showReportExportRequiredDialog as reportAccess_showReportExportRequiredDialog,
+  notifyPaymentRequired as reportAccess_notifyPaymentRequired,
+  runReportExport as reportAccess_runReportExport,
 } from "../../modules/report-access.js";
 import {
-  a as toolParameters_a,
-  b as toolParameters_b,
+  readToolParameters as toolParameters_readToolParameters,
+  writeToolParameters as toolParameters_writeToolParameters,
 } from "../../modules/tool-parameters.js";
 import {
   b as panelGeometry_b,
@@ -69,7 +69,7 @@ import "../../modules/polygon-extrusion.js";
 import "../../modules/contour-geometry.js";
 import "../../modules/clone-utils.js";
 import { a as dimensionGeometry_a } from "../../modules/dimension-geometry.js";
-import { a as reportStyles_a } from "../../modules/report-styles.js";
+import { openNativeReportWindow as reportStyles_openNativeReportWindow } from "../../modules/report-styles.js";
 import { a as dialogUtils_a } from "../../modules/dialog-utils.js";
 import {
   O as geometryCore_O,
@@ -3934,8 +3934,8 @@ async function fn22(arg367 = {}) {
 }
 async function fn23(arg372, arg373 = {}) {
   let local577 = arg373.state || arg372.document.read();
-  if (!(await reportAccess_b(local577)))
-    return reportAccess_c(arg372, "安装示例");
+  if (!(await reportAccess_canPreviewReports(local577)))
+    return reportAccess_showReportExportRequiredDialog(arg372, "安装示例");
   let local578 = window.desktop,
     local579 = local578?.openAssemblyExample
       ? null
@@ -4954,7 +4954,7 @@ function fn33(arg409, arg410 = {}, arg411 = {}, arg412 = null) {
     let local679,
       local680 = fn26(local638.name) + "-安装步骤." + arg435;
     try {
-      return await reportAccess_e(local638, {
+      return await reportAccess_runReportExport(local638, {
         format: arg435,
         name: local680,
         generate: async () => {
@@ -5158,7 +5158,7 @@ function fn33(arg409, arg410 = {}, arg411 = {}, arg412 = null) {
         local644.remove());
     }),
     (local644.dataset.modal = "false"));
-  let local660 = reportStyles_a(local644, "安装步骤");
+  let local660 = reportStyles_openNativeReportWindow(local644, "安装步骤");
   return (
     local644.show(),
     local660 || (fn88 = dialogUtils_a(local644, local646)),
@@ -6231,17 +6231,17 @@ function activate_2(arg563) {
     id: "manual.show",
     label: "安装步骤",
     execute: async () => (
-      await reportAccess_a(),
-      (await reportAccess_b(arg563.document.read()))
+      await reportAccess_canAccessReports(),
+      (await reportAccess_canPreviewReports(arg563.document.read()))
         ? fn33(arg563, value30, value31, fn94)
-        : reportAccess_c(arg563, "安装步骤")
+        : reportAccess_showReportExportRequiredDialog(arg563, "安装步骤")
     ),
   }),
     arg563.registerCommand({
       id: "manual.example",
       label: "安装示例",
       execute: async () => (
-        await reportAccess_a(),
+        await reportAccess_canAccessReports(),
         fn23(arg563, {
           assetsFor: fn94,
         })
@@ -6535,7 +6535,8 @@ function activate_2(arg563) {
               local965.name.focus());
           };
           if (
-            (window.desktop?.reportPreviewAccess || (await reportAccess_a()),
+            (window.desktop?.reportPreviewAccess ||
+              (await reportAccess_canAccessReports()),
             local900)
           )
             return;
@@ -6557,7 +6558,7 @@ function activate_2(arg563) {
                 (local903 = arg563.document.read()));
             }
           } catch {}
-          let local905 = await reportAccess_b(local903),
+          let local905 = await reportAccess_canPreviewReports(local903),
             local906 = JSON.stringify(local903),
             local907 = null,
             local908 = false;
@@ -6953,7 +6954,7 @@ function activate_2(arg563) {
                 let local1024 = fn101(
                   (local903.name || "工程") + "-全部铝型材加工图.pdf",
                 );
-                return (await reportAccess_e(local903, {
+                return (await reportAccess_runReportExport(local903, {
                   format: "pdf",
                   name: local1024,
                   generate: () => ({
@@ -7003,7 +7004,7 @@ function activate_2(arg563) {
                   ),
                   local1032 = 0,
                   local1033 = 0;
-                return (await reportAccess_e(local903, {
+                return (await reportAccess_runReportExport(local903, {
                   kind: "selection",
                   formats: ["dxf"],
                   name: local1031,
@@ -7057,7 +7058,7 @@ function activate_2(arg563) {
                       (local1037 ? "轮廓DXF-未含固定件孔" : "板件") +
                       ".dxf",
                   );
-                return (await reportAccess_e(local903, {
+                return (await reportAccess_runReportExport(local903, {
                   format: "dxf",
                   name: local1038,
                   generate: () => ({
@@ -7252,7 +7253,7 @@ function activate_2(arg563) {
                     (arg627) => arg627.board.missingFastenerHoles,
                   ),
                   local1052 = boardSheetDxfName_2(local1050);
-                return (await reportAccess_e(local903, {
+                return (await reportAccess_runReportExport(local903, {
                   format: "dxf",
                   name: local1052,
                   generate: () => ({
@@ -7277,7 +7278,7 @@ function activate_2(arg563) {
                 let local1053 = fn101(
                   (local903.name || "工程") + "-原片轮廓DXF",
                 );
-                return (await reportAccess_e(local903, {
+                return (await reportAccess_runReportExport(local903, {
                   kind: "selection",
                   formats: ["dxf"],
                   name: local1053,
@@ -7297,9 +7298,10 @@ function activate_2(arg563) {
               },
               camProfileRead: () =>
                 window.desktop?.readCamProfile?.() ?? Promise.resolve(null),
-              boardSettingsRead: () => toolParameters_a("board-cad"),
+              boardSettingsRead: () =>
+                toolParameters_readToolParameters("board-cad"),
               boardSettingsWrite: (arg631) =>
-                toolParameters_b("board-cad", arg631),
+                toolParameters_writeToolParameters("board-cad", arg631),
               camProfileImport: () =>
                 window.desktop?.importCamProfile?.() ??
                 Promise.reject(Error("机床配置导入需要桌面工作台")),
@@ -7320,7 +7322,10 @@ function activate_2(arg563) {
                   basename: fn101(local903.name || "工程"),
                 });
                 return local1056?.paymentRequired
-                  ? (reportAccess_d(local903.licenseProjectId, local1056),
+                  ? (reportAccess_notifyPaymentRequired(
+                      local903.licenseProjectId,
+                      local1056,
+                    ),
                     local1056.message || "导出失败")
                   : local1056?.canceled
                     ? "已取消导出"
@@ -8034,8 +8039,12 @@ function activate_2(arg563) {
               }
               if (!fn111()) return;
               try {
-                if (!(await reportAccess_b(arg563.document.read())))
-                  return reportAccess_c(
+                if (
+                  !(await reportAccess_canPreviewReports(
+                    arg563.document.read(),
+                  ))
+                )
+                  return reportAccess_showReportExportRequiredDialog(
                     arg563,
                     local1149 === "manual" ? "安装步骤" : "安装示例",
                   );
@@ -8115,7 +8124,7 @@ function activate_2(arg563) {
               });
               if (local911.open) {
                 if (local1155?.paymentRequired) {
-                  reportAccess_d(
+                  reportAccess_notifyPaymentRequired(
                     local903.licenseProjectId,
                     local1155,
                     local911.ownerDocument,
@@ -8163,7 +8172,7 @@ function activate_2(arg563) {
                       fn101(local932.meta.project || "物料清单") +
                       "-物料清单." +
                       (arg664 === "excel" ? "xlsx" : arg664),
-                    local1160 = await reportAccess_e(local903, {
+                    local1160 = await reportAccess_runReportExport(local903, {
                       kind: "bom",
                       format: arg664,
                       name: local1159,
@@ -8250,9 +8259,13 @@ function activate_2(arg563) {
             }),
             local901.close(),
             (local911.dataset.modal = "false"));
-          let local954 = reportStyles_a(local911, "清单与图纸", {
-            compact: !local905,
-          });
+          let local954 = reportStyles_openNativeReportWindow(
+            local911,
+            "清单与图纸",
+            {
+              compact: !local905,
+            },
+          );
           (local911.show(),
             local954 || (fn96 = dialogUtils_a(local911, local913)),
             !local905 &&

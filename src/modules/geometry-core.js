@@ -2,7 +2,7 @@
 // 职责：核心几何与建模算法库（型材、滑块、轮廓、CAD 等）
 // 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
 
-import { c as numberValidation_c } from "./number-validation.js";
+import { parseLengthMm as numberValidation_parseLengthMm } from "./number-validation.js";
 import {
   B as materialCatalog_B,
   a as materialCatalog_a,
@@ -6401,7 +6401,7 @@ function export_P(arg273, arg274, arg275, arg276 = export_O(arg273, arg274)) {
 }
 function export_Q(arg279, arg280, arg281, arg282) {
   if (arg279.locked || arg279.hidden) throw Error("型材已锁定或隐藏");
-  arg282 = numberValidation_c(arg282, {
+  arg282 = numberValidation_parseLengthMm(arg282, {
     max: Math.min(arg280.maxLength || 1000000, 1000000),
   });
   let local427 = export_O(arg279, arg280),
@@ -52595,14 +52595,14 @@ function export_Nb(arg2099, arg2100, arg2101, arg2102, arg2103 = {}) {
   });
 }
 function export_Ob(arg2104, arg2105, arg2106) {
-  let local3481 = numberValidation_c(arg2105.frameDepth),
+  let local3481 = numberValidation_parseLengthMm(arg2105.frameDepth),
     local3482 = local3481 - 20;
   for (let local3483 of [...export_J].reverse()) {
     if (local3483 + 4 > local3481 + 0.15 || local3483 > local3482) continue;
     let local3484 = export_M({
       ...arg2106,
       version: 4,
-      openingWidth: numberValidation_c(arg2105.openingWidth),
+      openingWidth: numberValidation_parseLengthMm(arg2105.openingWidth),
       openingDepth: local3481,
       boxDepth: local3482,
       slideLength: local3483,
@@ -54213,7 +54213,7 @@ var export_Vb = class Class2 extends Class1 {
       for (let local3640 of local3628.entities)
         local3640.type === "component" &&
           local3628.definitions[local3640.componentId]?.kind === "profile" &&
-          (local3640.length = numberValidation_c(local3640.length, {
+          (local3640.length = numberValidation_parseLengthMm(local3640.length, {
             max: Math.min(
               local3628.definitions[local3640.componentId].maxLength || 1000000,
               1000000,

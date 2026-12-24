@@ -10,12 +10,12 @@ import {
   v as hardwareGeometry_v,
 } from "./hardware-geometry.js";
 import {
-  b as reportAccess_b,
-  c as reportAccess_c,
-  e as reportAccess_e,
+  canPreviewReports as reportAccess_canPreviewReports,
+  showReportExportRequiredDialog as reportAccess_showReportExportRequiredDialog,
+  runReportExport as reportAccess_runReportExport,
 } from "./report-access.js";
 import { a as panelGeometry_a } from "./panel-geometry.js";
-import { a as reportStyles_a } from "./report-styles.js";
+import { openNativeReportWindow as reportStyles_openNativeReportWindow } from "./report-styles.js";
 import { a as dialogUtils_a } from "./dialog-utils.js";
 import {
   H as geometryCore_H,
@@ -6194,7 +6194,7 @@ async function export_z(
         : local835[0]?.partNumber || "位置" + arg553.position,
     local837 =
       fn54((arg552.name || "工程") + "-" + local836 + "-加工图") + "." + arg556;
-  return reportAccess_e(arg552, {
+  return reportAccess_runReportExport(arg552, {
     format: arg556,
     name: local837,
     generate: () => {
@@ -6223,8 +6223,8 @@ async function export_A(
   arg564,
   { recipes: arg565 } = {},
 ) {
-  if (!(await reportAccess_b(arg562)))
-    return reportAccess_c(arg561, "型材加工图");
+  if (!(await reportAccess_canPreviewReports(arg562)))
+    return reportAccess_showReportExportRequiredDialog(arg561, "型材加工图");
   if (
     !export_u(arg562, arg563, arg564, {
       recipes: arg565,
@@ -6285,7 +6285,7 @@ async function export_A(
     (local849(), local851(), URL.revokeObjectURL(local842), local843.remove());
   }),
     (local843.dataset.modal = "false"));
-  let local850 = reportStyles_a(local843, "型材加工图");
+  let local850 = reportStyles_openNativeReportWindow(local843, "型材加工图");
   local843.show();
   let local851 = local850 ? () => {} : dialogUtils_a(local843, local848);
   return local843;

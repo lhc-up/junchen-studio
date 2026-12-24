@@ -4,8 +4,8 @@
 
 import { a as profilePlacementSolver_a } from "./profile-placement-solver.js";
 import {
-  a as projectIdentity_a,
-  b as projectIdentity_b,
+  readProjectMemo as projectIdentity_readProjectMemo,
+  writeProjectMemo as projectIdentity_writeProjectMemo,
 } from "./project-identity.js";
 import { l as hardwareCatalog_l } from "./hardware-catalog.js";
 import { m as appLogger_m } from "./app-logger.js";
@@ -22,7 +22,7 @@ import {
   P as geometryCore_P,
   Pb as geometryCore_Pb,
 } from "./geometry-core.js";
-import { c as numberValidation_c } from "./number-validation.js";
+import { parseLengthMm as numberValidation_parseLengthMm } from "./number-validation.js";
 import * as THREE from "three";
 import * as THREE_2 from "three";
 var value1 = new THREE_2.Vector3(0, 0, 1),
@@ -71,7 +71,7 @@ function fn7(arg12) {
 }
 function fn8(arg15, arg16, arg17, arg18) {
   let local8 = arg18.clone().sub(arg17),
-    local9 = numberValidation_c(local8.length());
+    local9 = numberValidation_parseLengthMm(local8.length());
   if (local9 < 10) throw Error("自动生成的侧纵梁长度不足 10 mm");
   let local10 = local8.normalize(),
     local11 = new THREE_2.Quaternion().setFromUnitVectors(
@@ -821,7 +821,7 @@ function fn12(
 function fn13(arg68) {
   let local175 = {
     constructionMode: arg68.constructionMode,
-    boardThickness: numberValidation_c(arg68.boardThickness ?? 18),
+    boardThickness: numberValidation_parseLengthMm(arg68.boardThickness ?? 18),
     boxMarginTop:
       Math.round(
         Math.max(0, Math.min(120, Number(arg68.boxMarginTop ?? 10) || 0)) * 2,
@@ -853,7 +853,7 @@ function fn13(arg68) {
       push_to_open: ["pushToOpenGap"],
     }[local175.handleStyle] || [];
   for (let local177 of local176)
-    local175[local177] = numberValidation_c(arg68[local177], {
+    local175[local177] = numberValidation_parseLengthMm(arg68[local177], {
       min: local177 === "handleNotchCenterOffset" ? -1000000 : 0,
     });
   return local175;
@@ -1258,7 +1258,7 @@ function fn16(arg75) {
       if (local200 || fn25(arg91)) return;
       let local237 = arg75.doc.state,
         local238 = fn9(local237, arg91),
-        local239 = projectIdentity_a(arg75.doc, value4) || {},
+        local239 = projectIdentity_readProjectMemo(arg75.doc, value4) || {},
         fn31 = (arg92) => Math.round(Number(arg92) * 2) / 2,
         local240 =
           local239.kind === "aluminum-acrylic" ? "aluminum-acrylic" : "wood",
@@ -2254,7 +2254,7 @@ function fn16(arg75) {
                   local369 = fn11(arg125, arg91, local368);
                 },
               ),
-                projectIdentity_b(arg75.doc, value4, {
+                projectIdentity_writeProjectMemo(arg75.doc, value4, {
                   kind: local240,
                   count: local249.length,
                   depthMode: local241,
@@ -2325,7 +2325,7 @@ function fn17(arg126, arg127, arg128, arg129, arg130, arg131) {
     );
   if (arg130.kind === "aluminum-acrylic")
     return geometryCore_Ob(arg126, arg131, arg130);
-  let local376 = numberValidation_c(arg131.frameDepth),
+  let local376 = numberValidation_parseLengthMm(arg131.frameDepth),
     local377 = local376 - 20;
   for (let local378 of [...geometryCore_J].reverse())
     if (!(local378 + 4 > local376 + 0.15 || local378 > local377))
@@ -2335,7 +2335,7 @@ function fn17(arg126, arg127, arg128, arg129, arg130, arg131) {
           openingDepth: local376,
           boxDepth: local377,
           slideLength: local378,
-          openingWidth: numberValidation_c(arg131.openingWidth),
+          openingWidth: numberValidation_parseLengthMm(arg131.openingWidth),
           mountProfileSize: arg131.mountProfileSize,
           railSetback: arg131.railSetback,
         });
@@ -2425,7 +2425,7 @@ function export_b(
             local389,
             local387.point,
           ),
-          local391 = numberValidation_c(local390.openingWidth),
+          local391 = numberValidation_parseLengthMm(local390.openingWidth),
           local392 = {
             ...arg134,
             openingWidth: local391,

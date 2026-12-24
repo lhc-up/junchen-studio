@@ -14,7 +14,7 @@ import {
 } from "../../modules/dimension-geometry.js";
 import { a as dialogUtils_a } from "../../modules/dialog-utils.js";
 import { P as geometryCore_P } from "../../modules/geometry-core.js";
-import { a as numberValidation_a } from "../../modules/number-validation.js";
+import { formatMillimeterValue as numberValidation_formatMillimeterValue } from "../../modules/number-validation.js";
 import "../../modules/material-catalog.js";
 import "../../modules/model-transforms.js";
 import "../../modules/material-assets.js";
@@ -621,8 +621,9 @@ function activate_2(arg28) {
             " · " +
             (local78.broken
               ? "引用失效"
-              : numberValidation_a(local76.displayValueMm ?? local78.distance) +
-                " mm")),
+              : numberValidation_formatMillimeterValue(
+                  local76.displayValueMm ?? local78.distance,
+                ) + " mm")),
             local69.append(local77));
         }
         (local68.length || (local69.textContent = "工程中还没有持久尺寸标注。"),

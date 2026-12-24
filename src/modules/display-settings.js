@@ -3,7 +3,7 @@
 // 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
 
 import * as THREE from "three";
-var export_a = Object.freeze({
+var DEFAULT_DISPLAY_SETTINGS = Object.freeze({
   background: "#cdcdca",
   edges: true,
   edgeColor: "#202020",
@@ -25,20 +25,20 @@ var export_a = Object.freeze({
   autosaveEnabled: true,
   autosaveMinutes: 30,
 });
-function fn1(arg1, arg2 = export_a) {
-  let local1 = {
-    ...export_a,
-    ...arg2,
+function normalizeDisplaySettings(source, base = DEFAULT_DISPLAY_SETTINGS) {
+  let next = {
+    ...DEFAULT_DISPLAY_SETTINGS,
+    ...base,
   };
-  for (let [local2, local3] of Object.entries(arg1 || {}))
-    if (local2 in export_a) {
-      if (typeof export_a[local2] == "boolean")
-        typeof local3 == "boolean" && (local1[local2] = local3);
+  for (let [key, rawValue] of Object.entries(source || {}))
+    if (key in DEFAULT_DISPLAY_SETTINGS) {
+      if (typeof DEFAULT_DISPLAY_SETTINGS[key] == "boolean")
+        typeof rawValue == "boolean" && (next[key] = rawValue);
       else {
-        if (typeof export_a[local2] == "string")
-          /^#[a-f\d]{6}$/i.test(local3) && (local1[local2] = local3);
+        if (typeof DEFAULT_DISPLAY_SETTINGS[key] == "string")
+          /^#[a-f\d]{6}$/i.test(rawValue) && (next[key] = rawValue);
         else {
-          let local4 = {
+          let bounds_2 = {
             orbitSpeed: [0.05, 2],
             wheelZoomSpeed: [0.1, 2],
             profileSnapDistance: [0, 20],
@@ -51,50 +51,53 @@ function fn1(arg1, arg2 = export_a) {
             latitude: [-85, 85],
             autosaveMinutes: [1, 1440],
           };
-          if (Number.isFinite(local3)) {
-            let [local5, local6] = local4[local2];
-            local1[local2] = Math.max(local5, Math.min(local6, local3));
+          if (Number.isFinite(rawValue)) {
+            let [minValue, maxValue] = bounds_2[key];
+            next[key] = Math.max(minValue, Math.min(maxValue, rawValue));
           }
         }
       }
     }
-  return local1;
+  return next;
 }
-function fn2(arg3) {
-  let local7 = Math.PI / 180,
-    local8 = 23.44 * local7 * Math.sin((2 * Math.PI * (284 + arg3.day)) / 365),
-    local9 = arg3.latitude * local7,
-    local10 = (arg3.hour - 12) * 15 * local7;
+function computeSunDirection(settings_2) {
+  let radians = Math.PI / 180,
+    declination =
+      23.44 * radians * Math.sin((2 * Math.PI * (284 + settings_2.day)) / 365),
+    latitudeRad = settings_2.latitude * radians,
+    hourAngle = (settings_2.hour - 12) * 15 * radians;
   return new THREE.Vector3(
-    -Math.cos(local8) * Math.sin(local10),
-    Math.cos(local9) * Math.sin(local8) -
-      Math.sin(local9) * Math.cos(local8) * Math.cos(local10),
-    Math.sin(local9) * Math.sin(local8) +
-      Math.cos(local9) * Math.cos(local8) * Math.cos(local10),
+    -Math.cos(declination) * Math.sin(hourAngle),
+    Math.cos(latitudeRad) * Math.sin(declination) -
+      Math.sin(latitudeRad) * Math.cos(declination) * Math.cos(hourAngle),
+    Math.sin(latitudeRad) * Math.sin(declination) +
+      Math.cos(latitudeRad) * Math.cos(declination) * Math.cos(hourAngle),
   ).normalize();
 }
-var export_b = class {
-  constructor(arg4) {
-    ((this.view = arg4),
+var DisplaySettingsController = class {
+  constructor(view_2) {
+    ((this.view = view_2),
       (this.settings = {
-        ...export_a,
+        ...DEFAULT_DISPLAY_SETTINGS,
       }),
       (this.pending = null),
       (this.bounds = new THREE.Box3()),
       (this.center = new THREE.Vector3()),
       (this.radius = 1000));
-    for (let local11 of arg4.scene.children.filter((arg5) => arg5.isLight))
-      arg4.scene.remove(local11);
+    for (let existingLights of view_2.scene.children.filter(
+      (arg5) => arg5.isLight,
+    ))
+      view_2.scene.remove(existingLights);
     ((this.ambient = new THREE.AmbientLight(16777215, 1.1)),
       (this.sun = new THREE.DirectionalLight(16777215, 1.8)),
       (this.sun.castShadow = true),
       this.sun.shadow.mapSize.set(2048, 2048),
       (this.sun.shadow.bias = -0.00002),
       (this.sun.shadow.normalBias = 0.25),
-      (arg4.renderer.shadowMap.enabled = true),
-      (arg4.renderer.shadowMap.type = THREE.PCFShadowMap),
-      (arg4.renderer.shadowMap.autoUpdate = false),
-      (arg4.renderer.shadowMap.needsUpdate = true),
+      (view_2.renderer.shadowMap.enabled = true),
+      (view_2.renderer.shadowMap.type = THREE.PCFShadowMap),
+      (view_2.renderer.shadowMap.autoUpdate = false),
+      (view_2.renderer.shadowMap.needsUpdate = true),
       (this.ground = new THREE.Mesh(
         new THREE.PlaneGeometry(1, 1),
         new THREE.ShadowMaterial({
@@ -104,7 +107,7 @@ var export_b = class {
       )),
       (this.ground.position.z = -0.05),
       (this.ground.receiveShadow = true),
-      arg4.scene.add(this.ambient, this.sun, this.sun.target, this.ground),
+      view_2.scene.add(this.ambient, this.sun, this.sun.target, this.ground),
       this.set({}, false));
   }
   ["snapshot"]() {
@@ -125,15 +128,15 @@ var export_b = class {
       );
     }
   }
-  ["set"](arg6, arg7 = true) {
-    this.settings = fn1(arg6, this.settings);
+  ["set"](patch, persist = true) {
+    this.settings = normalizeDisplaySettings(patch, this.settings);
     let local14 = this.settings,
       local15 = this.view;
     return (
       local15.scene.background.set(local14.background),
       (local15.grid.visible = local14.grid),
       (local15.renderer.shadowMap.enabled = local14.shadows),
-      ("autosaveEnabled" in arg6 || "autosaveMinutes" in arg6) &&
+      ("autosaveEnabled" in patch || "autosaveMinutes" in patch) &&
         local15.app.autosave?.set(local14),
       (this.ambient.intensity = 0.35 + (local14.dark / 100) * 1.7),
       (this.sun.intensity = 0.3 + (local14.light / 100) * 1.8),
@@ -144,9 +147,9 @@ var export_b = class {
       this.updateShadowBounds(),
       (local15.renderer.shadowMap.needsUpdate = true),
       local15.requestRender?.(),
-      "profileSnapDistance" in arg6 && local15.syncContacts(),
-      "gridSpacingMm" in arg6 && local15.grid.update(),
-      arg7 &&
+      "profileSnapDistance" in patch && local15.syncContacts(),
+      "gridSpacingMm" in patch && local15.grid.update(),
+      persist &&
         (clearTimeout(this.pending),
         (this.pending = setTimeout(async () => {
           try {
@@ -167,24 +170,24 @@ var export_b = class {
     );
   }
   ["applyObjects"]() {
-    let local17 = this.settings;
-    for (let local18 of this.view.objects.values())
-      local18.traverse((arg8) => {
-        arg8.isMesh && !arg8.isLineSegments2
-          ? ((arg8.castShadow = local17.shadows),
-            (arg8.receiveShadow = local17.shadows && local17.onFaces),
-            arg8.userData.sourceColor ||
-              (arg8.userData.sourceColor = arg8.material.color?.clone()),
-            arg8.userData.sourceColor &&
-              arg8.material.color &&
-              arg8.material.color.copy(arg8.userData.sourceColor))
-          : arg8.userData.displayEdge &&
-            ((arg8.visible = local17.edges),
-            arg8.material.color.set(local17.edgeColor),
-            (arg8.material.transparent = local17.edgeOpacity < 1),
-            (arg8.material.opacity = local17.edgeOpacity),
-            (arg8.material.linewidth = arg8.userData.edgeWidth || 1.05),
-            (arg8.material.needsUpdate = true));
+    let settings_3 = this.settings;
+    for (let object of this.view.objects.values())
+      object.traverse((node) => {
+        node.isMesh && !node.isLineSegments2
+          ? ((node.castShadow = settings_3.shadows),
+            (node.receiveShadow = settings_3.shadows && settings_3.onFaces),
+            node.userData.sourceColor ||
+              (node.userData.sourceColor = node.material.color?.clone()),
+            node.userData.sourceColor &&
+              node.material.color &&
+              node.material.color.copy(node.userData.sourceColor))
+          : node.userData.displayEdge &&
+            ((node.visible = settings_3.edges),
+            node.material.color.set(settings_3.edgeColor),
+            (node.material.transparent = settings_3.edgeOpacity < 1),
+            (node.material.opacity = settings_3.edgeOpacity),
+            (node.material.linewidth = node.userData.edgeWidth || 1.05),
+            (node.material.needsUpdate = true));
       });
   }
   ["updateShadowBounds"]() {
@@ -214,21 +217,21 @@ var export_b = class {
       this.view.requestRender?.());
   }
   ["beforeRender"]() {
-    let local22 = this.settings,
-      local23 = this.view,
-      local24 =
-        local22.sunShading || local22.shadows
-          ? fn2(local22)
-          : local23.camera.position
+    let settings_4 = this.settings,
+      view_3 = this.view,
+      sunDirection =
+        settings_4.sunShading || settings_4.shadows
+          ? computeSunDirection(settings_4)
+          : view_3.camera.position
               .clone()
-              .sub(local23.controls.target)
+              .sub(view_3.controls.target)
               .normalize();
     ((this.sun.visible =
-      local24.z > 0 || (!local22.sunShading && !local22.shadows)),
+      sunDirection.z > 0 || (!settings_4.sunShading && !settings_4.shadows)),
       this.sun.target.position.copy(this.center),
       this.sun.position
         .copy(this.center)
-        .addScaledVector(local24, this.radius * 3));
+        .addScaledVector(sunDirection, this.radius * 3));
   }
 };
-export { export_a as a, export_b as b };
+export { DEFAULT_DISPLAY_SETTINGS, DisplaySettingsController };

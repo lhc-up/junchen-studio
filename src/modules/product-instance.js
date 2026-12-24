@@ -2,7 +2,7 @@
 // 职责：成品实例参数、散件约束与整体改尺寸
 // 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
 
-import { a as cloneUtils_a } from "./clone-utils.js";
+import { createEntityFingerprint as cloneUtils_createEntityFingerprint } from "./clone-utils.js";
 function export_a(
   arg1,
   { kind: arg2, instanceId: arg3, origin: arg4, params: arg5, anchor: arg6 },
@@ -35,7 +35,7 @@ function export_a(
           arg15.id,
           {
             position: [...arg15.position],
-            fingerprint: cloneUtils_a(arg15),
+            fingerprint: cloneUtils_createEntityFingerprint(arg15),
           },
         ]),
       ),
@@ -85,7 +85,8 @@ function export_b(arg17, arg18, arg19) {
                 local7[arg26],
             ) > 0.001,
         ) ||
-        cloneUtils_a(arg24) !== local5.memberGeometry[arg24.id].fingerprint,
+        cloneUtils_createEntityFingerprint(arg24) !==
+          local5.memberGeometry[arg24.id].fingerprint,
     )
   )
     throw Error("成品散件已单独修改、隐藏或锁定，请先还原后再整体改尺寸");

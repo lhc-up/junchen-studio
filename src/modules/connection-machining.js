@@ -13,10 +13,10 @@ import {
 } from "./machining-plan.js";
 import { b as profileCatalog_b } from "./profile-catalog.js";
 import {
-  a as reportAccess_a,
-  b as reportAccess_b,
-  c as reportAccess_c,
-  e as reportAccess_e,
+  canAccessReports as reportAccess_canAccessReports,
+  canPreviewReports as reportAccess_canPreviewReports,
+  showReportExportRequiredDialog as reportAccess_showReportExportRequiredDialog,
+  runReportExport as reportAccess_runReportExport,
 } from "./report-access.js";
 function export_a(arg1, arg2 = {}) {
   return fn1(machiningPlan_b(arg1, arg2));
@@ -85,7 +85,7 @@ async function export_b(
         local5
       );
     };
-  return reportAccess_e(local4, {
+  return reportAccess_runReportExport(local4, {
     format: arg10,
     name: local5,
     generate: async () => {
@@ -122,8 +122,11 @@ async function export_b(
   });
 }
 async function export_c(arg13, arg14) {
-  if ((await reportAccess_a(), !(await reportAccess_b(arg13.doc.state))))
-    return reportAccess_c(
+  if (
+    (await reportAccess_canAccessReports(),
+    !(await reportAccess_canPreviewReports(arg13.doc.state)))
+  )
+    return reportAccess_showReportExportRequiredDialog(
       arg13,
       "连接加工图",
       "请先导出当前工程报告，再查看完整图纸。可从连接加工入口直接导出 SVG、DXF 或 PDF。",

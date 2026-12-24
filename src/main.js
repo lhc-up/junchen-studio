@@ -21,7 +21,7 @@ import {
   a as profileCatalog_a,
   b as profileCatalog_b,
 } from "./modules/profile-catalog.js";
-import { b as displaySettings_b } from "./modules/display-settings.js";
+import { DisplaySettingsController as displaySettings_DisplaySettingsController } from "./modules/display-settings.js";
 import {
   a as projectContainer_a,
   b as projectContainer_b,
@@ -62,9 +62,9 @@ import {
 } from "./modules/geometry-bake.js";
 import "./modules/project-identity.js";
 import {
-  a as toolParameters_a,
-  b as toolParameters_b,
-  c as toolParameters_c,
+  readToolParameters as toolParameters_readToolParameters,
+  writeToolParameters as toolParameters_writeToolParameters,
+  bindToolParameterInputs as toolParameters_bindToolParameterInputs,
 } from "./modules/tool-parameters.js";
 import "./modules/panel-geometry.js";
 import {
@@ -215,9 +215,9 @@ import {
   zb as geometryCore_zb,
 } from "./modules/geometry-core.js";
 import {
-  a as numberValidation_a,
-  c as numberValidation_c,
-  e as numberValidation_e,
+  formatMillimeterValue as numberValidation_formatMillimeterValue,
+  parseLengthMm as numberValidation_parseLengthMm,
+  parseOffsetMm as numberValidation_parseOffsetMm,
 } from "./modules/number-validation.js";
 import {
   d as materialCatalog_d,
@@ -6190,7 +6190,7 @@ var Class8 = class {
       local1018 &&
         ((this.previewProfileEntity = {
           ...local1021,
-          length: numberValidation_c(local1019, {
+          length: numberValidation_parseLengthMm(local1019, {
             max: Math.min(arg438.maxLength || 1000000, 1000000),
           }),
         }),
@@ -7946,7 +7946,7 @@ function fn43(arg566) {
         local1226 = /^[+-]/.test(local1225);
       if (local1136 && arg566.doc.state === local1136.stateRef) {
         let local1229 = local1136,
-          local1230 = numberValidation_e(local1225),
+          local1230 = numberValidation_parseOffsetMm(local1225),
           local1231 = local1229.distance < -0.0001 ? -1 : 1,
           local1232 = local1226 ? local1230 : local1230 * local1231,
           local1233 = local1229.dir.clone().multiplyScalar(local1232);
@@ -7999,7 +7999,7 @@ function fn43(arg566) {
         !local1138.ids.some((arg629) => !arg566.doc.selection.has(arg629)) &&
         arg566.doc.selection.size === local1138.ids.length
       ) {
-        let local1236 = numberValidation_e(local1225),
+        let local1236 = numberValidation_parseOffsetMm(local1225),
           local1237 = local1226 ? local1236 : local1236 * (local1138.sign || 1),
           local1238 = local1138.dir.clone().multiplyScalar(local1237);
         (arg566.doc.transactEntities("修正移动距离", (arg630) => {
@@ -8046,7 +8046,7 @@ function fn43(arg566) {
           (local1137 = null),
           Error("请先拖动坐标轴或 Ctrl 拖动复制，再输入精确距离")
         );
-      let local1227 = numberValidation_e(arg624),
+      let local1227 = numberValidation_parseOffsetMm(arg624),
         local1228 = local1137.direction.clone().multiplyScalar(local1227);
       (arg566.doc.transactEntities("修正复制距离", (arg635) => {
         for (let local1241 of local1137.entries) {
@@ -10744,7 +10744,7 @@ function fn55(arg756) {
                 }
               });
               let local1534 = Object.fromEntries(new FormData(local1480));
-              (toolParameters_b(
+              (toolParameters_writeToolParameters(
                 "door-create",
                 Object.fromEntries(
                   [
@@ -10811,7 +10811,7 @@ function fn55(arg756) {
         local1504 = false;
       (local1480.addEventListener("input", () => (local1504 = true)),
         local1480.addEventListener("change", () => (local1504 = true)),
-        toolParameters_a("door-create").then((arg793) => {
+        toolParameters_readToolParameters("door-create").then((arg793) => {
           if (!(
             !arg793 ||
             local1442 !== local1503 ||
@@ -11511,7 +11511,7 @@ function fn60(arg816, { definition: arg817 } = {}) {
   local1606?.addEventListener("change", fn221);
   let local1612 = arg816.doc.on("change", fn221);
   return (
-    toolParameters_c(
+    toolParameters_bindToolParameterInputs(
       "end-cap",
       {
         thickness: local1606,
@@ -11877,7 +11877,7 @@ function fn61(arg824, { definition: arg825, studDefinition: arg826 = null }) {
     local1636.addEventListener("change", fn224));
   let local1644 = arg824.doc.on("change", fn224);
   return (
-    toolParameters_c(
+    toolParameters_bindToolParameterInputs(
       "floor",
       {
         depth: local1635,
@@ -13820,13 +13820,15 @@ function fn74(arg924) {
         fn234(
           local2037.spec.sku +
             " · 沿轴 " +
-            numberValidation_a(local2037.stationMm) +
+            numberValidation_formatMillimeterValue(local2037.stationMm) +
             " mm" +
             (local1937.checked
               ? " · 衍生 Ø" +
                 local2037.secondDiameter +
                 " × " +
-                numberValidation_a(local2037.arrow.lengthMm) +
+                numberValidation_formatMillimeterValue(
+                  local2037.arrow.lengthMm,
+                ) +
                 " mm"
               : " · 仅底座") +
             " · Tab 换侧 / F 反向 / Enter 安装",
@@ -13998,7 +14000,7 @@ function fn74(arg924) {
             "平行双轴跨接 · Ø" +
               local2066.secondDiameter +
               " × " +
-              numberValidation_a(local2066.rodLengthMm) +
+              numberValidation_formatMillimeterValue(local2066.rodLengthMm) +
               " mm + " +
               local2066.clampCount +
               " 个 " +
@@ -14040,7 +14042,7 @@ function fn74(arg924) {
               " · Ø" +
               local2068.join(" × Ø") +
               " · 轴线层差 " +
-              numberValidation_a(local2069) +
+              numberValidation_formatMillimeterValue(local2069) +
               " mm · 单击安装双轴夹具",
           ),
           (local1974 = true)
@@ -14048,7 +14050,9 @@ function fn74(arg924) {
       }
       let local2061 =
           local2060.count > 1
-            ? " · 轴距 " + numberValidation_a(local2059.spacingMm) + " mm"
+            ? " · 轴距 " +
+              numberValidation_formatMillimeterValue(local2059.spacingMm) +
+              " mm"
             : "",
         local2062 = [
           ...new Set(
@@ -14088,7 +14092,7 @@ function fn74(arg924) {
             " 根" +
             local2061 +
             " · 参考下料 " +
-            numberValidation_a(local2059.lengthMm) +
+            numberValidation_formatMillimeterValue(local2059.lengthMm) +
             " mm/根" +
             local2065 +
             local2064,
@@ -14147,7 +14151,7 @@ function fn74(arg924) {
               " 生成 Ø" +
               local2074.diameter +
               " × " +
-              numberValidation_a(local2074.arrow.lengthMm) +
+              numberValidation_formatMillimeterValue(local2074.arrow.lengthMm) +
               " mm 光轴。",
           ));
       } catch (local2075) {
@@ -14182,7 +14186,9 @@ function fn74(arg924) {
                   " 并生成 Ø" +
                   local2076.secondDiameter +
                   " × " +
-                  numberValidation_a(local2076.arrow.lengthMm) +
+                  numberValidation_formatMillimeterValue(
+                    local2076.arrow.lengthMm,
+                  ) +
                   " mm 垂直光轴。"
               : "已安装 " +
                   local2076.spec.sku +
@@ -14271,7 +14277,7 @@ function fn74(arg924) {
                 "已跨接生成 Ø" +
                 local2081.secondDiameter +
                 " × " +
-                numberValidation_a(local2081.rodLengthMm) +
+                numberValidation_formatMillimeterValue(local2081.rodLengthMm) +
                 " mm 垂直光轴与 " +
                 local2081.clampCount +
                 " 个 " +
@@ -14305,7 +14311,7 @@ function fn74(arg924) {
               " 根，每根配 " +
               local2081.mounting.length +
               " 个轴座，参考下料 " +
-              numberValidation_a(local2081.lengthMm) +
+              numberValidation_formatMillimeterValue(local2081.lengthMm) +
               " mm/根。"));
         }
         (local1916.select(local2081.parts.map((arg969) => arg969.id)),
@@ -14474,7 +14480,9 @@ function fn74(arg924) {
               (local1977.faceSnap = {
                 point: local2098.point,
                 label:
-                  "沿轴 " + numberValidation_a(local1968) + " mm · 单击定位",
+                  "沿轴 " +
+                  numberValidation_formatMillimeterValue(local1968) +
+                  " mm · 单击定位",
                 marker: true,
               }));
             return;
@@ -15177,7 +15185,10 @@ function fn80(arg1001, arg1002, arg1003) {
     local2187 = (local2179.min[1] + local2179.max[1]) / 2,
     local2188 = Math.max(
       5,
-      Math.min(local2177.length - 5, numberValidation_c(local2185.z)),
+      Math.min(
+        local2177.length - 5,
+        numberValidation_parseLengthMm(local2185.z),
+      ),
     ),
     local2189,
     local2190,
@@ -15414,7 +15425,7 @@ function fn84({
         local2264 = local2260.end
           ? hardwareGeometry_d(local2250, local2260.end)
           : 0,
-        local2265 = numberValidation_c(
+        local2265 = numberValidation_parseLengthMm(
           Math.max(20, arg1023 + local2263 / 2 + local2264 / 2),
         );
       local2263 + local2264 < local2265 - 2 &&
@@ -15434,7 +15445,7 @@ function fn84({
     ),
     local2258 = arg1026
       ? Math.max(20, Math.floor(local2257 * 2) / 2)
-      : numberValidation_c(local2257);
+      : numberValidation_parseLengthMm(local2257);
   return {
     ent: geometryCore_Wb("component", {
       componentId: arg1020.id,
@@ -15545,7 +15556,7 @@ function fn85(arg1029, arg1030 = {}) {
       let local2293 = Number(local2284.value);
       Number.isFinite(local2293) &&
         local2293 >= 20 &&
-        ((local2274 = numberValidation_c(local2293)),
+        ((local2274 = numberValidation_parseLengthMm(local2293)),
         (local2276 = local2274),
         fn273());
     }),
@@ -15920,7 +15931,9 @@ function fn85(arg1029, arg1030 = {}) {
         if (!(local2336 < 5)) {
           if (
             (local2274 === null &&
-              (local2276 = numberValidation_c(Math.max(20, local2336))),
+              (local2276 = numberValidation_parseLengthMm(
+                Math.max(20, local2336),
+              )),
             local2273 === null)
           ) {
             let local2338 = (Math.atan2(local2335, local2334) * 180) / Math.PI;
@@ -15973,7 +15986,7 @@ function fn85(arg1029, arg1030 = {}) {
         );
         if (local2342)
           return (
-            (local2274 = numberValidation_c(
+            (local2274 = numberValidation_parseLengthMm(
               Math.max(20, Number(local2342[1])),
             )),
             (local2276 = local2274),
@@ -15992,7 +16005,7 @@ function fn85(arg1029, arg1030 = {}) {
           );
         let local2344 = Number(local2341);
         return Number.isFinite(local2344) && local2344 >= 20
-          ? ((local2274 = numberValidation_c(local2344)),
+          ? ((local2274 = numberValidation_parseLengthMm(local2344)),
             (local2276 = local2274),
             fn274(),
             true)
@@ -17428,11 +17441,11 @@ function fn99(arg1141, arg1142, arg1143) {
   (fn293(new THREE_26.Vector3(), new THREE_26.Vector3(local2519.width, 0, 0)),
     fn293(new THREE_26.Vector3(), new THREE_26.Vector3(0, local2519.height, 0)),
     arg1141.ui.setMeasure(
-      numberValidation_a(local2519.width) +
+      numberValidation_formatMillimeterValue(local2519.width) +
         " × " +
-        numberValidation_a(local2519.height) +
+        numberValidation_formatMillimeterValue(local2519.height) +
         " × " +
-        numberValidation_a(local2519.thickness) +
+        numberValidation_formatMillimeterValue(local2519.thickness) +
         " mm · " +
         arg1143 +
         " 块",
@@ -18303,11 +18316,11 @@ function fn108(arg1200, arg1201, arg1202) {
               "框架 " +
               (local2667 + 1) +
               " · " +
-              numberValidation_a(
+              numberValidation_formatMillimeterValue(
                 local2668.frame.outer[1] - local2668.frame.outer[0],
               ) +
               " × " +
-              numberValidation_a(
+              numberValidation_formatMillimeterValue(
                 local2668.frame.outer[3] - local2668.frame.outer[2],
               ) +
               " mm · " +
@@ -18812,7 +18825,8 @@ function fn115(
     fn299 = (arg1261) => local2729 + (arg1261 - arg1255) * local2731,
     fn300 = (arg1262) =>
       local2730 + local2728 - (arg1262 - arg1257) * local2732,
-    fn301 = (arg1263) => numberValidation_a(Math.round(arg1263 * 10) / 10),
+    fn301 = (arg1263) =>
+      numberValidation_formatMillimeterValue(Math.round(arg1263 * 10) / 10),
     local2733 = arg1259 ? 13 : 10,
     local2734 = arg1259 ? 13 : 10.5,
     local2735 = arg1259 ? 13 : 10.5,
@@ -19271,7 +19285,8 @@ function fn117(arg1276, arg1277, arg1278 = []) {
   local2785.sort(
     (arg1283, arg1284) => arg1283.x - arg1284.x || arg1283.y - arg1284.y,
   );
-  let fn302 = (arg1285) => numberValidation_a(Math.round(arg1285 * 10) / 10),
+  let fn302 = (arg1285) =>
+      numberValidation_formatMillimeterValue(Math.round(arg1285 * 10) / 10),
     local2787 = arg1277.boardSurface
       ? arg1277
       : arg1277.boardSegment
@@ -19743,7 +19758,7 @@ function fn119(arg1320, arg1321) {
     local2863 = new Map(
       local2861.map((arg1324) => [
         arg1324.id,
-        numberValidation_c(arg1321, {
+        numberValidation_parseLengthMm(arg1321, {
           max: Math.min(
             local2859.definitions[arg1324.componentId].maxLength || 1000000,
             1000000,
@@ -20204,14 +20219,14 @@ function fn120(arg1326) {
                 max: local2904
                   ? String(Math.round(local2904.height - 12))
                   : "2500",
-                value: numberValidation_a(
+                value: numberValidation_formatMillimeterValue(
                   local2905?.topOffsetMm ?? local2908.topOffsetMm,
                 ),
               }),
               local2914 = appLogger_m("input", {
                 type: "number",
                 step: "0.5",
-                value: numberValidation_a(
+                value: numberValidation_formatMillimeterValue(
                   local2905?.horizontalOffsetMm ?? local2908.horizontalOffsetMm,
                 ),
               }),
@@ -20220,7 +20235,9 @@ function fn120(arg1326) {
                 step: "0.5",
                 min: "2",
                 max: "20",
-                value: numberValidation_a(local2905?.holeDiameterMm ?? 5),
+                value: numberValidation_formatMillimeterValue(
+                  local2905?.holeDiameterMm ?? 5,
+                ),
               });
             local2913.disabled =
               local2914.disabled =
@@ -20991,7 +21008,7 @@ function fn120(arg1326) {
               step: "0.5",
               min: String(local2978),
               max: String(local2979),
-              value: numberValidation_a(local2977),
+              value: numberValidation_formatMillimeterValue(local2977),
             });
             local2980.disabled = local2881.locked;
             let fn315 = () => {
@@ -21067,19 +21084,25 @@ function fn120(arg1326) {
               max: local2983
                 ? String(Math.round(local2983.height - 12))
                 : "500",
-              value: numberValidation_a(local2984?.topOffsetMm ?? local2989),
+              value: numberValidation_formatMillimeterValue(
+                local2984?.topOffsetMm ?? local2989,
+              ),
             }),
             local2991 = appLogger_m("input", {
               type: "number",
               step: "0.5",
-              value: numberValidation_a(local2984?.horizontalOffsetMm ?? 0),
+              value: numberValidation_formatMillimeterValue(
+                local2984?.horizontalOffsetMm ?? 0,
+              ),
             }),
             local2992 = appLogger_m("input", {
               type: "number",
               step: "0.5",
               min: "2",
               max: "20",
-              value: numberValidation_a(local2984?.holeDiameterMm ?? 5),
+              value: numberValidation_formatMillimeterValue(
+                local2984?.holeDiameterMm ?? 5,
+              ),
             });
           local2990.disabled =
             local2991.disabled =
@@ -21369,7 +21392,9 @@ function fn120(arg1326) {
                 );
                 local3016 &&
                   local3011.isConnected &&
-                  ((local3011.value = numberValidation_a(arg1373(local3016))),
+                  ((local3011.value = numberValidation_formatMillimeterValue(
+                    arg1373(local3016),
+                  )),
                   (arg1371 = local3011.value));
               }
             };
@@ -21405,7 +21430,8 @@ function fn120(arg1326) {
               appLogger_m("strong", {
                 text: local3017.broken
                   ? "引用失效"
-                  : numberValidation_a(local3017.distance) + " mm",
+                  : numberValidation_formatMillimeterValue(local3017.distance) +
+                    " mm",
               }),
             ),
           ),
@@ -21420,7 +21446,7 @@ function fn120(arg1326) {
               min: "0.5",
               max: "1000000",
               step: "0.5",
-              value: numberValidation_a(
+              value: numberValidation_formatMillimeterValue(
                 local2881.displayValueMm ?? local3017.distance,
               ),
               "aria-label": "标注值 mm",
@@ -21439,7 +21465,7 @@ function fn120(arg1326) {
                   true,
                 );
               try {
-                let local3021 = numberValidation_c(local3020);
+                let local3021 = numberValidation_parseLengthMm(local3020);
                 (arg1326.doc.transactEntities("修改标注值", (arg1380) => {
                   let local3022 = arg1380.entities.find(
                     (arg1381) => arg1381.id === local2881.id,
@@ -21447,7 +21473,8 @@ function fn120(arg1326) {
                   if (local3022.locked) throw Error("尺寸标注已锁定");
                   local3022.displayValueMm = local3021;
                 }),
-                  (local3018.value = numberValidation_a(local3021)));
+                  (local3018.value =
+                    numberValidation_formatMillimeterValue(local3021)));
               } catch (local3023) {
                 arg1326.ui.message(local3023.message, true);
               }
@@ -21501,10 +21528,10 @@ function fn120(arg1326) {
             (local2881.length !== void 0 &&
               fn311(
                 "长度 mm",
-                numberValidation_a(local2881.length),
+                numberValidation_formatMillimeterValue(local2881.length),
                 (arg1385, arg1386) => {
                   if (local2882?.kind === "profile")
-                    arg1385.length = numberValidation_c(arg1386, {
+                    arg1385.length = numberValidation_parseLengthMm(arg1386, {
                       max: Math.min(local2882.maxLength || 1000000, 1000000),
                     });
                   else {
@@ -21683,7 +21710,9 @@ function fn120(arg1326) {
                 step: "0.5",
                 min: "10",
                 max: "1000000",
-                value: numberValidation_a(local2882.shaftGuardSpec.lengthMm),
+                value: numberValidation_formatMillimeterValue(
+                  local2882.shaftGuardSpec.lengthMm,
+                ),
               });
             ((local3037.disabled = local2881.locked),
               (local3036.disabled = local2881.locked));
@@ -21703,7 +21732,7 @@ function fn120(arg1326) {
                   "光轴 Ø" +
                     local3043.diameter +
                     " 长度已调为 " +
-                    numberValidation_a(local3043.lengthMm) +
+                    numberValidation_formatMillimeterValue(local3043.lengthMm) +
                     " mm",
                 );
               } catch (local3044) {
@@ -22364,7 +22393,9 @@ function fn120(arg1326) {
                 for (let [local3109, local3110] of ["长", "宽", "厚"].entries())
                   fn311(
                     local3110 + " mm",
-                    numberValidation_a(local3108[local3109]),
+                    numberValidation_formatMillimeterValue(
+                      local3108[local3109],
+                    ),
                     (arg1440, arg1441) =>
                       geometryCore_Sb(arg1440, local3109, arg1441),
                     {
@@ -22380,7 +22411,7 @@ function fn120(arg1326) {
                 ),
                   fn311(
                     "深度 mm",
-                    numberValidation_a(
+                    numberValidation_formatMillimeterValue(
                       local2881.depth * Math.abs(local2881.scale?.[2] ?? 1),
                     ),
                     (arg1443, arg1444) =>
@@ -22394,7 +22425,7 @@ function fn120(arg1326) {
             for (let [local3111, local3112] of ["长", "宽", "厚"].entries())
               fn311(
                 local3112 + " mm",
-                numberValidation_a(
+                numberValidation_formatMillimeterValue(
                   local2881.size[local3111] *
                     Math.abs(local2881.scale?.[local3111] ?? 1),
                 ),
@@ -22520,7 +22551,9 @@ function fn120(arg1326) {
           for (let [local3124, local3125] of ["X", "Y", "Z"].entries())
             fn311(
               local3125 + " mm",
-              numberValidation_a(local2881.position[local3124]),
+              numberValidation_formatMillimeterValue(
+                local2881.position[local3124],
+              ),
               (arg1453, arg1454) => (arg1453.position[local3124] = arg1454),
             );
           if (local2881.type === "panel" || local2881.type === "face") {
@@ -22702,7 +22735,9 @@ function fn120(arg1326) {
               type: "number",
               step: "0.5",
               min: "0.5",
-              value: local3145 ? numberValidation_a(local3140[0].length) : "",
+              value: local3145
+                ? numberValidation_formatMillimeterValue(local3140[0].length)
+                : "",
               placeholder: local3145 ? "" : "多种长度",
               "aria-label": "所选型材统一长度 mm",
             });
@@ -22715,7 +22750,7 @@ function fn120(arg1326) {
                   ? "已统一 " +
                       local3148.updated +
                       " 根型材为 " +
-                      numberValidation_a(local3148.length) +
+                      numberValidation_formatMillimeterValue(local3148.length) +
                       " mm" +
                       (local3148.skipped
                         ? "，跳过 " + local3148.skipped + " 根锁定型材"
@@ -22874,7 +22909,9 @@ function fn120(arg1326) {
               step: "0.5",
               min: "10",
               max: "1000000",
-              value: local3159 ? numberValidation_a(local3158[0]) : "",
+              value: local3159
+                ? numberValidation_formatMillimeterValue(local3158[0])
+                : "",
               placeholder: local3159 ? "" : "多种长度",
               "aria-label": "所选光轴长度 mm",
             });
@@ -22892,7 +22929,7 @@ function fn120(arg1326) {
                 "已将 " +
                   local3164.updated +
                   " 根光轴长度调为 " +
-                  numberValidation_a(local3164.lengthMm) +
+                  numberValidation_formatMillimeterValue(local3164.lengthMm) +
                   " mm",
               );
             } catch (local3165) {
@@ -23044,7 +23081,7 @@ function fn120(arg1326) {
         style: "flex-shrink:0;font-weight:normal;margin-left:auto",
         text:
           local3170.length !== void 0
-            ? numberValidation_a(local3170.length) + " mm"
+            ? numberValidation_formatMillimeterValue(local3170.length) + " mm"
             : "",
       }),
     );
@@ -24262,7 +24299,9 @@ try {
     value43.ui.message("其他窗口的快捷键设置无效：" + local3311.message, true);
   }
 }),
-  (value43.viewport.style = new displaySettings_b(value43.viewport)),
+  (value43.viewport.style = new displaySettings_DisplaySettingsController(
+    value43.viewport,
+  )),
   await value43.viewport.style.load(),
   value43.host.tools.set("select", {
     owner: "kernel",

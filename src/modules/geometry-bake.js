@@ -31,9 +31,9 @@ import {
   v as geometryCore_v,
 } from "./geometry-core.js";
 import {
-  c as numberValidation_c,
-  d as numberValidation_d,
-  e as numberValidation_e,
+  parseLengthMm as numberValidation_parseLengthMm,
+  normalizeLengthMm as numberValidation_normalizeLengthMm,
+  parseOffsetMm as numberValidation_parseOffsetMm,
 } from "./number-validation.js";
 import {
   a as modelTransforms_a,
@@ -41,7 +41,7 @@ import {
   i as modelTransforms_i,
 } from "./model-transforms.js";
 import { e as materialAssets_e } from "./material-assets.js";
-import { a as internalExportHelper_a } from "./internal-export-helper.js";
+import { defineEnumerableGetters as internalExportHelper_defineEnumerableGetters } from "./internal-export-helper.js";
 import * as THREE from "three";
 function fn1(arg1, arg2, arg3) {
   let local1 = arg1.getAttribute("uv");
@@ -359,7 +359,7 @@ async function export_b(arg23, arg24) {
   );
 }
 var export_e = {};
-internalExportHelper_a(export_e, {
+internalExportHelper_defineEnumerableGetters(export_e, {
   cardinalDirection: () => fn13,
   constrainProfileEnd: () => fn14,
   drawTool: () => fn19,
@@ -1458,12 +1458,12 @@ function export_c(arg99) {
   return local330;
 }
 function fn12(arg100, arg101 = 1000000) {
-  return numberValidation_d(arg100, {
+  return numberValidation_normalizeLengthMm(arg100, {
     max: arg101,
   });
 }
 function export_d(arg102) {
-  return numberValidation_e(arg102);
+  return numberValidation_parseOffsetMm(arg102);
 }
 function fn13(arg103, arg104 = null) {
   if (arg104) {
@@ -2320,7 +2320,7 @@ function fn19(
     if (local443 < 0.1) return local437;
     let local444 = local441
         ? Math.min(local442, Math.round(local443 * 1000) / 1000)
-        : numberValidation_c(local443, {
+        : numberValidation_parseLengthMm(local443, {
             max: local442,
           }),
       local445 = local361.previewBase
@@ -2334,9 +2334,12 @@ function fn19(
         (local361.coplanarTargetId = null),
         local434.clone().addScaledVector(
           local430.direction,
-          numberValidation_c(local361.base.distanceTo(local430.point), {
-            max: local442,
-          }),
+          numberValidation_parseLengthMm(
+            local361.base.distanceTo(local430.point),
+            {
+              max: local442,
+            },
+          ),
         ))
       : ((local361.coplanarTargetId = local438?.targetId || null),
         local441
@@ -2383,7 +2386,7 @@ function fn19(
         componentId: arg124.id,
         position: arg141.toArray(),
         quaternion: local455.toArray(),
-        length: numberValidation_c(local454, {
+        length: numberValidation_parseLengthMm(local454, {
           max: Math.min(arg124.maxLength || 1000000, 1000000),
         }),
       },
@@ -2416,7 +2419,7 @@ function fn19(
     if (local460 < 0.1) throw Error("长度过小");
     let local461 =
       arg123 === "profile"
-        ? numberValidation_c(local460, {
+        ? numberValidation_parseLengthMm(local460, {
             max: Math.min(arg124?.maxLength || 1000000, 1000000),
           })
         : local460;

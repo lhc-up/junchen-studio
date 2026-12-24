@@ -3,9 +3,9 @@
 // 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
 
 import {
-  a as projectIdentity_a,
-  b as projectIdentity_b,
-  c as projectIdentity_c,
+  readProjectMemo as projectIdentity_readProjectMemo,
+  writeProjectMemo as projectIdentity_writeProjectMemo,
+  clearProjectMemo as projectIdentity_clearProjectMemo,
 } from "./project-identity.js";
 import { m as appLogger_m } from "./app-logger.js";
 import "./report-styles.js";
@@ -2916,7 +2916,7 @@ async function fn21(arg105, arg106, { origin: arg107 = null } = {}) {
 var fn22 = (arg166) => Math.round(Number(arg166) / 10) * 10,
   value11 = "wardrobe-system";
 async function openWardrobeDialog_2(arg167) {
-  let local381 = projectIdentity_a(arg167.doc, value11),
+  let local381 = projectIdentity_readProjectMemo(arg167.doc, value11),
     local382 = local381?.cfg ? fn11(local381.cfg) : fn4("couple-3col"),
     local383 = local381?.activePresetId ?? "couple-3col",
     local384 = local381?.selCol ?? 0,
@@ -2925,7 +2925,7 @@ async function openWardrobeDialog_2(arg167) {
     local387 = null,
     local388 = null,
     fn30 = () => {
-      projectIdentity_b(arg167.doc, value11, {
+      projectIdentity_writeProjectMemo(arg167.doc, value11, {
         cfg: local382,
         activePresetId: local383,
         selCol: local384,
@@ -2977,7 +2977,7 @@ async function openWardrobeDialog_2(arg167) {
       "padding:5px 9px;font-size:11px;border-radius:6px;border:1px solid transparent;background:transparent;color:var(--yj-text-muted,#64748b);cursor:pointer;",
     text: "重置默认",
     onclick: () => {
-      (projectIdentity_c(arg167.doc, value11),
+      (projectIdentity_clearProjectMemo(arg167.doc, value11),
         (local383 = "couple-3col"),
         (local382 = fn4("couple-3col")),
         (local384 = 0),

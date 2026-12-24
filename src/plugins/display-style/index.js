@@ -2,7 +2,7 @@
 // 职责：灰底线面风格、边线开关、太阳时 / 日期、明暗及地面 / 模型阴影。
 // 依赖：无；API 契约见 docs/plugin-api.md
 
-import { a as displaySettings_a } from "../../modules/display-settings.js";
+import { DEFAULT_DISPLAY_SETTINGS as displaySettings_DEFAULT_DISPLAY_SETTINGS } from "../../modules/display-settings.js";
 import { m as appLogger_m } from "../../modules/app-logger.js";
 import "../../modules/report-styles.js";
 import "../../modules/dialog-utils.js";
@@ -132,7 +132,8 @@ function activate_2(arg1) {
             class: "wide",
             text: "恢复默认设置",
             onclick: () => {
-              (arg1.view.setStyle(displaySettings_a), fn1());
+              (arg1.view.setStyle(displaySettings_DEFAULT_DISPLAY_SETTINGS),
+                fn1());
             },
           }),
         ),

@@ -2,7 +2,7 @@
 // 职责：应用日志系统：日志收集、筛选、导出与未处理错误捕获
 // 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
 
-import { a as reportStyles_a } from "./report-styles.js";
+import { openNativeReportWindow as reportStyles_openNativeReportWindow } from "./report-styles.js";
 import { a as dialogUtils_a } from "./dialog-utils.js";
 var value1 = "yujing-workbench-app-logs-v1",
   value2 = [],
@@ -1877,7 +1877,7 @@ var fn22 = (arg83) =>
         local142.append(local146);
       }
       let local144 = arg130
-        ? reportStyles_a(local142, arg125, {
+        ? reportStyles_openNativeReportWindow(local142, arg125, {
             compact: arg130 === "summary",
           })
         : false;

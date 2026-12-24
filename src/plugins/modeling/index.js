@@ -9,13 +9,13 @@ import {
   d as geometryBake_d,
 } from "../../modules/geometry-bake.js";
 import {
-  a as projectIdentity_a,
-  b as projectIdentity_b,
+  readProjectMemo as projectIdentity_readProjectMemo,
+  writeProjectMemo as projectIdentity_writeProjectMemo,
 } from "../../modules/project-identity.js";
-import { e as reportAccess_e } from "../../modules/report-access.js";
+import { runReportExport as reportAccess_runReportExport } from "../../modules/report-access.js";
 import {
-  a as toolParameters_a,
-  b as toolParameters_b,
+  readToolParameters as toolParameters_readToolParameters,
+  writeToolParameters as toolParameters_writeToolParameters,
 } from "../../modules/tool-parameters.js";
 import {
   d as panelGeometry_d,
@@ -63,8 +63,8 @@ import {
   yb as geometryCore_yb,
 } from "../../modules/geometry-core.js";
 import {
-  a as numberValidation_a,
-  c as numberValidation_c,
+  formatMillimeterValue as numberValidation_formatMillimeterValue,
+  parseLengthMm as numberValidation_parseLengthMm,
 } from "../../modules/number-validation.js";
 import {
   a as materialCatalog_a,
@@ -818,7 +818,7 @@ async function fn10(
           ((local100.position = local109.position),
             (local100.quaternion = local109.quaternion));
         }
-        ((local100.length = numberValidation_c(local108.length(), {
+        ((local100.length = numberValidation_parseLengthMm(local108.length(), {
           max: local91.definitions[local99.componentId].maxLength || 1000000,
         })),
           delete local100.scale);
@@ -4253,7 +4253,7 @@ var value6 = Object.freeze([
     holeDepth: 6,
   },
   value8 = "pegboard-dialog-v4",
-  value9 = numberValidation_a;
+  value9 = numberValidation_formatMillimeterValue;
 function fn41(arg331, arg332, arg333, arg334) {
   let local605 = Math.max(0, arg331 - 2 * arg332 - arg334);
   return Math.max(1, Math.floor(local605 / Math.max(1, arg333)) + 1);
@@ -4265,7 +4265,7 @@ async function fn42(
   { fixedBoard: arg338 = false, resolveTarget: arg339 = null } = {},
 ) {
   let local606 = arg335.viewport?.app?.doc,
-    local607 = projectIdentity_a(local606, value8) || {};
+    local607 = projectIdentity_readProjectMemo(local606, value8) || {};
   return new Promise((arg340) => {
     let local608 = arg339 ? arg339() : null,
       local609 = local608 ? !!local608.fixedBoard : arg338,
@@ -4766,17 +4766,21 @@ async function fn42(
           holeMode: local640.value,
           width: local609
             ? local610.width
-            : numberValidation_c(local629.width.value),
+            : numberValidation_parseLengthMm(local629.width.value),
           height: local609
             ? local610.height
-            : numberValidation_c(local629.height.value),
+            : numberValidation_parseLengthMm(local629.height.value),
           thickness: local609
             ? local610.thickness
-            : numberValidation_c(local629.thickness.value),
-          holeDiameter: numberValidation_c(local629.holeDiameter.value),
+            : numberValidation_parseLengthMm(local629.thickness.value),
+          holeDiameter: numberValidation_parseLengthMm(
+            local629.holeDiameter.value,
+          ),
           ...(local614 === "slot"
             ? {
-                slotLength: numberValidation_c(local629.slotLength.value),
+                slotLength: numberValidation_parseLengthMm(
+                  local629.slotLength.value,
+                ),
               }
             : {}),
           countX: Math.trunc(Number(local629.countX.value)),
@@ -4785,8 +4789,8 @@ async function fn42(
             Math.round(
               Math.max(0, Number(local629.edgeMargin.value) || 0) * 2,
             ) / 2,
-          pitchX: numberValidation_c(local629.pitchX.value),
-          pitchY: numberValidation_c(local629.pitchY.value),
+          pitchX: numberValidation_parseLengthMm(local629.pitchX.value),
+          pitchY: numberValidation_parseLengthMm(local629.pitchY.value),
           offsetX: Math.round((Number(local629.offsetX.value) || 0) * 2) / 2,
           offsetY: Math.round((Number(local629.offsetY.value) || 0) * 2) / 2,
           excludeCols: local629.excludeCols.value,
@@ -4794,10 +4798,10 @@ async function fn42(
           autoCenter: local615,
           holeDepth: local609
             ? local610.thickness
-            : numberValidation_c(local629.holeDepth.value),
+            : numberValidation_parseLengthMm(local629.holeDepth.value),
         }),
       fn102 = () => {
-        projectIdentity_b(local606, value8, {
+        projectIdentity_writeProjectMemo(local606, value8, {
           material: local613,
           holeShape: local614,
           autoCenter: local615,
@@ -5289,7 +5293,7 @@ function fn48(arg383) {
     },
     local720 = local713
       ? Promise.resolve(null)
-      : toolParameters_a("board-face"),
+      : toolParameters_readToolParameters("board-face"),
     local721 = null,
     fn105 = () => {
       local719.active &&
@@ -5596,7 +5600,7 @@ function fn48(arg383) {
         }
         if (!local713) {
           let local751 = local719.params;
-          toolParameters_b("board-face", {
+          toolParameters_writeToolParameters("board-face", {
             mode: local751.mode,
             materialId: local719.materialId,
             thickness: local751.thickness,
@@ -6624,7 +6628,7 @@ function activate_2(arg417) {
           if (local845 === "PDF")
             throw Error("原位板件 PDF 需包含原有异形轮廓，请使用完整板件 DXF");
         } else fn113(local847);
-        return reportAccess_e(local846, {
+        return reportAccess_runReportExport(local846, {
           format: local851,
           name: local852,
           generate: () =>

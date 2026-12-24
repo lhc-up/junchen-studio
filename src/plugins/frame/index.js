@@ -32,7 +32,7 @@ import {
 import { a as productTemplates_a } from "../../modules/product-templates.js";
 import "../../modules/polygon-extrusion.js";
 import "../../modules/contour-geometry.js";
-import { a as cloneUtils_a } from "../../modules/clone-utils.js";
+import { createEntityFingerprint as cloneUtils_createEntityFingerprint } from "../../modules/clone-utils.js";
 import {
   c as dimensionGeometry_c,
   e as dimensionGeometry_e,
@@ -1634,7 +1634,7 @@ function fn30(arg205, arg206) {
         arg208.id,
         {
           position: [...arg208.position],
-          fingerprint: cloneUtils_a(arg208),
+          fingerprint: cloneUtils_createEntityFingerprint(arg208),
         },
       ]),
   )),

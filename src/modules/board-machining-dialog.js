@@ -5,7 +5,7 @@
 import { m as appLogger_m } from "./app-logger.js";
 import "./report-styles.js";
 import "./dialog-utils.js";
-import { a as numberValidation_a } from "./number-validation.js";
+import { formatMillimeterValue as numberValidation_formatMillimeterValue } from "./number-validation.js";
 import {
   A as materialCatalog_A,
   C as materialCatalog_C,
@@ -27,7 +27,8 @@ var value1 = "http://www.w3.org/2000/svg",
       local3 != null && local1.setAttribute(local2, String(local3));
     return (arg3 !== null && (local1.textContent = arg3), local1);
   },
-  fn2 = (arg4) => numberValidation_a(Math.round(arg4 * 10) / 10),
+  fn2 = (arg4) =>
+    numberValidation_formatMillimeterValue(Math.round(arg4 * 10) / 10),
   value2 = ["左下", "右下", "右上", "左上"],
   value3 = {
     select: "M5 3l14 8-6 1.6L9.5 19z",

@@ -1,0 +1,33 @@
+{
+  "exports": {
+    "a": "DEFAULT_DISPLAY_SETTINGS",
+    "b": "DisplaySettingsController"
+  },
+  "bindings": {
+    "fn1": "normalizeDisplaySettings",
+    "arg1": "source",
+    "arg2": "base",
+    "local1": "next",
+    "local2": "key",
+    "local3": "rawValue",
+    "local4": "bounds",
+    "local5": "minValue",
+    "local6": "maxValue",
+    "fn2": "computeSunDirection",
+    "arg3": "settings",
+    "local7": "radians",
+    "local8": "declination",
+    "local9": "latitudeRad",
+    "local10": "hourAngle",
+    "arg4": "view",
+    "local11": "existingLights",
+    "arg6": "patch",
+    "arg7": "persist",
+    "local17": "settings",
+    "local18": "object",
+    "arg8": "node",
+    "local22": "settings",
+    "local23": "view",
+    "local24": "sunDirection"
+  }
+}

@@ -2,7 +2,7 @@
 // 职责：型材放置、吸附与邻杆对齐
 // 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
 
-import { a as cloneUtils_a } from "./clone-utils.js";
+import { createEntityFingerprint as cloneUtils_createEntityFingerprint } from "./clone-utils.js";
 import { e as dimensionGeometry_e } from "./dimension-geometry.js";
 import { m as appLogger_m } from "./app-logger.js";
 import { a as profileSection_a } from "./profile-section.js";
@@ -30,7 +30,7 @@ import {
   yb as geometryCore_yb,
   zb as geometryCore_zb,
 } from "./geometry-core.js";
-import { a as numberValidation_a } from "./number-validation.js";
+import { formatMillimeterValue as numberValidation_formatMillimeterValue } from "./number-validation.js";
 import {
   s as materialCatalog_s,
   t as materialCatalog_t,
@@ -1859,7 +1859,8 @@ function export_f(arg185, arg186) {
     for (let local282 of local255.filter(
       (arg227) => arg227.productId === local281.instanceId,
     ))
-      local281.memberGeometry[local282.id].fingerprint = cloneUtils_a(local282);
+      local281.memberGeometry[local282.id].fingerprint =
+        cloneUtils_createEntityFingerprint(local282);
   }
   let local257 = new Set(
     local255
@@ -2156,7 +2157,9 @@ function export_j(arg258) {
           arg259 + arg260 * local314.frame.axes.n[arg261],
         0,
       ) + local314.thickness,
-    local316 = Number(numberValidation_a(local315 - local314.frame.plane));
+    local316 = Number(
+      numberValidation_formatMillimeterValue(local315 - local314.frame.plane),
+    );
   return Math.abs(local316) < 0.05
     ? "板面与框架正面齐平"
     : "板面相对框架正面" +
@@ -2493,7 +2496,7 @@ function export_n(
           type: "number",
           step: "0.5",
           min: local354 === "clearance" ? "0" : "0.5",
-          value: numberValidation_a(local333[local354]),
+          value: numberValidation_formatMillimeterValue(local333[local354]),
           "aria-label": local355 + " mm",
         });
         ((local356.oninput = () => {
@@ -2505,7 +2508,9 @@ function export_n(
         }),
           (local356.onchange = () => {
             Number.isFinite(local333[local354]) &&
-              (local356.value = numberValidation_a(local333[local354]));
+              (local356.value = numberValidation_formatMillimeterValue(
+                local333[local354],
+              ));
           }),
           local339.append(
             appLogger_m(
@@ -2633,7 +2638,9 @@ function export_n(
             value:
               local333.manualCuts[local360]?.[local362] === void 0
                 ? ""
-                : numberValidation_a(local333.manualCuts[local360][local362]),
+                : numberValidation_formatMillimeterValue(
+                    local333.manualCuts[local360][local362],
+                  ),
           });
           ((local364.oninput = () => {
             ((local333.manualCuts[local360] ??= {}),
@@ -2645,7 +2652,7 @@ function export_n(
           }),
             (local364.onchange = () => {
               local333.manualCuts[local360]?.[local362] !== void 0 &&
-                (local364.value = numberValidation_a(
+                (local364.value = numberValidation_formatMillimeterValue(
                   local333.manualCuts[local360][local362],
                 ));
             }),

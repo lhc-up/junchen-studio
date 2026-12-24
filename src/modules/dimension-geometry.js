@@ -7,7 +7,7 @@ import {
   P as geometryCore_P,
   u as geometryCore_u,
 } from "./geometry-core.js";
-import { a as numberValidation_a } from "./number-validation.js";
+import { formatMillimeterValue as numberValidation_formatMillimeterValue } from "./number-validation.js";
 import { a as modelTransforms_a } from "./model-transforms.js";
 import * as THREE from "three";
 import * as THREE_2 from "three";
@@ -2050,7 +2050,7 @@ var export_j = class {
       ),
       (arg218.text.textContent = local316
         ? "引用失效"
-        : numberValidation_a(
+        : numberValidation_formatMillimeterValue(
             arg216.displayValueMm ?? local315,
             arg216.precision ?? 1,
           ) + " mm"),

@@ -1,0 +1,25 @@
+{
+  "exports": {
+    "a": "readProjectMemo",
+    "b": "writeProjectMemo",
+    "c": "clearProjectMemo"
+  },
+  "bindings": {
+    "value1": "memoByProject",
+    "value2": "activeProjectKey",
+    "fn1": "resolveProjectKey",
+    "arg1": "project",
+    "local1": "projectState",
+    "arg2": "project",
+    "arg3": "key",
+    "local2": "projectKey",
+    "local3": "projectMemo",
+    "arg4": "project",
+    "arg5": "key",
+    "arg6": "value",
+    "local4": "projectKey",
+    "arg7": "project",
+    "arg8": "key",
+    "local5": "projectKey"
+  }
+}

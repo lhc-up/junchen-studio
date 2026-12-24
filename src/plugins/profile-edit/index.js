@@ -11,10 +11,10 @@ import {
   R as geometryCore_R,
 } from "../../modules/geometry-core.js";
 import {
-  a as numberValidation_a,
-  b as numberValidation_b,
-  c as numberValidation_c,
-  e as numberValidation_e,
+  formatMillimeterValue as numberValidation_formatMillimeterValue,
+  formatSignedMillimeter as numberValidation_formatSignedMillimeter,
+  parseLengthMm as numberValidation_parseLengthMm,
+  parseOffsetMm as numberValidation_parseOffsetMm,
 } from "../../modules/number-validation.js";
 import "../../modules/material-catalog.js";
 import "../../modules/model-transforms.js";
@@ -201,7 +201,7 @@ function fn3(arg6, { id: arg7 }) {
             local22 &&
               arg6.ui.setMeasureTotal?.(
                 "总长 " +
-                  numberValidation_a(local12.length) +
+                  numberValidation_formatMillimeterValue(local12.length) +
                   " mm · 已贴到端面，不能再延伸",
               ));
         } catch {
@@ -224,13 +224,13 @@ function fn3(arg6, { id: arg7 }) {
       },
       value(arg16) {
         if (local10 === null) throw Error("请先点击要伸缩的那一端箭头");
-        let local30 = numberValidation_e(arg16),
+        let local30 = numberValidation_parseOffsetMm(arg16),
           local31 = fn4(local10);
         (local30 > local31 &&
           ((local30 = local31),
           arg6.ui.message(
             "前方有型材，已按端面齐平截止：最多加长 " +
-              numberValidation_a(local31) +
+              numberValidation_formatMillimeterValue(local31) +
               " mm",
           )),
           fn6(local30));
@@ -259,19 +259,21 @@ function fn3(arg6, { id: arg7 }) {
       },
     };
   function fn5(arg17, arg18) {
-    (arg6.ui.setMeasure(numberValidation_b(arg17)),
-      arg6.ui.setMeasureTotal?.("总长 " + numberValidation_a(arg18) + " mm"),
+    (arg6.ui.setMeasure(numberValidation_formatSignedMillimeter(arg17)),
+      arg6.ui.setMeasureTotal?.(
+        "总长 " + numberValidation_formatMillimeterValue(arg18) + " mm",
+      ),
       local10 !== null &&
         local16.project &&
         arg6.ui.floatingMeasure?.(
           local16.project(local10 ? local8.end : local8.start),
-          numberValidation_b(arg17),
-          "总长 " + numberValidation_a(arg18) + " mm",
+          numberValidation_formatSignedMillimeter(arg17),
+          "总长 " + numberValidation_formatMillimeterValue(arg18) + " mm",
         ));
   }
   function fn6(arg19) {
     if (local9) {
-      let local35 = numberValidation_c(local13 + arg19, {
+      let local35 = numberValidation_parseLengthMm(local13 + arg19, {
         min: 10,
         max: 1000000,
       });
@@ -294,7 +296,7 @@ function fn3(arg6, { id: arg7 }) {
         fn5(0, local13));
       return;
     }
-    let local32 = numberValidation_c(local13 + arg19, {
+    let local32 = numberValidation_parseLengthMm(local13 + arg19, {
         max: Math.min(local7.maxLength || 1000000, 1000000),
       }),
       local33 = local13 + fn4(local10);

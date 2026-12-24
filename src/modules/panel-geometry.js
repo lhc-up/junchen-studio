@@ -8,7 +8,7 @@ import {
   i as hardwareCatalog_i,
 } from "./hardware-catalog.js";
 import { a as productTemplates_a } from "./product-templates.js";
-import { a as cloneUtils_a } from "./clone-utils.js";
+import { createEntityFingerprint as cloneUtils_createEntityFingerprint } from "./clone-utils.js";
 import { I as geometryCore_I, Y as geometryCore_Y } from "./geometry-core.js";
 import {
   I as materialCatalog_I,
@@ -366,7 +366,7 @@ function fn20(arg63, arg64) {
         !local45 ||
         !local41.memberIds.includes(arg73.id) ||
         arg73.cabinetBoard.templateId !== local39.id ||
-        cloneUtils_a(arg73) !== local45.fingerprint ||
+        cloneUtils_createEntityFingerprint(arg73) !== local45.fingerprint ||
         arg73.position.some(
           (arg75, arg76) =>
             Math.abs(arg75 - local45.position[arg76] - local43[arg76]) > 0.001,

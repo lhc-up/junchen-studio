@@ -2,71 +2,79 @@
 // 职责：工具参数持久化读写 helper
 // 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
 
-async function export_a(arg1) {
+async function readToolParameters_2(toolId) {
   try {
-    let local1 = window.desktop?.readToolParameters
-      ? await window.desktop.readToolParameters(arg1)
+    let stored = window.desktop?.readToolParameters
+      ? await window.desktop.readToolParameters(toolId)
       : JSON.parse(
-          localStorage.getItem("alu-tool-parameters-" + arg1) || "null",
+          localStorage.getItem("alu-tool-parameters-" + toolId) || "null",
         );
-    return local1 && typeof local1 == "object" && !Array.isArray(local1)
-      ? local1
+    return stored && typeof stored == "object" && !Array.isArray(stored)
+      ? stored
       : null;
-  } catch (local2) {
-    return (console.warn("读取工具参数失败：" + local2.message), null);
+  } catch (error) {
+    return (console.warn("读取工具参数失败：" + error.message), null);
   }
 }
-async function export_b(arg2, arg3) {
+async function writeToolParameters_2(writeToolId, parameters) {
   return window.desktop?.writeToolParameters
-    ? window.desktop.writeToolParameters(arg2, arg3)
+    ? window.desktop.writeToolParameters(writeToolId, parameters)
     : (localStorage.setItem(
-        "alu-tool-parameters-" + arg2,
-        JSON.stringify(arg3),
+        "alu-tool-parameters-" + writeToolId,
+        JSON.stringify(parameters),
       ),
       true);
 }
-function export_c(
-  arg4,
-  arg5,
+function bindToolParameterInputs(
+  bindToolId,
+  inputs,
   {
-    scope: arg6,
-    active: arg7 = () => true,
-    onRestore: arg8 = () => {},
-    onError: arg9 = console.warn,
+    scope: scope_2,
+    active: isActive = () => true,
+    onRestore: onRestore_2 = () => {},
+    onError: onError_2 = console.warn,
   } = {},
 ) {
-  let local3 = Object.entries(arg5).filter(([, arg10]) => arg10),
-    local4 = false,
-    local5 = export_a(arg4);
-  for (let [, local6] of local3)
-    local6.addEventListener("change", () => {
-      if (((local4 = true), local3.some(([, arg11]) => !arg11.checkValidity())))
+  let watchedInputs = Object.entries(inputs).filter(([, input]) => input),
+    hasUserEdited = false,
+    storedPromise = readToolParameters_2(bindToolId);
+  for (let [, watchedInput] of watchedInputs)
+    watchedInput.addEventListener("change", () => {
+      if (
+        ((hasUserEdited = true),
+        watchedInputs.some(([, arg11]) => !arg11.checkValidity()))
+      )
         return;
-      let local7 = Object.fromEntries(
-        local3.map(([arg12, arg13]) => [arg12, arg13.value]),
+      let nextValues = Object.fromEntries(
+        watchedInputs.map(([arg12, arg13]) => [arg12, arg13.value]),
       );
-      local5
+      storedPromise
         .then((arg14) =>
-          export_b(arg4, {
+          writeToolParameters_2(bindToolId, {
             ...arg14,
-            [arg6]: local7,
+            [scope_2]: nextValues,
           }),
         )
-        .catch(arg9);
+        .catch(onError_2);
     });
-  local5.then((arg15) => {
-    if (local4 || !arg7()) return;
-    let local8 = arg15?.[arg6];
-    if (!(!local8 || typeof local8 != "object")) {
-      for (let [local9, local10] of local3) {
-        if (typeof local8[local9] != "string") continue;
-        let local11 = local10.value;
-        ((local10.value = local8[local9]),
-          (local10.value !== local8[local9] || !local10.checkValidity()) &&
-            (local10.value = local11));
+  storedPromise.then((arg15) => {
+    if (hasUserEdited || !isActive()) return;
+    let saved = arg15?.[scope_2];
+    if (!(!saved || typeof saved != "object")) {
+      for (let [fieldName, fieldInput] of watchedInputs) {
+        if (typeof saved[fieldName] != "string") continue;
+        let previousValue = fieldInput.value;
+        ((fieldInput.value = saved[fieldName]),
+          (fieldInput.value !== saved[fieldName] ||
+            !fieldInput.checkValidity()) &&
+            (fieldInput.value = previousValue));
       }
-      arg8();
+      onRestore_2();
     }
   });
 }
-export { export_a as a, export_b as b, export_c as c };
+export {
+  readToolParameters_2 as readToolParameters,
+  writeToolParameters_2 as writeToolParameters,
+  bindToolParameterInputs,
+};

@@ -13,8 +13,8 @@ import {
   i as lightChannelSpecs_i,
 } from "./light-channel-specs.js";
 import {
-  a as projectIdentity_a,
-  b as projectIdentity_b,
+  readProjectMemo as projectIdentity_readProjectMemo,
+  writeProjectMemo as projectIdentity_writeProjectMemo,
 } from "./project-identity.js";
 import { m as appLogger_m } from "./app-logger.js";
 import "./report-styles.js";
@@ -78,7 +78,7 @@ async function openLightChannelDialog_2(
   if (!local5.length)
     return (arg2.ui.message("所选板材尺寸或类型不支持开灯槽", true), null);
   let local6 = 0,
-    local7 = projectIdentity_a(arg2.doc, "light-channel") || {},
+    local7 = projectIdentity_readProjectMemo(arg2.doc, "light-channel") || {},
     local8 = {
       presetId: local7.presetId || "10x10",
       housingColor: local7.housingColor || "black",
@@ -1253,7 +1253,11 @@ async function openLightChannelDialog_2(
                 })),
                 holes: local9,
               });
-              (projectIdentity_b(arg2.doc, "light-channel", local8),
+              (projectIdentity_writeProjectMemo(
+                arg2.doc,
+                "light-channel",
+                local8,
+              ),
                 arg2.ui.message(
                   "灯槽联动完成：已处理 " +
                     local152.boards +
