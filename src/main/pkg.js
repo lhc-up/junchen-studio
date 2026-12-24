@@ -5,7 +5,7 @@ module.exports = definePkg({
   name: 'junchen-studio',
   provides: [],
   activate() {
-    const { startAppRuntime } = require('../../electron/main.cjs');
+    const { startAppRuntime } = require('./business-main.cjs');
     startAppRuntime();
   },
 });

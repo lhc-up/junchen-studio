@@ -3,14 +3,14 @@
 - 构建已迁移到 `@base-client/frame@0.1.2` + `@base-client/toolkit@0.1.4` + Electron 22.3.1（webpack，非 Vite），入口：
   `bc.config.js`、`electron-builder.config.js`、`src/main/index.js`（宿主）、`src/main/pkg.js`（业务包）、`src/preload/index.js`、`src/renderer/{index,account}.js`。
 - 常用命令：`npm run dev`（base-client dev:app）、`npm run dev:web`、`npm run build`、`npm run package:dir`、`npm run package`、`npm run installer`；基线 `npm run baseline` / `baseline:ui` 自动用 `dist/win-unpacked/` 打包版。
-- 旧 `vite.config.mjs`、`scripts/build.cjs`、`scripts/dev.cjs`、根 `index.html`/`account.html` 已移除；`electron/main.cjs` 仍被宿主加载，后续迁入 `pkg`/capability。
+- 旧 `vite.config.mjs`、`scripts/build.cjs`、`scripts/dev.cjs`、根 `index.html`/`account.html` 已移除；`src/main/business-main.cjs` 仍被宿主加载，后续迁入 `pkg`/capability。
 - 详见 `docs/frame-migration.md`；以下历史说明中 Vite/Electron 44 部分保留作参考。
 
 # 峻晨木业Studio（junchen-studio 离线桌面版）
 
 由原 Electron 安装包 `D:\software\yujing-aluminum-workbench`（v0.5.22）还原前端源码、移除云端授权，
 并用 Electron 44.9.3 重新包裹的**全离线桌面客户端**。登录页与个人中心保留但为本地账号
-（`electron/lib/auth.cjs`，`userData/account.json`，不联网；首次登录任意合法手机号+密码自动建号）。
+（`src/main/lib/auth.cjs`，`userData/account.json`，不联网；首次登录任意合法手机号+密码自动建号）。
 架构、云端资源处理、加密/字节码清单与限制见 `README.md`。
 
 ## 常用命令
@@ -42,7 +42,7 @@ npm run format         # Prettier 格式化 src/、electron/、scripts/
 - 已知问题见 `docs/known-issues.md`（KI-001 渲染引擎缺失、KI-002 SKP DLL 等）。
 - 打包时 electron-builder 把 `build/` 打入 asar，`public/assets`/`public/vendor` 走 extraResources 到
   `resources/app/app/{assets,vendor}`，`local-bom-renderer.mjs` 的 `../app/assets` 依赖此布局；开发态
-  `electron/main.cjs` 会自动创建 `app/assets` 目录联接指向 `public/assets`。
+  `src/main/business-main.cjs` 会自动创建 `app/assets` 目录联接指向 `public/assets`。
 - 离线资源均已本地化：页面只请求同源 `/api/plugins` 与 `/assets/**`；云端成品库改为 `userData/catalog` 本地库；
   报价引擎本地计算/导出 xlsx；报告导出直接放行。
 - 前端源码在 `src/`：`src/main.js` + `src/modules/*.js`（50 个语义模块）+ `src/plugins/<id>/{plugin.json,index.js}`（11 个）；已做机械反混淆与语义模块命名（无 `_0x`，导入别名按模块名生成；函数名为确定性占位名，导出别名保留原 `a/b/c`），由 Vite 直接构建；没有原始 TS/JSX/sourcemap。原 `dist/`、`plugins/` 仅存在于 `baseline-v1` 及更早提交。

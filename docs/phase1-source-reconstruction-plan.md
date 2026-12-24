@@ -42,7 +42,7 @@ baseline/                  自动化基线回归（12 场景 + golden + 截图�
 
 - 构建：`index.html` → `/src/main.js`；`vite.config.mjs` 从 `src/plugins` 收集 11 个插件入口，
   开发态 `/api/plugins` 的 URL 指向 `/src/plugins/...`，构建产物仍输出 `/plugins/...`。
-- `electron/main.cjs` 开发态插件安装/打开目录指向 `src/plugins`。
+- `src/main/business-main.cjs` 开发态插件安装/打开目录指向 `src/plugins`。
 - 旧 `dist/`、顶层 `plugins/` 已移除（历史保留在 `baseline-v1`）。
 
 ## 3. 反混淆与命名约定

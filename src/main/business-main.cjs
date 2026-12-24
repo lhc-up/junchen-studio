@@ -113,7 +113,7 @@ const RUNTIME = IS_PACKAGED
       vendorRoot: path.join(PROJECT_ROOT, 'public', 'vendor'),
       rendererPath: path.join(PROJECT_ROOT, 'desktop', 'local-bom-renderer.mjs'),
       rbzShim: path.join(PROJECT_ROOT, 'desktop', 'rbz-shim.rb'),
-      rbzRunner: path.join(PROJECT_ROOT, 'electron', 'ruby', 'rbz-runner.rb'),
+      rbzRunner: path.join(PROJECT_ROOT, 'resources', 'ruby', 'rbz-runner.rb'),
       toolsDir: path.join(PROJECT_ROOT, 'tools'),
     };
 

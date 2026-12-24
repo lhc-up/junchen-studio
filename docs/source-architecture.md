@@ -90,7 +90,7 @@ branding/                  品牌 logo 源图、安装向导图与自定义 NSIS
 
 ## 开发约定
 
-- 前端只通过 `window.desktop`（`electron/preload.cjs`）访问主进程能力；新增 IPC 需同步 `preload.cjs`、`electron/main.cjs` 与 `baseline/scenarios/10-api-surface.cjs` 期望。
+- 前端只通过 `window.desktop`（`src/preload/desktop.cjs`）访问主进程能力；新增 IPC 需同步 `preload.cjs`、`src/main/business-main.cjs` 与 `baseline/scenarios/10-api-surface.cjs` 期望。
 - 插件 API 见 [`docs/plugin-api.md`](plugin-api.md)。
 - 修改任何前端/主进程行为后：`npm run build` → `npm run baseline:ui`；打包前跑 `npm run package`。
 - 源码中的占位命名（`fn1`/`local1`/`arg1`）是机械反混淆阶段的确定性名称，语义重命名需按模块小步进行并跑基线；`export_a` 等是原压缩导出别名的保留。

@@ -7,4 +7,4 @@ try {
   console.error('[preload] toolkit init failed', error);
 }
 
-require('../../electron/preload.cjs');
+require('./desktop.cjs');

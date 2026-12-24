@@ -132,6 +132,6 @@ npm run baseline:record
 ## 7. 基线冻结信息
 
 - Git 初始提交（功能代码基线）：`f1e7d3e chore: initialize junchen-studio offline workbench`
-- Step 0 增加的测试钩子：`electron/main.cjs` 中 `ALU_SMOKE_SHOW`
+- Step 0 增加的测试钩子：`src/main/business-main.cjs` 中 `ALU_SMOKE_SHOW`
 - 基线脚本与黄金结果：`baseline/**`（提交后建议打本地 tag `baseline-v1`）
 - 版本：`0.0.1` · 产品名：`峻晨木业Studio` · 数据目录：`%APPDATA%\junchen-studio`

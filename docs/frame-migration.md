@@ -31,7 +31,7 @@ src/modules/*             50 个共享业务模块
 src/plugins/*             11 个内置插件（webpack 独立 ESM 入口 → /plugins/<id>/index.js）
 resources/                安装包资源镜像：marine-cam、local-catalog、desktop、ruby、tools
 build/icon.png            唯一图标输入（由 branding/logo-source.png 生成）
-electron/main.cjs         现有业务主进程实现（由宿主入口加载，逐步迁入 pkg）
+src/main/business-main.cjs         现有业务主进程实现（由宿主入口加载，逐步迁入 pkg）
 ```
 
 ## 已完成
@@ -48,11 +48,11 @@ electron/main.cjs         现有业务主进程实现（由宿主入口加载，
 - `bytenode: false`（`bc.config.js`）：Electron 22 字节码上下文动态 import 本地 `.mjs` 报 `Invalid host defined options`；按需再评估
 - `desktop/*.jsc` 与 `release/` 旧产物仅作参考/历史，不再参与构建；旧 Vite 配置与脚本已移除
 - 开发态 v1 遗留：点击示例在极早期可能落入空工程（基线已通过加长等待稳定；生产打包版正常），后续框架迁移时处理
-- 业务主进程实现仍在 `electron/main.cjs`（已由 `src/main/pkg.js` 的 `activate()` 启动），尚未拆分为 `provides` capability / toolkit `BaseWindow`/`protocol`/`logger`/`store`
+- 业务主进程实现仍在 `src/main/business-main.cjs`（已由 `src/main/pkg.js` 的 `activate()` 启动），尚未拆分为 `provides` capability / toolkit `BaseWindow`/`protocol`/`logger`/`store`
 - 安装包（`dist/峻晨木业Studio-v0.0.1.exe`）已生成，尚未在本轮做人工安装/卸载走查
 
 ## 下一步
 
-1. 将 `electron/main.cjs` 的业务 IPC/本地服务逐步迁入 `src/main/pkg.js`（`definePkg` + `provides` capability / `activate`），接入 toolkit `BaseWindow`、`protocol`、`logger`、`store`
+1. 将 `src/main/business-main.cjs` 的业务 IPC/本地服务逐步迁入 `src/main/pkg.js`（`definePkg` + `provides` capability / `activate`），接入 toolkit `BaseWindow`、`protocol`、`logger`、`store`
 2. 用 `dist/峻晨木业Studio-v0.0.1.exe` 做实机安装/卸载/快捷方式/图标验证
 3. 清理旧文档、`electron/` 适配层与残余依赖；随后开始 Step 3.2：Vue 3 + TypeScript UI 壳迁移（核心 `src/modules` / Three.js / 几何保持框架无关）
