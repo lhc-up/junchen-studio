@@ -71,3 +71,5 @@ src/main/business-main.cjs         现有业务主进程实现（由宿主入口
 - 2026-12-25 可读化拆分批次 1：从 `app-main.js` 提取纯 Three.js 场景概览合批/轮廓逻辑 → `src/renderer/modules/geometry/overview-builder.js`（`buildOverviewGroup` / `rebuildOverviewSilhouette` / `disposeOverviewGroup`），12 场景基线通过。
 
 - 2026-12-25 可读化拆分批次 2：从 `app-main.js` 提取 `PluginManager` → `src/renderer/modules/core/plugin-manager.js`、`AutosaveManager` → `src/renderer/modules/core/autosave-manager.js`；打包与 12 场景基线通过。
+
+- 2026-12-25 可读化拆分批次 3：提取 `ProfileHandleMarkers` → `src/renderer/modules/geometry/profile-handle-markers.js`（依赖 three + geometry-core 导出）；打包与 12 场景基线通过。
