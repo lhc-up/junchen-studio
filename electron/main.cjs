@@ -95,19 +95,37 @@ const PRELOAD_PATH = fs.existsSync(path.join(__dirname, '..', 'preload', 'index.
 const SMOKE_TEST = process.env.ALU_SMOKE === '1';
 const SMOKE_SHOW_WINDOW = SMOKE_TEST && process.env.ALU_SMOKE_SHOW === '1';
 
+function resolveFrameRendererRoot() {
+  const packagesDir = path.join(process.resourcesPath, 'packages');
+  try {
+    const expected =
+      FRAME_BUILD && FRAME_BUILD.name && FRAME_BUILD.env && FRAME_BUILD.version
+        ? `${FRAME_BUILD.name}-${FRAME_BUILD.env}-v${FRAME_BUILD.version}.asar`
+        : '';
+    const candidates = fs.readdirSync(packagesDir).filter((name) => name.endsWith('.asar'));
+    const match = candidates.find((name) => name === expected) || candidates[0];
+    if (match) return path.join(packagesDir, match, 'renderer');
+  } catch {
+    /* 回退到 app.asar 内 renderer */
+  }
+  return path.join(app.getAppPath(), 'renderer');
+}
 const RUNTIME = IS_PACKAGED
-  ? {
-      marineCam: path.join(process.resourcesPath, 'marine-cam'),
-      appRuntime: path.join(process.resourcesPath, 'app'),
-      localCatalogSeed: path.join(process.resourcesPath, 'local-catalog'),
-      webRoot: path.join(app.getAppPath(), 'build'),
-      assetsRoot: path.join(process.resourcesPath, 'app', 'app', 'assets'),
-      vendorRoot: path.join(process.resourcesPath, 'app', 'app', 'vendor'),
-      rendererPath: path.join(process.resourcesPath, 'app', 'desktop', 'local-bom-renderer.mjs'),
-      rbzShim: path.join(process.resourcesPath, 'app', 'desktop', 'rbz-shim.rb'),
-      rbzRunner: path.join(process.resourcesPath, 'app', 'desktop', 'rbz-runner.rb'),
-      toolsDir: path.join(process.resourcesPath, 'app', 'tools'),
-    }
+  ? (() => {
+      const rendererRoot = resolveFrameRendererRoot();
+      return {
+        marineCam: path.join(process.resourcesPath, 'marine-cam'),
+        appRuntime: path.join(process.resourcesPath, 'app'),
+        localCatalogSeed: path.join(process.resourcesPath, 'local-catalog'),
+        webRoot: rendererRoot,
+        assetsRoot: path.join(rendererRoot, 'assets'),
+        vendorRoot: path.join(rendererRoot, 'vendor'),
+        rendererPath: path.join(process.resourcesPath, 'desktop', 'local-bom-renderer.mjs'),
+        rbzShim: path.join(process.resourcesPath, 'desktop', 'rbz-shim.rb'),
+        rbzRunner: path.join(process.resourcesPath, 'ruby', 'rbz-runner.rb'),
+        toolsDir: path.join(process.resourcesPath, 'tools'),
+      };
+    })()
   : {
       marineCam: path.join(PROJECT_ROOT, 'resources', 'marine-cam'),
       appRuntime: path.join(PROJECT_ROOT, 'app'),

@@ -5,23 +5,18 @@
   "description": "峻晨木业Studio（junchen-studio）离线桌面版",
   "main": "app/main/index.js",
   "scripts": {
-    "dev": "node scripts/dev.cjs",
-    "build": "node scripts/build.cjs",
-    "start": "electron .",
-    "package": "node scripts/build.cjs && electron-builder --win",
-    "package:dir": "node scripts/build.cjs && electron-builder --win dir",
+    "dev": "base-client dev:app",
+    "dev:web": "base-client dev:web",
+    "build": "base-client build",
+    "package": "base-client pack",
+    "package:dir": "base-client pack --dir",
+    "installer": "base-client installer",
     "format": "prettier --write \"src/**/*.js\" \"electron/**/*.{cjs,js}\" \"scripts/**/*.cjs\"",
     "decrypt": "node scripts/decrypt-enc.cjs",
     "baseline": "node baseline/run.cjs",
     "baseline:record": "node baseline/run.cjs --record",
     "baseline:ui": "node baseline/run.cjs --screenshots",
-    "baseline:list": "node baseline/run.cjs --list",
-    "base:dev": "base-client dev:app",
-    "base:dev:pkg": "base-client dev:app --pkg-only",
-    "base:build": "base-client build",
-    "base:pack": "base-client pack",
-    "base:pack:dir": "base-client pack --dir",
-    "base:installer": "base-client installer"
+    "baseline:list": "node baseline/run.cjs --list"
   },
   "dependencies": {
     "@zip.js/zip.js": "2.25.0",
@@ -36,11 +31,11 @@
     "@babel/types": "^7.29.20",
     "@base-client/frame": "^0.1.2",
     "@base-client/toolkit": "^0.1.4",
+    "bytenode": "^1.7.0",
     "copy-webpack-plugin": "^13.0.1",
     "css-loader": "^7.1.5",
     "css-minimizer-webpack-plugin": "^7.0.4",
     "electron": "^22.3.1",
-    "electron-builder": "^26.18.0",
     "electron-store": "^8.2.0",
     "html-webpack-plugin": "^5.6.8",
     "log4js": "^6.9.1",
@@ -48,88 +43,12 @@
     "prettier": "^3.10.3",
     "semver": "^7.8.6",
     "style-loader": "^4.0.0",
-    "vite": "^8.4.5",
     "webpack": "^5.114.2",
     "webpack-dev-server": "^5.2.7"
   },
-  "build": {
-    "appId": "cn.junchenstudio.junchen-studio.offline",
-    "productName": "峻晨木业Studio",
-    "directories": {
-      "output": "release"
-    },
-    "files": [
-      "electron/main.cjs",
-      "electron/preload.cjs",
-      "electron/lib/**/*",
-      "electron/ruby/**/*",
-      "build/**/*",
-      "!build/assets/**/*",
-      "!build/vendor/**/*",
-      "package.json"
-    ],
-    "extraResources": [
-      {
-        "from": "public/assets",
-        "to": "app/app/assets"
-      },
-      {
-        "from": "public/vendor",
-        "to": "app/app/vendor"
-      },
-      {
-        "from": "desktop/local-bom-renderer.mjs",
-        "to": "app/desktop/local-bom-renderer.mjs"
-      },
-      {
-        "from": "desktop/rbz-shim.rb",
-        "to": "app/desktop/rbz-shim.rb"
-      },
-      {
-        "from": "electron/ruby/rbz-runner.rb",
-        "to": "app/desktop/rbz-runner.rb"
-      },
-      {
-        "from": "tools",
-        "to": "app/tools"
-      },
-      {
-        "from": "node_modules/three",
-        "to": "app/node_modules/three"
-      },
-      {
-        "from": "node_modules/fflate",
-        "to": "app/node_modules/fflate"
-      },
-      {
-        "from": "resources/marine-cam",
-        "to": "marine-cam"
-      },
-      {
-        "from": "resources/local-catalog",
-        "to": "local-catalog"
-      }
-    ],
-    "win": {
-      "icon": "public/assets/icons/junchen-studio.ico",
-      "artifactName": "峻晨木业Studio-v${version}.${ext}",
-      "target": [
-        "nsis",
-        "dir"
-      ]
-    },
-    "nsis": {
-      "include": "branding/customFinish.nsh",
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
-      "shortcutName": "峻晨木业Studio",
-      "installerIcon": "branding/installerIcon.ico",
-      "uninstallerIcon": "branding/uninstallerIcon.ico",
-      "installerHeaderIcon": "branding/installerHeaderIcon.ico",
-      "installerSidebar": "branding/installerSidebar.bmp",
-      "installerHeader": "branding/installerHeader.bmp"
-    }
+  "productName": "峻晨木业Studio",
+  "author": {
+    "name": "junchen-studio",
+    "email": "dev@junchen-studio.local"
   }
 }

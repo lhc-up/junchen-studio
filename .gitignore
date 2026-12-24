@@ -9,3 +9,6 @@ app/
 .DS_Store
 Thumbs.db
 .baseline/
+
+dist/
+.frame-dev-user/
