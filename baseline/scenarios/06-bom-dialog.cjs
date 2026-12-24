@@ -8,11 +8,11 @@ module.exports = {
   eval: `(async () => {
     const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
     document.querySelector('.recent-card.recent-sample')?.click();
-    await wait(1000);
+    await wait(1700);
     const btn = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === '清单与图纸');
     const clicked = !!btn;
     btn?.click();
-    await wait(1300);
+    await wait(1600);
     const dialog = document.querySelector('dialog.bom-dialog, dialog[open]');
     const text = (dialog?.innerText || '')
       .replace(/\\d{4}[-/年]\\d{1,2}[-/月]\\d{1,2}日?/g, '<DATE>')

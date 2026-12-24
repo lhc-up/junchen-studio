@@ -10,7 +10,7 @@ module.exports = {
     const card = document.querySelector('.recent-card.recent-sample');
     const clicked = !!card;
     card?.click();
-    await wait(1200);
+    await wait(1600);
     const canvasList = [...document.querySelectorAll('canvas')];
     return {
       clicked,

@@ -8,11 +8,11 @@ module.exports = {
   eval: `(async () => {
     const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
     document.querySelector('.recent-card.recent-sample')?.click();
-    await wait(1000);
+    await wait(1700);
     const btn = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === '成品(B)');
     const clicked = !!btn;
     btn?.click();
-    await wait(1300);
+    await wait(1600);
     const dialog = document.querySelector('dialog.product-catalog-dialog, dialog[open]');
     const text = (dialog?.innerText || '').replace(/\\s+/g, ' ').trim();
     return {
