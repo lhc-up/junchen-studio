@@ -1,0 +1,58 @@
+# 分阶段重构路线（每步一个基线）
+
+> 原则：**每步只做一类事，完成后冻结一个基线标签；下一步只在上一步基线通过的前提下继续。**
+> 验收统一使用 `npm run baseline:ui`（12 场景 + 截图对比）、`npm run build`、`npm run package` 与人工清单。
+
+## 总览
+
+| 步骤 | 名称 | 内容 | 完成基线标签 | 状态 |
+|---|---|---|---|---|
+| Step 0 | 基线冻结 | 自动化基线脚本 + 12 黄金场景 + 手工清单 | `baseline-v1` | ✅ 完成 |
+| Step 1 | 反混淆 / 源码化 | `dist/`、`plugins/` → `src/main.js` + `src/modules/*.js` + `src/plugins/*`；去 `_0x`、字面量/属性归一化、模块语义文件名与导入别名重写；构建/开发链路切到 `src/`；模块台账与插件 API 文档 | `phase1-source-baseline` | ✅ 完成 |
+| Step 2 | 美化（可读化） | 语义命名（函数/变量/类/导出别名）、JSDoc 与注释、主入口 `src/main.js` 分域拆分、目录分层与清理、开发态示例问题修复 | `phase2-readability-baseline` | ⏳ 待开始 |
+| Step 3 | 框架化 / 工程化 | TypeScript、主流 UI 框架（建议 Vue 3 + TS，仅接管 UI 壳，保留 Three.js/几何/核心模块）、目录架构、Lint/格式化/测试（Vitest/E2E）、插件 SDK 类型、构建发布流水线 | `phase3-framework-baseline` | ⏳ 待开始 |
+
+## Step 1 已冻结的事实（作为 Step 2 起点）
+
+- 源码：`src/main.js`（约 2.6 万行，单一闭包）、`src/modules/`（50 个语义模块）、`src/plugins/`（11 个插件源码）。
+- 现状命名：文件与目录语义化；导入别名按模块名派生（`textGeometry_c`、`geometryCore_Wb`）；模块内部函数/局部变量为确定性占位名（`fn1`/`arg1`/`local1` 等）；模块导出别名仍为 `a/b/c`。
+- 运行时无字节码/加密业务代码；`desktop/local-bom-renderer.mjs` 为明文压缩打包 ESM（仍在用，Step 2/3 评估是否源码化）；`desktop/*.jsc` 仅参考保留。
+- 照片级渲染记为待开发功能（`docs/known-issues.md` KI-001），不属于离线化回退。
+
+## Step 2（美化 / 可读化）建议批次
+
+> 全程保持行为等价；每批完成后跑 `baseline:ui`，通过即提交，不跨批混改。
+
+1. **S2.1 模块可读化（由小到大）**
+   - 先处理 10 个左右小模块（`clone-utils`、`number-validation`、`project-identity`、`dialog-utils`、`report-access`、`display-settings`、`tool-parameters`、`contour-geometry` 等）；
+   - 语义重命名导出绑定与函数/参数/关键局部变量，补 JSDoc；同步更新 importer（可写 codemod + 小步校验收口）；
+   - 导出别名 `a/b/c` 改为语义导出名（同步全仓 importer）。
+2. **S2.2 中大型业务模块**
+   - `geometry-core`、`machining-plan`、`project-container`、dialog 类模块按同样方式分批语义化；
+   - 对超大模块（`geometry-core.js` 6.5 万行）按职责再拆子模块前先建子模块单元测试。
+3. **S2.3 `src/main.js` 领域拆分**
+   - 按 `app / core(document, commands, selection) / geometry / scene / ui / features / shared` 拆出可独立测试的模块；
+   - 由无 DOM 纯函数/数据依赖开始，再到 UI/编排；每拆一批跑基线 + 打包冒烟。
+4. **S2.4 清理与工程整洁**
+   - 合并重复外观模块（如 `drawer-dialog` 与 `drawer-dialog-core`）、整理目录分层；
+   - 修复开发态点击示例的已知问题（见 `docs/phase1-source-reconstruction-plan.md`）；
+   - 视需要处理 `desktop/local-bom-renderer.mjs`（评估源码化或作为受控依赖保留）；
+   - 清理/归档 `desktop/*.jsc` 参考文件（`baseline-v1` 标签已有历史）。
+5. **S2.5 基线冻结**
+   - `npm run baseline:ui` 全过、截图差异在阈值内、`npm run build`/`npm run package`/打包冒烟通过；
+   - 打 tag `phase2-readability-baseline`。
+
+## Step 3（框架化 / 工程化）要点
+
+- 框架只接管 UI 外壳（菜单、工具栏、面板、对话框、启动/登录页），**Three.js 场景、几何算法、文档/事务、导出计算保持框架无关**；
+- 逐步绞杀：旧面板与新框架面板可共存，一次迁移一个功能面；每迁移一块跑完整基线；
+- 工程化：TypeScript 逐步铺开、ESLint/Prettier、Vitest 单元测试（纯函数/几何/价格计算/YJL）、Electron E2E 或扩展基线脚本、插件 API 类型声明与示例；
+- 完成打 tag `phase3-framework-baseline`，并更新发布文档与开发指南。
+
+## 基线门禁（每一步都适用）
+
+- `node --check` 全部源码通过；
+- `npm run build`、`npm run baseline:ui` 12/12 通过（截图阈值默认 1%，当前基线 ≤0.004%）；
+- `npm run package` 产物 + 打包版冒烟通过；
+- `baseline/manual-checklist.md` P0 项在每步收尾时人工回归一次；
+- 黄金文件更新只允许在确认是预期变更后进行，并在提交说明写清原因。

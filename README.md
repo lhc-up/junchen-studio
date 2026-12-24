@@ -100,7 +100,7 @@ junchen-studio/
 | 工程文件读写、最近工程、缩略图、自动恢复 | 本地文件系统 | 否 |
 | 拖放打开工程、打开插件目录、安装插件 | Electron `webUtils` / 文件系统 | 否 |
 | 导出 PDF / 本地 BOM 渲染（XLSX/CSV/HTML） | Electron `printToPDF` + Node 版 `local-bom-renderer.mjs` | 否 |
-| 照片级渲染工作室（原「效果图渲染」） | 外部 Blender Cycles + Intel OIDN（原逻辑在主进程字节码中） | 否；离线版未随包 Blender，该功能明确不可用 |
+| 照片级渲染工作室（原「效果图渲染」） | 外部 Blender Cycles + Intel OIDN（原逻辑在主进程字节码中） | 否；原版与离线版均未随包 Blender，记为待开发功能（KI-001） |
 | 本地报价计算与 Excel 导出 | 本地报价引擎（Electron 主进程） | 否（离线版已本地实现） |
 
 因此后续开发调试请使用 `npm run dev`（Electron），不要再以浏览器方式调试。
@@ -154,18 +154,18 @@ junchen-studio/
 > 详细记录见 [`docs/known-issues.md`](docs/known-issues.md)。
 
 - `src/` 已从基线 `dist/`、`plugins/` 完成机械反混淆与模块整理：`_0x…` 与短标识符已按作用域安全重命名为确定性占位名（`fn1`/`arg1`/`local1` 等）；50 个分包已重命名为语义模块文件名（`src/modules/*.js`）并同步重写导入路径/别名（`textGeometry_c` 等）；字面量与方括号属性访问已归一化。仍保留原模块导出别名（`a/b/c`）、占位函数名；`src/main.js` 仍为单入口闭包，领域拆分顺延到 Phase 2。没有原始 TS/JSX、sourcemap。
-- **效果图渲染工作室**：原客户端/离线版均未随包 Blender 引擎；原版主进程字节码只含调度逻辑
+- **效果图渲染工作室（待开发，KI-001）**：原客户端安装包本身未随包 Blender 引擎（原版也未实现完整照片级渲染）；原主进程字节码只含调度逻辑
   （查找 `vendor/blender` → 调 `blender.exe` Cycles/OIDN），仅把官方 blender.exe 放到该目录还需匹配原引擎的渲染脚本/配置。
-  离线版当前明确返回不可用。
+  当前 UI 明确返回不可用；后续作为功能项接入渲染引擎。
 - **SKP 导入/导出**：`tools/read_external_project.py`、`tools/write_skp.py` 需要系统 Python（本机实测 3.10.11）
   与 `SketchUpAPI.dll`（SketchUp 2022 C API，可安装 SketchUp 或从 SDK 获取）。
   DLL 查找顺序：环境变量 `ALU_SKETCHUP_API` → `tools/SketchUpAPI.dll`（可随项目/打包携带）→
   `resources/sketchup/SketchUpAPI.dll` → 旧默认 `D:/su2022/SketchUpAPI.dll`；同目录依赖 DLL 放在一起即可。
   MAYCAD Scene XML 导入只依赖 Python（无需 DLL）。
 - **报价默认价格库**：云端默认价目未在本地缓存中留痕，首次使用价格库为空（可手动编辑并保存到本机）。
-- **效果图渲染（Blender 引擎）**：原客户端安装包只包含主进程字节码（`resolveRenderEngineDir` / `resolveBlenderExecutable` /
+- **效果图渲染（Blender 引擎，待开发 KI-001）**：原客户端安装包只包含主进程字节码（`resolveRenderEngineDir` / `resolveBlenderExecutable` /
   `getRenderEngineStatus` / `runCyclesRender` 等调度逻辑），**不含 Blender 本体，也未发现自动下载逻辑**；运行时会查找外部
-  `vendor/blender` 目录，缺失即提示「未找到Blender Cycles渲染引擎（请确认vendor/blender已就位）」。离线版同样未随包该引擎。
+  `vendor/blender` 目录，缺失即提示「未找到Blender Cycles渲染引擎（请确认vendor/blender已就位）」。原版与离线版均未随包该引擎，作为后续功能项。
 - **本地成品库**：原客户端当前显示的 7 个云端成品已全部导出到本地（与原客户端 `catalog-cache` 中的 7 项一致）。
   离线版不发起联网请求：后续云端新增成品不会自动同步，上传 / 评论 / 评分只写本机库；原安装版仍可正常联网访问云端社区。
 - **下载更新**：已移除。

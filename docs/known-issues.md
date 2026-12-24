@@ -1,11 +1,11 @@
 # 已知问题记录
 
-> 更新：2026-12-23 · 适用离线桌面版 0.0.1
+> 更新：2026-12-24 · 适用离线桌面版 0.0.1
 
-## KI-001 效果图渲染（Blender Cycles）不可用
+## KI-001 效果图渲染（照片级渲染 / Blender Cycles）——待开发
 
 - **现象**：原客户端点击「效果图渲染」提示「未找到Blender Cycles渲染引擎（请确认vendor/blender已就位）」；
-  离线版进入该页面提示离线版未内置 Blender Cycles 渲染引擎，渲染按钮禁用。
+  离线版进入该页面提示离线版未内置 Blender Cycles 渲染引擎，渲染按钮禁用。原版安装包本身也没有可用的渲染引擎（即原版也未实现完整照片级渲染能力）。
 - **根因**：安装包及 `app.asar` 中均没有 Blender 本体，也没有自动下载引擎的逻辑。
   原 `desktop/main.jsc`（V8 字节码）只包含调度代码：`resolveRenderEngineDir`、`resolveBlenderExecutable`、
   `getRenderEngineStatus`、`runCyclesRender` —— 它们查找外部 `vendor/blender` 目录中的 `blender.exe`
@@ -13,7 +13,7 @@
 - **影响**：照片级效果图（Cycles + Intel OIDN）不可生成；模型、BOM、加工图、报价等其他功能不受影响。
 - **恢复条件**：需要原厂配套的 `vendor/blender` 引擎包（便携 Blender + 渲染脚本/资源/配置），
   仅放置官方 `blender.exe` 不一定能直接对接。离线版当前未接入该管线。
-- **状态**：已知问题（接受现状，暂不处理）。
+- **状态**：**待开发**（不是离线化引入的回退；作为后续功能项：接入 Blender/Cycles 渲染引擎与渲染脚本，或替换为其他引擎；现有模型、BOM、加工图、报价等功能不受影响）。
 
 ## KI-002 SKP 导入/导出依赖 SketchUpAPI.dll + 系统 Python
 
