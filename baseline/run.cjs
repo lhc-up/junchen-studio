@@ -229,7 +229,21 @@ async function runElectronScenario(scenario, options) {
   }
 
   const started = Date.now();
-  const result = spawnSync(ELECTRON_BIN, ['.'], {
+  const packagedDir = path.join(ROOT, 'dist', 'win-unpacked');
+  let command = ELECTRON_BIN;
+  let commandArgs = ['.'];
+  try {
+    const exe = fs
+      .readdirSync(packagedDir)
+      .find((name) => name.endsWith('.exe') && !name.includes('uninstall'));
+    if (exe) {
+      command = path.join(packagedDir, exe);
+      commandArgs = [];
+    }
+  } catch {
+    /* 未打包时退回 Electron 开发二进制 */
+  }
+  const result = spawnSync(command, commandArgs, {
     cwd: ROOT,
     env,
     encoding: 'utf8',

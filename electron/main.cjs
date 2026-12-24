@@ -486,7 +486,7 @@ async function loadLocalBomRenderer() {
       }
     }
   }
-  localRendererModule = await import(pathToFileURL(RUNTIME.rendererPath).href + `?v=${Date.now()}`);
+  localRendererModule = await import(/* webpackIgnore: true */ pathToFileURL(RUNTIME.rendererPath).href);
   return localRendererModule;
 }
 

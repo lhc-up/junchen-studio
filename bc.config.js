@@ -53,6 +53,8 @@ function pluginsApiMiddleware() {
 }
 
 module.exports = (ctx) => ({
+  // 暂不启用 bytenode 主进程字节码（动态 import 本地 .mjs 渲染器在 Electron 22 字节码上下文受限）
+  bytenode: false,
   main: {},
   preload: {},
   renderer: {
@@ -63,6 +65,7 @@ module.exports = (ctx) => ({
     output: {
       module: true,
       chunkFormat: 'module',
+      library: { type: 'module' },
       filename: (pathData) => {
         const name = (pathData.chunk && pathData.chunk.name) || 'chunk';
         return name.startsWith('plugins/') ? '[name].js' : ctx.isDev ? '[name].js' : '[name].[contenthash:8].js';
