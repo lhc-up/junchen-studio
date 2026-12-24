@@ -3,10 +3,10 @@
 // 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
 
 import {
-  a as textGeometry_a,
-  b as textGeometry_b,
-  d as textGeometry_d,
-  e as textGeometry_e,
+  TEXT_FONT_PRESETS as textGeometry_TEXT_FONT_PRESETS,
+  DEFAULT_TEXT_OPTIONS as textGeometry_DEFAULT_TEXT_OPTIONS,
+  normalizeTextOptions as textGeometry_normalizeTextOptions,
+  buildText3DGeometry as textGeometry_buildText3DGeometry,
 } from "./text-geometry.js";
 import { m as appLogger_m } from "./app-logger.js";
 import "./report-styles.js";
@@ -57,7 +57,9 @@ var value1 = [
 ];
 async function openTextDialog_2(arg1, arg2 = null) {
   let local1 = arg2 ? arg1.doc.state.definitions[arg2.componentId] : null,
-    local2 = textGeometry_d(local1?.textSpec || textGeometry_b),
+    local2 = textGeometry_normalizeTextOptions(
+      local1?.textSpec || textGeometry_DEFAULT_TEXT_OPTIONS,
+    ),
     local3 = arg2?.materialId || "aluminum-white",
     local4 = appLogger_m("div", {
       class: "help",
@@ -78,7 +80,7 @@ async function openTextDialog_2(arg1, arg2 = null) {
   let local8 = appLogger_m("select", {
     "aria-label": "免费商用字体",
   });
-  for (let local23 of textGeometry_a)
+  for (let local23 of textGeometry_TEXT_FONT_PRESETS)
     local8.append(
       appLogger_m("option", {
         value: local23.id,
@@ -259,7 +261,7 @@ async function openTextDialog_2(arg1, arg2 = null) {
         (local22.disabled = true),
         (local22.textContent = "正在生成立体轮廓…"));
       try {
-        let local26 = textGeometry_d({
+        let local26 = textGeometry_normalizeTextOptions({
             text: local7.value,
             fontId: local8.value,
             sizeMm: Number(local9.value),
@@ -270,7 +272,7 @@ async function openTextDialog_2(arg1, arg2 = null) {
             align: local14.value,
             orientation: local15.value,
           }),
-          local27 = await textGeometry_e(local26),
+          local27 = await textGeometry_buildText3DGeometry(local26),
           local28 = local16.value || "aluminum-white";
         if (arg2)
           (arg1.doc.transact("编辑 3D 文字", (arg8) => {

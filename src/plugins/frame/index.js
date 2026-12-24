@@ -4,14 +4,14 @@
 
 import { renderProjectPreview as projectPreview_renderProjectPreview } from "../../modules/project-preview.js";
 import {
-  a as productInstance_a,
-  b as productInstance_b,
-  c as productInstance_c,
-  d as productInstance_d,
-  e as productInstance_e,
-  f as productInstance_f,
-  g as productInstance_g,
-  h as productInstance_h,
+  captureProductInstanceSpec as productInstance_captureProductInstanceSpec,
+  resolveProductResizeContext as productInstance_resolveProductResizeContext,
+  mergeProductAssembly as productInstance_mergeProductAssembly,
+  BASIC_FRAME_KIND as productInstance_BASIC_FRAME_KIND,
+  BASIC_FRAME_DEFAULTS as productInstance_BASIC_FRAME_DEFAULTS,
+  pickSquareProfileDefinition as productInstance_pickSquareProfileDefinition,
+  buildBasicFrameProductState as productInstance_buildBasicFrameProductState,
+  resizeBasicFrameProduct as productInstance_resizeBasicFrameProduct,
 } from "../../modules/product-instance.js";
 import {
   a as projectContainer_a,
@@ -20,7 +20,7 @@ import {
   e as projectContainer_e,
   g as projectContainer_g,
 } from "../../modules/project-container.js";
-import { a as profilePlacementSolver_a } from "../../modules/profile-placement-solver.js";
+import { findProfilePlacementCandidates as profilePlacementSolver_findProfilePlacementCandidates } from "../../modules/profile-placement-solver.js";
 import "../../modules/profile-machining-mesh.js";
 import "../../modules/machining-accessories.js";
 import "../../modules/mesh-slicing.js";
@@ -361,7 +361,7 @@ async function fn3(
   for (let local55 of local14.entities) local55.productId = arg10;
   let local28 = local15[0];
   return (
-    productInstance_a(local14, {
+    productInstance_captureProductInstanceSpec(local14, {
       kind: value1,
       instanceId: arg10,
       origin: arg9,
@@ -369,7 +369,10 @@ async function fn3(
       anchor: local28,
     }),
     {
-      state: productInstance_c(arg11 || arg7.document.read(), local14),
+      state: productInstance_mergeProductAssembly(
+        arg11 || arg7.document.read(),
+        local14,
+      ),
       added: local14.entities,
       anchor: local28,
       instanceId: arg10,
@@ -383,7 +386,7 @@ async function fn4(arg33, arg34, arg35) {
       spec: local57,
       delta: local58,
       baseState: local59,
-    } = productInstance_b(local56, arg34, value1),
+    } = productInstance_resolveProductResizeContext(local56, arg34, value1),
     local60 = await fn3(arg33, arg35, {
       origin: local57.origin.map((arg36, arg37) => arg36 + local58[arg37]),
       instanceId: local57.instanceId,
@@ -646,7 +649,7 @@ function fn7(
         : {}),
     };
   return (
-    productInstance_a(local84, {
+    productInstance_captureProductInstanceSpec(local84, {
       kind: value2,
       instanceId: arg53,
       origin: arg52,
@@ -654,7 +657,10 @@ function fn7(
       anchor: local86,
     }),
     {
-      state: productInstance_c(arg54 || arg50.document.read(), local84),
+      state: productInstance_mergeProductAssembly(
+        arg54 || arg50.document.read(),
+        local84,
+      ),
       anchor: local86,
       instanceId: arg53,
     }
@@ -666,7 +672,7 @@ function fn8(arg62, arg63, arg64) {
       spec: local98,
       delta: local99,
       baseState: local100,
-    } = productInstance_b(local97, arg63, value2),
+    } = productInstance_resolveProductResizeContext(local97, arg63, value2),
     local101 = fn7(arg62, arg64, {
       origin: local98.origin.map((arg65, arg66) => arg65 + local99[arg66]),
       instanceId: local98.instanceId,
@@ -1183,7 +1189,9 @@ function fn24(arg126, arg127, arg128, arg129, arg130, arg131) {
       fn10(arg128.quaternion),
     ),
     local202 = fn9(arg128.position),
-    local203 = profilePlacementSolver_a(arg127).filter(
+    local203 = profilePlacementSolver_findProfilePlacementCandidates(
+      arg127,
+    ).filter(
       (arg133) =>
         Math.abs(arg133.openingWidth - local193.openingWidth) < 0.15 &&
         Math.abs(arg133.openingHeight - local193.openingHeight) < 0.15 &&
@@ -1195,7 +1203,7 @@ function fn24(arg126, arg127, arg128, arg129, arg130, arg131) {
     local204 = local193.openingHeight;
   if (local203.length === 1) {
     let local209 = new Set(arg129),
-      local210 = profilePlacementSolver_a({
+      local210 = profilePlacementSolver_findProfilePlacementCandidates({
         ...arg126,
         entities: arg126.entities.filter((arg134) => local209.has(arg134.id)),
       }).find(
@@ -1298,7 +1306,7 @@ function fn25(arg138, arg139, arg140, arg141, arg142) {
     local211.has(local215) ||
       local211.set(
         local215,
-        profilePlacementSolver_a(arg138, {
+        profilePlacementSolver_findProfilePlacementCandidates(arg138, {
           cameraPosition: local214.multiplyScalar(1000000).toArray(),
         }),
       );
@@ -1864,7 +1872,11 @@ function fn32(
     )
       try {
         for (let local334 of local322)
-          productInstance_b(local320, local334, local334.productSpec.kind);
+          productInstance_resolveProductResizeContext(
+            local320,
+            local334,
+            local334.productSpec.kind,
+          );
         return local320;
       } catch {}
     for (let local335 of local322)
@@ -2583,11 +2595,8 @@ function fn36(arg336, arg337, arg338) {
 }
 function fn37(arg382, arg383, arg384) {
   let local450 = arg382.document.read(),
-    { spec: local451, delta: local452 } = productInstance_b(
-      local450,
-      arg383,
-      value3,
-    ),
+    { spec: local451, delta: local452 } =
+      productInstance_resolveProductResizeContext(local450, arg383, value3),
     local453 = local451.translation.map(
       (arg385, arg386) => arg385 + local452[arg386],
     ),
@@ -3098,7 +3107,11 @@ function fn38(arg426, arg427, arg428) {
     )
   ) {
     ((local544 = local541.productSpec), (local545 = local541.id));
-    let local552 = productInstance_b(arg426, local541, value3);
+    let local552 = productInstance_resolveProductResizeContext(
+      arg426,
+      local541,
+      value3,
+    );
     local546 = local544.translation.map(
       (arg446, arg447) => arg446 + local552.delta[arg447],
     );
@@ -3178,7 +3191,7 @@ function fn38(arg426, arg427, arg428) {
       (arg465) => local559.get(arg465.id) || arg465,
     )),
       (local545 = local544.memberIds[0]),
-      productInstance_b(
+      productInstance_resolveProductResizeContext(
         local543,
         local543.entities.find((arg466) => arg466.id === local545),
         value3,
@@ -3218,9 +3231,12 @@ function fn39(arg467, arg468) {
       .clone()
       .addScaledVector(fn9(local568), local565)
       .toArray();
-    for (let local570 of profilePlacementSolver_a(local562, {
-      cameraPosition: local569,
-    }))
+    for (let local570 of profilePlacementSolver_findProfilePlacementCandidates(
+      local562,
+      {
+        cameraPosition: local569,
+      },
+    ))
       local566.set(
         local570.id +
           ":" +
@@ -4003,7 +4019,9 @@ function fn55(arg508) {
         if (local629 || local637.size === value8.length) return;
         local629 = true;
         let local693 = new geometryCore_Vb().snapshot(),
-          local694 = productInstance_f(arg508.catalog.items());
+          local694 = productInstance_pickSquareProfileDefinition(
+            arg508.catalog.items(),
+          );
         (await Promise.all(
           value8.map(async ([arg526]) => {
             if (!local637.has(arg526)) {
@@ -4022,11 +4040,11 @@ function fn55(arg508) {
                         },
                       )
                     : local694
-                      ? await productInstance_g(
+                      ? await productInstance_buildBasicFrameProductState(
                           arg508,
                           {
                             profile: local694.id,
-                            ...productInstance_e,
+                            ...productInstance_BASIC_FRAME_DEFAULTS,
                           },
                           {
                             baseState: local693,
@@ -4978,7 +4996,7 @@ function activate_2(arg563) {
   let fn105 = (arg564) =>
       arg564.kind === value1
         ? fn58(arg564)
-        : arg564.kind === productInstance_d
+        : arg564.kind === productInstance_BASIC_FRAME_KIND
           ? fn59(fn61(arg563), arg564)
           : arg564.kind === value2
             ? fn60(arg564)
@@ -4997,8 +5015,12 @@ function activate_2(arg563) {
         (await fn4(arg563, arg565, arg566),
           arg563.ui.message("已更新双抽屉海洋板桌尺寸与真实构件清单。"));
       else {
-        if (local778.kind === productInstance_d)
-          (await productInstance_h(arg563, arg565, arg566),
+        if (local778.kind === productInstance_BASIC_FRAME_KIND)
+          (await productInstance_resizeBasicFrameProduct(
+            arg563,
+            arg565,
+            arg566,
+          ),
             arg563.ui.message("已更新方形框架的 12 根独立型材。"));
         else {
           if (local778.kind === value2)
@@ -5193,7 +5215,7 @@ function activate_2(arg563) {
                   : await arg563.ui.form({
                       title: "方形框架 — 外包尺寸（mm）",
                       fields: fn59(local800, {
-                        ...productInstance_e,
+                        ...productInstance_BASIC_FRAME_DEFAULTS,
                         ...local802,
                         profile: local800.some(
                           (arg582) => arg582.id === local802?.profile,
@@ -5215,9 +5237,13 @@ function activate_2(arg563) {
                   baseState: local798,
                   verifiedPreset: local799 === "cabinet-verified",
                 })
-              : await productInstance_g(arg563, local803, {
-                  baseState: local798,
-                });
+              : await productInstance_buildBasicFrameProductState(
+                  arg563,
+                  local803,
+                  {
+                    baseState: local798,
+                  },
+                );
         if (JSON.stringify(arg563.document.read()) !== JSON.stringify(local798))
           throw Error("工程已变化，请重新生成成品");
         (arg563.document.transact(

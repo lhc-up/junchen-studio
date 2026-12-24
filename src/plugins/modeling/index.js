@@ -36,9 +36,9 @@ import {
   buildOpenShellFaces as polygonExtrusion_buildOpenShellFaces,
 } from "../../modules/polygon-extrusion.js";
 import {
-  a as contourGeometry_a,
-  c as contourGeometry_c,
-  d as contourGeometry_d,
+  createContourFromPoints as contourGeometry_createContourFromPoints,
+  pushPullContourFace as contourGeometry_pushPullContourFace,
+  pushBoardSideEdge as contourGeometry_pushBoardSideEdge,
 } from "../../modules/contour-geometry.js";
 import "../../modules/clone-utils.js";
 import { e as dimensionGeometry_e } from "../../modules/dimension-geometry.js";
@@ -164,7 +164,7 @@ function fn1(arg1, arg2) {
     local7 = local6.flatMap((arg16) => arg16.points.slice(0, -1));
   try {
     let local13 = geometryCore_Wb("face", {
-      ...contourGeometry_a(local7),
+      ...contourGeometry_createContourFromPoints(local7),
       name: "闭合边界面",
       groupId: local1.groupId,
     });
@@ -334,7 +334,10 @@ function fn6(arg30, { mode: arg31 = "arc.center" } = {}) {
     }
     if (arg31 === "arc.sector")
       return geometryCore_Wb("face", {
-        ...contourGeometry_a([fn52(local17[0]), ...local26.points.map(fn52)]),
+        ...contourGeometry_createContourFromPoints([
+          fn52(local17[0]),
+          ...local26.points.map(fn52),
+        ]),
         name: "扇形面",
         groupId: arg30.editingGroup,
       });
@@ -451,7 +454,7 @@ function fn7(arg41, { mode: arg42 = "polygon" } = {}) {
       local44 = materialCatalog_j(local45, local46, local49);
     }
     return geometryCore_Wb("face", {
-      ...contourGeometry_a(
+      ...contourGeometry_createContourFromPoints(
         local44.map((arg49) =>
           fn2([...arg49, 0])
             .applyQuaternion(local36.q)
@@ -540,7 +543,7 @@ function fn8(arg51) {
   function fn58(arg56) {
     return arg56
       ? geometryCore_Wb("face", {
-          ...contourGeometry_a(local51),
+          ...contourGeometry_createContourFromPoints(local51),
           name: "手绘轮廓面",
           groupId: arg51.editingGroup,
         })
@@ -2809,7 +2812,7 @@ function fn30(arg226, arg227, arg228 = null) {
 function fn31(arg230, arg231, arg232) {
   return geometryCore_Wb("face", {
     name: arg231,
-    ...contourGeometry_a(arg230),
+    ...contourGeometry_createContourFromPoints(arg230),
     groupId: arg232.editingGroup,
   });
 }
@@ -3581,7 +3584,7 @@ function fn35(arg272) {
                   }
                 : local522;
             ((local476 = structuredClone(local523)),
-              contourGeometry_c(local476, 0));
+              contourGeometry_pushPullContourFace(local476, 0));
             let local524 = new THREE_8.Quaternion(...local476.quaternion),
               local525 = arg284.point
                 .clone()
@@ -3716,8 +3719,16 @@ function fn35(arg272) {
           try {
             if (
               ((local478 = local482
-                ? contourGeometry_d(local476, local482.index, fn90(local527))
-                : contourGeometry_c(local476, local527, local479)),
+                ? contourGeometry_pushBoardSideEdge(
+                    local476,
+                    local482.index,
+                    fn90(local527),
+                  )
+                : contourGeometry_pushPullContourFace(
+                    local476,
+                    local527,
+                    local479,
+                  )),
               arg272.viewport.previewEntities([local478], arg272.doc.state),
               local482)
             )
@@ -3778,8 +3789,12 @@ function fn35(arg272) {
       local546 = local481
         ? null
         : local482
-          ? contourGeometry_d(local476, local482.index, local545)
-          : contourGeometry_c(local476, arg296, local479),
+          ? contourGeometry_pushBoardSideEdge(
+              local476,
+              local482.index,
+              local545,
+            )
+          : contourGeometry_pushPullContourFace(local476, arg296, local479),
       local547 = arg272.doc.state.entities.find(
         (arg297) => arg297.id === local476.id,
       );
@@ -3846,7 +3861,11 @@ function fn35(arg272) {
                   );
               if (!local555) throw Error("板面设计已更改");
               let local556 = materialCatalog_u(local555),
-                local557 = contourGeometry_c(local556, arg296, local479),
+                local557 = contourGeometry_pushPullContourFace(
+                  local556,
+                  arg296,
+                  local479,
+                ),
                 local558 = profilePlacement_k({
                   ...local555.boardSurface,
                   autoFasteners: geometryCore_vb(

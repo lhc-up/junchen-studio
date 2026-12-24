@@ -13,8 +13,8 @@ import {
   qa as geometryCore_qa,
 } from "./geometry-core.js";
 import * as THREE from "three";
-var fn1 = (arg1) => new THREE.Vector3(...arg1),
-  fn2 = (arg2, arg3) =>
+var toVector3 = (arg1) => new THREE.Vector3(...arg1),
+  isActiveMachiningPlanConnection = (arg2, arg3) =>
     arg3.purpose === "machining-plan" &&
     arg2.entities.some(
       (arg4) => arg4.id === arg3.srcEntityId && !arg4.hidden,
@@ -23,10 +23,10 @@ var fn1 = (arg1) => new THREE.Vector3(...arg1),
       (arg5) => arg5.id === arg3.dstEntityId && !arg5.hidden,
     ) &&
     !arg3.connectorEntityIds?.length;
-function export_a(arg6) {
+function listSpecifiedHardwareRequirements(doc) {
   let local1 = new Map();
-  for (let local2 of arg6.connections || [])
-    if (fn2(arg6, local2))
+  for (let local2 of doc.connections || [])
+    if (isActiveMachiningPlanConnection(doc, local2))
       for (let local3 of local2.specifiedHardware || []) {
         if (
           !["screw", "clip"].includes(local3.role) ||
@@ -54,13 +54,13 @@ function export_a(arg6) {
       }
   return [...local1.values()];
 }
-async function export_b(arg7, arg8, arg9) {
-  let local5 = arg7.connections.slice(),
+async function normalizeOpposedStudSpecifications(doc_2, context, catalog) {
+  let local5 = doc_2.connections.slice(),
     local6 = new Map(local5.map((arg10, arg11) => [arg10.id, arg11])),
     local7 = {
-      ...arg7,
+      ...doc_2,
       connections: local5,
-      entities: arg7.entities.map((arg12) =>
+      entities: doc_2.entities.map((arg12) =>
         arg12.hidden
           ? {
               ...arg12,
@@ -70,7 +70,7 @@ async function export_b(arg7, arg8, arg9) {
       ),
     },
     local8 = 0;
-  for (let local9 of arg7.assemblyNodes) {
+  for (let local9 of doc_2.assemblyNodes) {
     if (local9.kind !== "opposed-stud") continue;
     let local10 = local6.get(local9.primaryConnectionId),
       local11 = local5[local10],
@@ -81,7 +81,7 @@ async function export_b(arg7, arg8, arg9) {
       local12.lengthMm !== 50 ||
       local12.sku ||
       local12.catalogId ||
-      geometryCore_eb(local7, local11, arg8).state !== "valid"
+      geometryCore_eb(local7, local11, context).state !== "valid"
     )
       continue;
     local5[local10] = {
@@ -93,16 +93,16 @@ async function export_b(arg7, arg8, arg9) {
         },
       ],
     };
-    let local13 = await export_c(local7, arg8, arg9);
+    let local13 = await planMachiningAccessories(local7, context, catalog);
     local13.instances.some(
       (arg13) => arg13.id === "planned:" + local9.id + ":stud",
-    ) && hardwareGeometry_j(local7, local9, arg8, local13).state === "valid"
+    ) && hardwareGeometry_j(local7, local9, context, local13).state === "valid"
       ? local8++
       : (local5[local10] = local11);
   }
-  return (local8 && (arg7.connections = local5), local8);
+  return (local8 && (doc_2.connections = local5), local8);
 }
-function fn3(arg14, arg15, arg16) {
+function findFastenerCatalogId(arg14, arg15, arg16) {
   let fn4 = (arg17, arg18) =>
     arg18?.standard?.replace(/\s+/g, " ").trim() === arg14.standard &&
     arg18.size_code === arg14.thread &&
@@ -129,7 +129,7 @@ function fn3(arg14, arg15, arg16) {
     )?.id || null
   );
 }
-async function export_c(arg24, arg25, arg26) {
+async function planMachiningAccessories(arg24, arg25, arg26) {
   let local15 = [],
     local16 = {},
     local17 = [],
@@ -158,13 +158,13 @@ async function export_c(arg24, arg25, arg26) {
           let local51 = local18.get(arg32.srcEntityId),
             local52 = new THREE.Quaternion(...local51.quaternion),
             local53 = arg32.srcAnchor.localPoint;
-          return fn1([
+          return toVector3([
             local53[0],
             local53[1],
             (arg32.srcAnchor.end ? local51.length : 0) + local53[2],
           ])
             .applyQuaternion(local52)
-            .add(fn1(local51.position));
+            .add(toVector3(local51.position));
         }),
         local45 = local19.specifiedHardware[0],
         local46 = local45.lengthMm,
@@ -242,14 +242,14 @@ async function export_c(arg24, arg25, arg26) {
     }
     let local25 = new THREE.Quaternion(...local20.quaternion),
       local26 = new THREE.Quaternion(...local21.quaternion),
-      local27 = fn1([
+      local27 = toVector3([
         local19.srcAnchor.localPoint[0],
         local19.srcAnchor.localPoint[1],
         (local19.srcAnchor.end ? local20.length : 0) +
           local19.srcAnchor.localPoint[2],
       ])
         .applyQuaternion(local25)
-        .add(fn1(local20.position)),
+        .add(toVector3(local20.position)),
       local28 = new THREE.Vector3(
         0,
         0,
@@ -260,7 +260,7 @@ async function export_c(arg24, arg25, arg26) {
         local28,
       ),
       local30,
-      local31 = fn3(local24, arg25, arg26);
+      local31 = findFastenerCatalogId(local24, arg25, arg26);
     if (local31)
       try {
         let local54 = await arg26.load(local31);
@@ -285,19 +285,19 @@ async function export_c(arg24, arg25, arg26) {
       (local16[local30.id] = local30));
     let local32 =
         local19.kind === "counterbore-tap"
-          ? fn1(local23.localOrigin)
+          ? toVector3(local23.localOrigin)
               .addScaledVector(
-                fn1(local23.localAxis),
+                toVector3(local23.localAxis),
                 local23.parameters?.secondDepth || 0,
               )
               .applyQuaternion(local26)
-              .add(fn1(local21.position))
+              .add(toVector3(local21.position))
           : local27,
       local33 =
         local19.kind === "counterbore-tap"
           ? new THREE.Quaternion().setFromUnitVectors(
               new THREE.Vector3(0, 0, 1),
-              fn1(local23.localAxis).applyQuaternion(local26),
+              toVector3(local23.localAxis).applyQuaternion(local26),
             )
           : local29;
     if (
@@ -355,4 +355,8 @@ async function export_c(arg24, arg25, arg26) {
     issues: local17,
   };
 }
-export { export_a as a, export_b as b, export_c as c };
+export {
+  listSpecifiedHardwareRequirements,
+  normalizeOpposedStudSpecifications,
+  planMachiningAccessories,
+};

@@ -2,7 +2,7 @@
 // 职责：带孔多边形挤出表面与边线生成
 // 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
 
-import { a as contourGeometry_a } from "./contour-geometry.js";
+import { createContourFromPoints as contourGeometry_createContourFromPoints } from "./contour-geometry.js";
 import { Wb as geometryCore_Wb } from "./geometry-core.js";
 import { a as materialCatalog_a } from "./material-catalog.js";
 import { buildEntityTransformMatrix as modelTransforms_buildEntityTransformMatrix } from "./model-transforms.js";
@@ -153,11 +153,11 @@ function buildOpenShellFaces(shape, parentMatrix) {
           new THREE.Vector3(...arg25).applyMatrix4(local34),
         ),
         local39 = arg24.clone().applyNormalMatrix(local35),
-        local40 = contourGeometry_a(local38);
+        local40 = contourGeometry_createContourFromPoints(local38);
       new THREE.Vector3(0, 0, 1)
         .applyQuaternion(new THREE.Quaternion(...local40.quaternion))
         .dot(local39) < 0 && local38.reverse();
-      let local41 = contourGeometry_a(local38),
+      let local41 = contourGeometry_createContourFromPoints(local38),
         local42 = geometryCore_Wb("face", {
           ...local41,
           name: "开放壳 / " + shape.name,

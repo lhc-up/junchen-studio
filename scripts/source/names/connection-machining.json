@@ -1,0 +1,17 @@
+{
+  "exports": {
+    "a": "getConnectionMachiningRecords",
+    "b": "exportConnectionMachiningDrawings",
+    "c": "openConnectionMachiningDrawingPreview"
+  },
+  "bindings": {
+    "fn1": "normalizeConnectionMachiningRecords",
+    "arg1": "state",
+    "arg2": "options",
+    "arg3": "records",
+    "fn2": "collectConnectionMachiningRecords",
+    "arg4": "context",
+    "arg5": "recordIds",
+    "arg6": "ownerIds"
+  }
+}

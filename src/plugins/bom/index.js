@@ -33,8 +33,8 @@ import {
 import { b as profileCatalog_b } from "../../modules/profile-catalog.js";
 import { b as dimensionAnchors_b } from "../../modules/dimension-anchors.js";
 import {
-  a as machiningAccessories_a,
-  c as machiningAccessories_c,
+  listSpecifiedHardwareRequirements as machiningAccessories_listSpecifiedHardwareRequirements,
+  planMachiningAccessories as machiningAccessories_planMachiningAccessories,
 } from "../../modules/machining-accessories.js";
 import { b as meshSlicing_b } from "../../modules/mesh-slicing.js";
 import { l as hardwareGeometry_l } from "../../modules/hardware-geometry.js";
@@ -2524,7 +2524,7 @@ var Class1 = class {
           this.scene.remove(local317),
           this.add(local316, this.state));
       }
-    let local314 = await machiningAccessories_c(
+    let local314 = await machiningAccessories_planMachiningAccessories(
       this.state,
       this.app.connectionRecipes,
       this.app.catalog || {
@@ -5857,27 +5857,29 @@ function rows_2(arg511) {
   }
   return [
     ...local841.values(),
-    ...machiningAccessories_a(arg511).map((arg526) => ({
-      name:
-        arg526.role === "clip"
-          ? "连接加工配套 · 弹性扣件 " + arg526.sku
-          : "连接加工配套 · " +
-            (arg526.standard === "无头全牙紧定螺丝"
-              ? "全牙螺杆"
-              : arg526.standard === "DIN 912"
-                ? "杯头螺丝 DIN 912"
-                : arg526.standard === "ISO 7380-1"
-                  ? "半圆头螺丝 ISO 7380-1"
-                  : "螺丝 " + arg526.standard) +
-            " " +
-            arg526.thread +
-            "×" +
-            arg526.lengthMm,
-      sku: arg526.sku,
-      length: arg526.role === "screw" ? arg526.lengthMm : "",
-      size: "",
-      quantity: arg526.quantity,
-    })),
+    ...machiningAccessories_listSpecifiedHardwareRequirements(arg511).map(
+      (arg526) => ({
+        name:
+          arg526.role === "clip"
+            ? "连接加工配套 · 弹性扣件 " + arg526.sku
+            : "连接加工配套 · " +
+              (arg526.standard === "无头全牙紧定螺丝"
+                ? "全牙螺杆"
+                : arg526.standard === "DIN 912"
+                  ? "杯头螺丝 DIN 912"
+                  : arg526.standard === "ISO 7380-1"
+                    ? "半圆头螺丝 ISO 7380-1"
+                    : "螺丝 " + arg526.standard) +
+              " " +
+              arg526.thread +
+              "×" +
+              arg526.lengthMm,
+        sku: arg526.sku,
+        length: arg526.role === "screw" ? arg526.lengthMm : "",
+        size: "",
+        quantity: arg526.quantity,
+      }),
+    ),
   ];
 }
 function selectedProductionBoard_2(arg527, arg528) {

@@ -2,7 +2,7 @@
 // 职责：抽屉建模对话核心：放置工具、面板/支撑数量、重绑定
 // 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
 
-import { a as profilePlacementSolver_a } from "./profile-placement-solver.js";
+import { findProfilePlacementCandidates as profilePlacementSolver_findProfilePlacementCandidates } from "./profile-placement-solver.js";
 import {
   readProjectMemo as projectIdentity_readProjectMemo,
   writeProjectMemo as projectIdentity_writeProjectMemo,
@@ -1092,10 +1092,13 @@ function fn16(arg75) {
         ((local197 = arg75.doc.state),
           (local201 = performance.now()),
           (local202 = false),
-          (local194 = profilePlacementSolver_a(local197, {
-            cameraPosition: local190.camera.position.toArray(),
-            minHeight: 50,
-          }).filter((arg80) => !fn25(arg80))));
+          (local194 = profilePlacementSolver_findProfilePlacementCandidates(
+            local197,
+            {
+              cameraPosition: local190.camera.position.toArray(),
+              minHeight: 50,
+            },
+          ).filter((arg80) => !fn25(arg80))));
         let local213 = local194
             .filter((arg81) => Math.abs(arg81.axes.n[1]) > 0.5)
             .map((arg82) => arg82.center[1]),

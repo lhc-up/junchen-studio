@@ -3,18 +3,18 @@
 // 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
 
 import {
-  d as productInstance_d,
-  e as productInstance_e,
-  f as productInstance_f,
-  g as productInstance_g,
-  h as productInstance_h,
+  BASIC_FRAME_KIND as productInstance_BASIC_FRAME_KIND,
+  BASIC_FRAME_DEFAULTS as productInstance_BASIC_FRAME_DEFAULTS,
+  pickSquareProfileDefinition as productInstance_pickSquareProfileDefinition,
+  buildBasicFrameProductState as productInstance_buildBasicFrameProductState,
+  resizeBasicFrameProduct as productInstance_resizeBasicFrameProduct,
 } from "./product-instance.js";
 import "./clone-utils.js";
 import "./internal-export-helper.js";
 export {
-  productInstance_e as BASIC_FRAME_DEFAULTS,
-  productInstance_d as BASIC_KIND,
-  productInstance_f as basicFrameExampleProfile,
-  productInstance_g as buildBasicFrame,
-  productInstance_h as resizeBasicFrame,
+  productInstance_BASIC_FRAME_DEFAULTS as BASIC_FRAME_DEFAULTS,
+  productInstance_BASIC_FRAME_KIND as BASIC_KIND,
+  productInstance_pickSquareProfileDefinition as basicFrameExampleProfile,
+  productInstance_buildBasicFrameProductState as buildBasicFrame,
+  productInstance_resizeBasicFrameProduct as resizeBasicFrame,
 };

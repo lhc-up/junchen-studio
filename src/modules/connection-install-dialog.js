@@ -3,8 +3,8 @@
 // 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
 
 import {
-  b as connectionMachining_b,
-  c as connectionMachining_c,
+  exportConnectionMachiningDrawings as connectionMachining_exportConnectionMachiningDrawings,
+  openConnectionMachiningDrawingPreview as connectionMachining_openConnectionMachiningDrawingPreview,
 } from "./connection-machining.js";
 import "./machining-plan.js";
 import "./profile-catalog.js";
@@ -407,7 +407,9 @@ async function openConnectionInstallDialog_2(
             text: "导出加工图 SVG",
             onclick: async () => {
               try {
-                await connectionMachining_b(arg17);
+                await connectionMachining_exportConnectionMachiningDrawings(
+                  arg17,
+                );
               } catch (local39) {
                 local17.textContent = "加工图导出失败：" + local39.message;
               }
@@ -1490,7 +1492,10 @@ async function openConnectionMachiningDialog_2(
       if (!local98) {
         if (local100) {
           try {
-            await connectionMachining_c(arg52, local100);
+            await connectionMachining_openConnectionMachiningDrawingPreview(
+              arg52,
+              local100,
+            );
           } catch (local116) {
             local92.textContent = "图纸预览失败：" + local116.message;
           }

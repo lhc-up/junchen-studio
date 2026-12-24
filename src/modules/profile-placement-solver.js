@@ -8,28 +8,32 @@ import {
   P as geometryCore_P,
 } from "./geometry-core.js";
 import * as THREE from "three";
-var value1 = new THREE.Vector3(0, 0, 1),
-  fn1 = (arg1) => new THREE.Vector3(...arg1),
-  fn2 = (arg2) => Math.round(arg2 * 100000) / 100000,
-  fn3 = (arg3, arg4) => {
+var WORLD_UP = new THREE.Vector3(0, 0, 1),
+  toVector3 = (arg1) => new THREE.Vector3(...arg1),
+  roundCoordinate = (arg2) => Math.round(arg2 * 100000) / 100000,
+  projectExtent = (arg3, arg4) => {
     let local1 = arg3.map((arg5) => arg5.dot(arg4));
     return [Math.min(...local1), Math.max(...local1)];
   },
-  fn4 = (arg6, arg7) => Math.min(arg6[1], arg7[1]) - Math.max(arg6[0], arg7[0]);
-function export_a(
-  arg8,
-  { cameraPosition: arg9 = null, minHeight: arg10 = 200 } = {},
+  overlapLength = (arg6, arg7) =>
+    Math.min(arg6[1], arg7[1]) - Math.max(arg6[0], arg7[0]);
+function findProfilePlacementCandidates(
+  doc,
+  {
+    cameraPosition: cameraPosition_2 = null,
+    minHeight: minHeight_2 = 200,
+  } = {},
 ) {
-  let local2 = arg8.entities
+  let local2 = doc.entities
       .filter(
         (arg11) =>
           arg11.type === "component" &&
           !arg11.hidden &&
-          arg8.definitions[arg11.componentId]?.kind === "profile" &&
+          doc.definitions[arg11.componentId]?.kind === "profile" &&
           Number.isFinite(arg11.length),
       )
       .map((arg12) => {
-        let local10 = arg8.definitions[arg12.componentId],
+        let local10 = doc.definitions[arg12.componentId],
           local11 = geometryCore_O(arg12, local10);
         return {
           entity: arg12,
@@ -42,8 +46,8 @@ function export_a(
       }),
     local3 = new Map(local2.map((arg13) => [arg13.entity.id, arg13])),
     local4 = new Map(),
-    local5 = geometryCore_Eb(arg8, {
-      cameraPosition: arg9,
+    local5 = geometryCore_Eb(doc, {
+      cameraPosition: cameraPosition_2,
     }),
     local6 = new Set(
       local5.map(
@@ -53,21 +57,25 @@ function export_a(
           arg14.axes.n.map((arg15) => Math.round(arg15)).join(","),
       ),
     ),
-    local7 = local2.filter((arg16) => Math.abs(arg16.axis.dot(value1)) > 0.999),
-    local8 = local2.filter((arg17) => Math.abs(arg17.axis.dot(value1)) < 0.001);
+    local7 = local2.filter(
+      (arg16) => Math.abs(arg16.axis.dot(WORLD_UP)) > 0.999,
+    ),
+    local8 = local2.filter(
+      (arg17) => Math.abs(arg17.axis.dot(WORLD_UP)) < 0.001,
+    );
   for (let local12 of local8)
-    for (let local13 of arg9 ? [1, -1] : [1]) {
+    for (let local13 of cameraPosition_2 ? [1, -1] : [1]) {
       let local14 = local12.axis
           .clone()
           .setZ(0)
           .normalize()
           .multiplyScalar(local13),
-        local15 = local14.clone().cross(value1).normalize(),
+        local15 = local14.clone().cross(WORLD_UP).normalize(),
         fn5 = (arg18) => ({
           member: arg18,
-          u: fn3(arg18.corners, local14),
-          v: fn3(arg18.corners, value1),
-          n: fn3(arg18.corners, local15),
+          u: projectExtent(arg18.corners, local14),
+          v: projectExtent(arg18.corners, WORLD_UP),
+          n: projectExtent(arg18.corners, local15),
         }),
         local16 = fn5(local12);
       for (let local17 of local8) {
@@ -77,8 +85,8 @@ function export_a(
         if (
           Math.abs(local16.u[0] - local18.u[0]) > 0.5 ||
           Math.abs(local16.u[1] - local18.u[1]) > 0.5 ||
-          fn4(local16.n, local18.n) < 0.1 ||
-          local18.v[0] - local16.v[1] < arg10 - 0.5 ||
+          overlapLength(local16.n, local18.n) < 0.1 ||
+          local18.v[0] - local16.v[1] < minHeight_2 - 0.5 ||
           local18.v[0] - local16.v[1] > 3000
         )
           continue;
@@ -86,8 +94,8 @@ function export_a(
             .map(fn5)
             .filter(
               (arg19) =>
-                fn4(arg19.n, local16.n) > 0.1 &&
-                fn4(arg19.n, local18.n) > 0.1 &&
+                overlapLength(arg19.n, local16.n) > 0.1 &&
+                overlapLength(arg19.n, local18.n) > 0.1 &&
                 arg19.v[0] <= local16.v[1] + 0.5 &&
                 arg19.v[1] >= local18.v[0] - 0.5,
             ),
@@ -122,26 +130,26 @@ function export_a(
       }
     }
   for (let local24 of local8)
-    for (let local25 of arg9 ? [1, -1] : [1]) {
+    for (let local25 of cameraPosition_2 ? [1, -1] : [1]) {
       let local26 = local24.axis
           .clone()
           .setZ(0)
           .normalize()
           .multiplyScalar(local25),
-        local27 = local26.clone().cross(value1).normalize(),
+        local27 = local26.clone().cross(WORLD_UP).normalize(),
         fn6 = (arg23) => ({
           member: arg23,
-          u: fn3(arg23.corners, local26),
-          v: fn3(arg23.corners, value1),
-          n: fn3(arg23.corners, local27),
+          u: projectExtent(arg23.corners, local26),
+          v: projectExtent(arg23.corners, WORLD_UP),
+          n: projectExtent(arg23.corners, local27),
         }),
         local28 = fn6(local24),
         local29 = local7
           .map(fn6)
           .filter(
             (arg24) =>
-              fn4(arg24.n, local28.n) > 0.1 &&
-              arg24.v[0] < local28.v[0] - (arg10 - 0.5) &&
+              overlapLength(arg24.n, local28.n) > 0.1 &&
+              arg24.v[0] < local28.v[0] - (minHeight_2 - 0.5) &&
               arg24.v[1] >= local28.v[0] - 0.5,
           ),
         local30 = local29.filter(
@@ -183,10 +191,10 @@ function export_a(
         }
     }
   for (let local36 of local5) {
-    let local37 = fn1(local36.axes.n);
-    if (Math.abs(local37.dot(value1)) > 0.001) continue;
-    let local38 = value1.clone().cross(local37).normalize(),
-      local39 = value1,
+    let local37 = toVector3(local36.axes.n);
+    if (Math.abs(local37.dot(WORLD_UP)) > 0.001) continue;
+    let local38 = WORLD_UP.clone().cross(local37).normalize(),
+      local39 = WORLD_UP,
       local40 = local36.profileIds.map((arg28) =>
         arg28 ? local3.get(arg28) : null,
       ),
@@ -202,9 +210,9 @@ function export_a(
     if (local42.length !== 2 || local43.length !== (local41 ? 1 : 2)) continue;
     let fn7 = (arg33) => ({
         member: arg33,
-        u: fn3(arg33.corners, local38),
-        v: fn3(arg33.corners, local39),
-        n: fn3(arg33.corners, local37),
+        u: projectExtent(arg33.corners, local38),
+        v: projectExtent(arg33.corners, local39),
+        n: projectExtent(arg33.corners, local37),
       }),
       local44 = local42
         .map(fn7)
@@ -229,7 +237,7 @@ function export_a(
       ];
     if (
       local51[1] - local51[0] < 150 ||
-      local51[3] - local51[2] < arg10 - 0.5 ||
+      local51[3] - local51[2] < minHeight_2 - 0.5 ||
       local51[1] - local51[0] > 12000 ||
       local51[3] - local51[2] > 3000
     )
@@ -240,16 +248,24 @@ function export_a(
     if (Math.min(...local54.map((arg39) => arg39.n[1])) - local55 < 0.1)
       continue;
     let local56 = Math.max(...local54.map((arg40) => arg40.n[1]));
-    if (arg9 && fn1(arg9).dot(local37) - local56 < -0.1) continue;
+    if (
+      cameraPosition_2 &&
+      toVector3(cameraPosition_2).dot(local37) - local56 < -0.1
+    )
+      continue;
     let local57 = local2
       .filter((arg41) => !local54.some((arg42) => arg42.member === arg41))
       .map(fn7)
       .filter(
         (arg43) =>
-          fn4(arg43.u, [local51[0], local51[1]]) > 0.1 &&
-          fn4(arg43.v, [local51[2], local51[3]]) > 0.1,
+          overlapLength(arg43.u, [local51[0], local51[1]]) > 0.1 &&
+          overlapLength(arg43.v, [local51[2], local51[3]]) > 0.1,
       );
-    if (local57.some((arg44) => fn4(arg44.n, [local56 - 6, local56]) > 0.1))
+    if (
+      local57.some(
+        (arg44) => overlapLength(arg44.n, [local56 - 6, local56]) > 0.1,
+      )
+    )
       continue;
     let local58 = {
         u: local38.toArray(),
@@ -299,24 +315,24 @@ function export_a(
           n: arg48.n,
         })),
         axes: local58,
-        outer: local52.map(fn2),
-        inner: local51.map(fn2),
-        plane: fn2(local56),
-        position: local59.toArray().map(fn2),
+        outer: local52.map(roundCoordinate),
+        inner: local51.map(roundCoordinate),
+        plane: roundCoordinate(local56),
+        position: local59.toArray().map(roundCoordinate),
         center: local59
           .clone()
           .addScaledVector(local38, (local51[1] - local51[0]) / 2)
           .addScaledVector(local39, (local51[3] - local51[2]) / 2)
           .toArray()
-          .map(fn2),
+          .map(roundCoordinate),
         quaternion: local60.toArray(),
-        openingWidth: fn2(local51[1] - local51[0]),
-        openingHeight: fn2(local51[3] - local51[2]),
+        openingWidth: roundCoordinate(local51[1] - local51[0]),
+        openingHeight: roundCoordinate(local51[3] - local51[2]),
         borderWidths: {
-          left: fn2(local46.u[1] - local46.u[0]),
-          right: fn2(local47.u[1] - local47.u[0]),
-          top: fn2(local49.v[1] - local49.v[0]),
-          bottom: local41 ? 0 : fn2(local48.v[1] - local48.v[0]),
+          left: roundCoordinate(local46.u[1] - local46.u[0]),
+          right: roundCoordinate(local47.u[1] - local47.u[0]),
+          top: roundCoordinate(local49.v[1] - local49.v[0]),
+          bottom: local41 ? 0 : roundCoordinate(local48.v[1] - local48.v[0]),
         },
         sharedSides: {
           left: false,
@@ -325,12 +341,14 @@ function export_a(
           bottom: false,
         },
       },
-      local62 = [...local61.inner, ...local61.axes.n].map(fn2).join("|"),
+      local62 = [...local61.inner, ...local61.axes.n]
+        .map(roundCoordinate)
+        .join("|"),
       local63 = local4.get(local62);
     (!local63 ||
-      !arg9 ||
-      fn1(arg9).dot(local37) - local61.plane <
-        fn1(arg9).dot(local37) - local63.plane) &&
+      !cameraPosition_2 ||
+      toVector3(cameraPosition_2).dot(local37) - local61.plane <
+        toVector3(cameraPosition_2).dot(local37) - local63.plane) &&
       local4.set(local62, local61);
   }
   let local9 = [...local4.values()];
@@ -354,10 +372,10 @@ function export_a(
             (local68.sharedSides[local70] = true);
       }
   return local9.sort((arg51, arg52) =>
-    arg9
-      ? fn1(arg51.position).distanceTo(fn1(arg9)) -
-        fn1(arg52.position).distanceTo(fn1(arg9))
+    cameraPosition_2
+      ? toVector3(arg51.position).distanceTo(toVector3(cameraPosition_2)) -
+        toVector3(arg52.position).distanceTo(toVector3(cameraPosition_2))
       : arg51.id.localeCompare(arg52.id),
   );
 }
-export { export_a as a };
+export { findProfilePlacementCandidates };

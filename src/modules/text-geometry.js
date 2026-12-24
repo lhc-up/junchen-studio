@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { Font as three_Font } from "three/addons/loaders/FontLoader.js";
 import { TextGeometry as three_TextGeometry } from "three/addons/geometries/TextGeometry.js";
 import three_default from "three/addons/libs/opentype.module.js";
-var export_a = Object.freeze([
+var TEXT_FONT_PRESETS = Object.freeze([
     {
       id: "noto-sans-sc",
       name: "思源黑体",
@@ -43,7 +43,7 @@ var export_a = Object.freeze([
       tag: "书法手写 · 中式招牌",
     },
   ]),
-  export_b = Object.freeze({
+  DEFAULT_TEXT_OPTIONS = Object.freeze({
     version: 1,
     text: "峻晨木业",
     fontId: "noto-sans-sc",
@@ -55,16 +55,19 @@ var export_a = Object.freeze([
     align: "center",
     orientation: "standing",
   }),
-  value1 = new Map(),
-  value2 = new Map();
-function export_c(arg1) {
-  return export_a.find((arg2) => arg2.id === arg1) || export_a[0];
+  fontCache = new Map(),
+  glyphCache = new Map();
+function resolveTextFontPreset(fontId_2) {
+  return (
+    TEXT_FONT_PRESETS.find((arg2) => arg2.id === fontId_2) ||
+    TEXT_FONT_PRESETS[0]
+  );
 }
-async function fn1(arg3) {
-  let local1 = "assets/fonts/" + arg3;
+async function loadFontBuffer(fontFile) {
+  let local1 = "assets/fonts/" + fontFile;
   if (typeof window < "u" && typeof fetch == "function") {
     let local4 = await fetch("/" + local1);
-    if (!local4.ok) throw Error("字体文件加载失败：" + arg3);
+    if (!local4.ok) throw Error("字体文件加载失败：" + fontFile);
     return await local4.arrayBuffer();
   }
   let { readFile: local2 } = await import("node:fs/promises"),
@@ -74,26 +77,26 @@ async function fn1(arg3) {
     local3.byteOffset + local3.byteLength,
   );
 }
-async function fn2(arg4) {
-  let local5 = export_c(arg4);
-  if (value1.has(local5.id)) return value1.get(local5.id);
+async function loadFont(fontId_3) {
+  let local5 = resolveTextFontPreset(fontId_3);
+  if (fontCache.has(local5.id)) return fontCache.get(local5.id);
   let local6 = (async () => {
-    let local7 = await fn1(local5.file);
+    let local7 = await loadFontBuffer(local5.file);
     return three_default.parse(local7);
   })().catch((arg5) => {
-    throw (value1.delete(local5.id), arg5);
+    throw (fontCache.delete(local5.id), arg5);
   });
-  return (value1.set(local5.id, local6), local6);
+  return (fontCache.set(local5.id, local6), local6);
 }
-function fn3(arg6, arg7) {
+function encodeGlyphPath(glyph, scale) {
   let local8 = Math.round,
     local9 = {
-      ha: local8((arg6.advanceWidth || 0) * arg7),
-      x_min: local8((arg6.xMin || 0) * arg7),
-      x_max: local8((arg6.xMax || 0) * arg7),
+      ha: local8((glyph.advanceWidth || 0) * scale),
+      x_min: local8((glyph.xMin || 0) * scale),
+      x_max: local8((glyph.xMax || 0) * scale),
       o: "",
     },
-    local10 = arg6.path?.commands || [];
+    local10 = glyph.path?.commands || [];
   for (let local11 of local10) {
     let local12 = local11.type.toLowerCase();
     (local12 === "c" && (local12 = "b"),
@@ -101,78 +104,88 @@ function fn3(arg6, arg7) {
       local11.x !== void 0 &&
         local11.y !== void 0 &&
         (local9.o +=
-          local8(local11.x * arg7) + " " + local8(local11.y * arg7) + " "),
+          local8(local11.x * scale) + " " + local8(local11.y * scale) + " "),
       local11.x1 !== void 0 &&
         local11.y1 !== void 0 &&
         (local9.o +=
-          local8(local11.x1 * arg7) + " " + local8(local11.y1 * arg7) + " "),
+          local8(local11.x1 * scale) + " " + local8(local11.y1 * scale) + " "),
       local11.x2 !== void 0 &&
         local11.y2 !== void 0 &&
         (local9.o +=
-          local8(local11.x2 * arg7) + " " + local8(local11.y2 * arg7) + " "));
+          local8(local11.x2 * scale) + " " + local8(local11.y2 * scale) + " "));
   }
   return local9;
 }
-function fn4(arg8, arg9, arg10) {
-  let local13 = 100000 / ((arg9.unitsPerEm || 2048) * 72),
-    local14 = value2.get(arg8);
-  local14 || ((local14 = new Map()), value2.set(arg8, local14));
+function buildFontGlyphs(fontId_4, font_2, text_2) {
+  let local13 = 100000 / ((font_2.unitsPerEm || 2048) * 72),
+    local14 = glyphCache.get(fontId_4);
+  local14 || ((local14 = new Map()), glyphCache.set(fontId_4, local14));
   let local15 = {},
-    local16 = new Set([...String(arg10 || ""), " ", "?"]);
+    local16 = new Set([...String(text_2 || ""), " ", "?"]);
   for (let local17 of local16) {
     if (local17 === "\n" || local17 === "\r") continue;
     let local18 = local14.get(local17);
     if (!local18) {
-      let local19 = arg9.charToGlyph(local17);
-      ((local18 = fn3(local19, local13)), local14.set(local17, local18));
+      let local19 = font_2.charToGlyph(local17);
+      ((local18 = encodeGlyphPath(local19, local13)),
+        local14.set(local17, local18));
     }
     local15[local17] = local18;
   }
   return new three_Font({
     glyphs: local15,
-    familyName: arg9.getEnglishName("fullName") || arg8,
-    ascender: Math.round((arg9.ascender || 800) * local13),
-    descender: Math.round((arg9.descender || -200) * local13),
-    underlinePosition: arg9.tables?.post?.underlinePosition ?? -100,
-    underlineThickness: arg9.tables?.post?.underlineThickness ?? 50,
+    familyName: font_2.getEnglishName("fullName") || fontId_4,
+    ascender: Math.round((font_2.ascender || 800) * local13),
+    descender: Math.round((font_2.descender || -200) * local13),
+    underlinePosition: font_2.tables?.post?.underlinePosition ?? -100,
+    underlineThickness: font_2.tables?.post?.underlineThickness ?? 50,
     boundingBox: {
-      xMin: arg9.tables?.head?.xMin ?? 0,
-      xMax: arg9.tables?.head?.xMax ?? 1000,
-      yMin: arg9.tables?.head?.yMin ?? -200,
-      yMax: arg9.tables?.head?.yMax ?? 1000,
+      xMin: font_2.tables?.head?.xMin ?? 0,
+      xMax: font_2.tables?.head?.xMax ?? 1000,
+      yMin: font_2.tables?.head?.yMin ?? -200,
+      yMax: font_2.tables?.head?.yMax ?? 1000,
     },
     resolution: 1000,
   });
 }
-function export_d(arg11 = {}) {
-  let local20 = String(arg11.text ?? export_b.text).replace(/\r\n/g, "\n"),
-    local21 = local20.trim() ? local20 : export_b.text,
-    local22 = export_c(arg11.fontId),
+function normalizeTextOptions(options = {}) {
+  let local20 = String(options.text ?? DEFAULT_TEXT_OPTIONS.text).replace(
+      /\r\n/g,
+      "\n",
+    ),
+    local21 = local20.trim() ? local20 : DEFAULT_TEXT_OPTIONS.text,
+    local22 = resolveTextFontPreset(options.fontId),
     local23 = Math.max(
       10,
-      Math.min(2000, Number(arg11.sizeMm) || export_b.sizeMm),
+      Math.min(2000, Number(options.sizeMm) || DEFAULT_TEXT_OPTIONS.sizeMm),
     ),
     local24 = Math.max(
       1,
-      Math.min(300, Number(arg11.depthMm) || export_b.depthMm),
+      Math.min(300, Number(options.depthMm) || DEFAULT_TEXT_OPTIONS.depthMm),
     ),
     local25 = Math.min(10, local23 * 0.08, local24 * 0.35),
     local26 = Math.max(
       0,
-      Math.min(local25, Number(arg11.bevelMm ?? export_b.bevelMm) || 0),
+      Math.min(
+        local25,
+        Number(options.bevelMm ?? DEFAULT_TEXT_OPTIONS.bevelMm) || 0,
+      ),
     ),
     local27 = Math.max(
       -local23 * 0.3,
-      Math.min(local23 * 2, Number(arg11.letterSpacingMm) || 0),
+      Math.min(local23 * 2, Number(options.letterSpacingMm) || 0),
     ),
     local28 = Math.max(
       0.9,
-      Math.min(3, Number(arg11.lineHeight) || export_b.lineHeight),
+      Math.min(
+        3,
+        Number(options.lineHeight) || DEFAULT_TEXT_OPTIONS.lineHeight,
+      ),
     ),
-    local29 = ["left", "center", "right"].includes(arg11.align)
-      ? arg11.align
+    local29 = ["left", "center", "right"].includes(options.align)
+      ? options.align
       : "center",
-    local30 = arg11.orientation === "flat" ? "flat" : "standing";
+    local30 = options.orientation === "flat" ? "flat" : "standing";
   return {
     version: 1,
     text: local21,
@@ -186,14 +199,14 @@ function export_d(arg11 = {}) {
     orientation: local30,
   };
 }
-function fn5(arg12) {
+function hashString(text_3) {
   let local31 = 2166136261;
-  for (let local32 = 0; local32 < arg12.length; local32++)
-    ((local31 ^= arg12.charCodeAt(local32)),
+  for (let local32 = 0; local32 < text_3.length; local32++)
+    ((local31 ^= text_3.charCodeAt(local32)),
       (local31 = Math.imul(local31, 16777619)));
   return (local31 >>> 0).toString(16).padStart(8, "0");
 }
-function fn6(arg13, arg14, arg15) {
+function buildTextMeshGeometry(arg13, arg14, arg15) {
   let local33 = arg15.bevelMm > 0.05,
     local34 = {
       font: arg14,
@@ -224,11 +237,11 @@ function fn6(arg13, arg14, arg15) {
     local36 += local41 + arg15.letterSpacingMm;
   }
   if (!local35.length) return null;
-  let local38 = fn7(local35);
+  let local38 = mergeBufferGeometries(local35);
   for (let local43 of local35) local43.dispose();
   return (local38.computeBoundingBox(), local38);
 }
-function fn7(arg16) {
+function mergeBufferGeometries(arg16) {
   let local44 = 0,
     local45 = arg16.map((arg17) => {
       let local49 = arg17.index ? arg17.toNonIndexed() : arg17;
@@ -248,11 +261,11 @@ function fn7(arg16) {
     local48
   );
 }
-async function export_e(arg18 = {}, arg19 = {}) {
-  let local52 = export_d(arg18),
-    local53 = export_c(local52.fontId),
-    local54 = await fn2(local52.fontId),
-    local55 = fn4(local52.fontId, local54, local52.text),
+async function buildText3DGeometry(arg18 = {}, arg19 = {}) {
+  let local52 = normalizeTextOptions(arg18),
+    local53 = resolveTextFontPreset(local52.fontId),
+    local54 = await loadFont(local52.fontId),
+    local55 = buildFontGlyphs(local52.fontId, local54, local52.text),
     local56 = local52.text.split("\n"),
     local57 = [],
     local58 = 0;
@@ -264,7 +277,7 @@ async function export_e(arg18 = {}, arg19 = {}) {
       });
       continue;
     }
-    let local78 = fn6(local77, local55, local52);
+    let local78 = buildTextMeshGeometry(local77, local55, local52);
     if (!local78 || !local78.attributes.position?.count) {
       (local78?.dispose(),
         local57.push({
@@ -299,7 +312,7 @@ async function export_e(arg18 = {}, arg19 = {}) {
   }
   if (!local59.length)
     throw Error("当前输入的文字没有可生成的立体轮廓，请检查字符或更换字体");
-  let local62 = fn7(local59);
+  let local62 = mergeBufferGeometries(local59);
   for (let local85 of local59) local85.dispose();
   (local52.orientation === "standing" && local62.rotateX(Math.PI / 2),
     local62.computeBoundingBox());
@@ -327,7 +340,7 @@ async function export_e(arg18 = {}, arg19 = {}) {
       (arg22, arg23) => Math.round((arg22 - local71[arg23]) * 1000) / 1000,
     );
   local62.dispose();
-  let local74 = fn5(JSON.stringify(local52)),
+  let local74 = hashString(JSON.stringify(local52)),
     local75 = arg19.id || "text3d:" + local74 + ":" + Date.now().toString(36),
     local76 = local52.text.replace(/\s+/g, " ").trim().slice(0, 16);
   return {
@@ -366,9 +379,9 @@ async function export_e(arg18 = {}, arg19 = {}) {
   };
 }
 export {
-  export_a as a,
-  export_b as b,
-  export_c as c,
-  export_d as d,
-  export_e as e,
+  TEXT_FONT_PRESETS,
+  DEFAULT_TEXT_OPTIONS,
+  resolveTextFontPreset,
+  normalizeTextOptions,
+  buildText3DGeometry,
 };

@@ -2,7 +2,7 @@
 // 职责：CAD 导出：场景网格收集、STEP 与 MAYCAD Scene 导出
 // 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
 
-import { b as contourGeometry_b } from "./contour-geometry.js";
+import { buildContourSolidGeometry as contourGeometry_buildContourSolidGeometry } from "./contour-geometry.js";
 import "./material-catalog.js";
 import { buildEntityTransformMatrix as modelTransforms_buildEntityTransformMatrix } from "./model-transforms.js";
 import "./internal-export-helper.js";
@@ -111,7 +111,7 @@ function collectSceneMeshes_2(arg6) {
             : local4,
         local23;
       try {
-        local23 = contourGeometry_b(local22);
+        local23 = contourGeometry_buildContourSolidGeometry(local22);
       } catch {
         continue;
       }

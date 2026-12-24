@@ -18,23 +18,27 @@ import {
   showReportExportRequiredDialog as reportAccess_showReportExportRequiredDialog,
   runReportExport as reportAccess_runReportExport,
 } from "./report-access.js";
-function export_a(arg1, arg2 = {}) {
-  return fn1(machiningPlan_b(arg1, arg2));
+function getConnectionMachiningRecords(state_2, options = {}) {
+  return normalizeConnectionMachiningRecords(machiningPlan_b(state_2, options));
 }
-function fn1(arg3) {
-  return machiningPlan_d(machiningPlan_c(arg3));
+function normalizeConnectionMachiningRecords(records) {
+  return machiningPlan_d(machiningPlan_c(records));
 }
-async function fn2(arg4, { recordIds: arg5, ownerIds: arg6 } = {}) {
-  let local1 = arg4.doc.state;
-  if (!arg4.installedConnectionStatus) throw Error("连接加工状态检查尚未就绪");
-  if (arg5 === void 0 && arg6 === void 0) {
-    if (!arg4.machining) throw Error("连接件加工状态检查尚未就绪");
-    await arg4.machining.prepareState(local1);
+async function collectConnectionMachiningRecords(
+  context,
+  { recordIds: recordIds_2, ownerIds: ownerIds_2 } = {},
+) {
+  let local1 = context.doc.state;
+  if (!context.installedConnectionStatus)
+    throw Error("连接加工状态检查尚未就绪");
+  if (recordIds_2 === void 0 && ownerIds_2 === void 0) {
+    if (!context.machining) throw Error("连接件加工状态检查尚未就绪");
+    await context.machining.prepareState(local1);
   }
-  if (arg4.doc.state !== local1) throw Error("工程已变化，请重新生成加工图");
-  if (arg6 === void 0)
-    for (let local2 of machiningPlan_a(local1, arg5)) {
-      let local3 = arg4.installedConnectionStatus(local1, local2);
+  if (context.doc.state !== local1) throw Error("工程已变化，请重新生成加工图");
+  if (ownerIds_2 === void 0)
+    for (let local2 of machiningPlan_a(local1, recordIds_2)) {
+      let local3 = context.installedConnectionStatus(local1, local2);
       if (local3.state !== "valid")
         throw Error(
           "连接加工 " +
@@ -45,12 +49,12 @@ async function fn2(arg4, { recordIds: arg5, ownerIds: arg6 } = {}) {
         );
     }
   return machiningPlan_b(local1, {
-    recordIds: arg5,
-    ownerIds: arg6,
-    recipes: arg4.connectionRecipes,
+    recordIds: recordIds_2,
+    ownerIds: ownerIds_2,
+    recipes: context.connectionRecipes,
   });
 }
-async function export_b(
+async function exportConnectionMachiningDrawings(
   arg7,
   { recordIds: arg8, ownerIds: arg9, format: arg10 = "svg" } = {},
 ) {
@@ -89,7 +93,7 @@ async function export_b(
     format: arg10,
     name: local5,
     generate: async () => {
-      let local8 = await fn2(arg7, {
+      let local8 = await collectConnectionMachiningRecords(arg7, {
         recordIds: arg8,
         ownerIds: arg9,
       });
@@ -108,7 +112,9 @@ async function export_b(
             }
           : {
               data: new TextEncoder().encode(
-                arg10 === "svg" ? fn1(local8) : machiningPlan_e(local8),
+                arg10 === "svg"
+                  ? normalizeConnectionMachiningRecords(local8)
+                  : machiningPlan_e(local8),
               ),
             }
       );
@@ -121,7 +127,7 @@ async function export_b(
           fn3(arg12.data)),
   });
 }
-async function export_c(arg13, arg14) {
+async function openConnectionMachiningDrawingPreview(arg13, arg14) {
   if (
     (await reportAccess_canAccessReports(),
     !(await reportAccess_canPreviewReports(arg13.doc.state)))
@@ -137,10 +143,10 @@ async function export_c(arg13, arg14) {
           recordIds: arg14,
         }
       : arg14 || {},
-    local11 = await fn2(arg13, local10);
+    local11 = await collectConnectionMachiningRecords(arg13, local10);
   if (arg13.projectEpoch !== local9)
     throw Error("工程已切换，请重新打开加工图");
-  let local12 = fn1(local11),
+  let local12 = normalizeConnectionMachiningRecords(local11),
     local13 = URL.createObjectURL(
       new Blob([local12], {
         type: "image/svg+xml;charset=utf-8",
@@ -158,7 +164,7 @@ async function export_c(arg13, arg14) {
     label: "导出 " + arg15.toUpperCase(),
     run: async () => {
       try {
-        await export_b(arg13, {
+        await exportConnectionMachiningDrawings(arg13, {
           ...local10,
           format: arg15,
         });
@@ -192,4 +198,8 @@ async function export_c(arg13, arg14) {
     local18
   );
 }
-export { export_a as a, export_b as b, export_c as c };
+export {
+  getConnectionMachiningRecords,
+  exportConnectionMachiningDrawings,
+  openConnectionMachiningDrawingPreview,
+};

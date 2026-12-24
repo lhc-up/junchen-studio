@@ -5,8 +5,8 @@
 // 引入的共享模块位于 ./modules/*.js（语义文件名），插件位于 ./plugins/<id>/index.js。
 
 import {
-  c as textGeometry_c,
-  e as textGeometry_e,
+  resolveTextFontPreset as textGeometry_resolveTextFontPreset,
+  buildText3DGeometry as textGeometry_buildText3DGeometry,
 } from "./modules/text-geometry.js";
 import {
   b as lightChannelSpecs_b,
@@ -31,14 +31,14 @@ import {
   f as projectContainer_f,
   g as projectContainer_g,
 } from "./modules/project-container.js";
-import { a as profilePlacementSolver_a } from "./modules/profile-placement-solver.js";
+import { findProfilePlacementCandidates as profilePlacementSolver_findProfilePlacementCandidates } from "./modules/profile-placement-solver.js";
 import {
   a as profileMachiningMesh_a,
   b as profileMachiningMesh_b,
 } from "./modules/profile-machining-mesh.js";
 import {
-  b as machiningAccessories_b,
-  c as machiningAccessories_c,
+  normalizeOpposedStudSpecifications as machiningAccessories_normalizeOpposedStudSpecifications,
+  planMachiningAccessories as machiningAccessories_planMachiningAccessories,
 } from "./modules/machining-accessories.js";
 import {
   a as meshSlicing_a,
@@ -3082,7 +3082,7 @@ var Class8 = class {
         )
           return;
         geometryCore_nb(local477, local478);
-        let local479 = await machiningAccessories_c(
+        let local479 = await machiningAccessories_planMachiningAccessories(
           local478,
           this.app.connectionRecipes,
           this.app.catalog,
@@ -3126,7 +3126,7 @@ var Class8 = class {
       )
     ))
       try {
-        let local487 = await machiningAccessories_c(
+        let local487 = await machiningAccessories_planMachiningAccessories(
           local483,
           local484,
           local485,
@@ -10118,9 +10118,12 @@ function fn55(arg756) {
         ((local1439 = arg756.doc.state),
           (local1443 = performance.now()),
           (local1444 = false),
-          (local1435 = profilePlacementSolver_a(local1439, {
-            cameraPosition: local1430.camera.position.toArray(),
-          }).filter((arg761) => !fn209(arg761))));
+          (local1435 = profilePlacementSolver_findProfilePlacementCandidates(
+            local1439,
+            {
+              cameraPosition: local1430.camera.position.toArray(),
+            },
+          ).filter((arg761) => !fn209(arg761))));
         let local1455 = local1435
             .filter((arg762) => Math.abs(arg762.axes.n[1]) > 0.5)
             .map((arg763) => arg763.center[1]),
@@ -20042,7 +20045,7 @@ function fn120(arg1326) {
         }
         if (local2882?.textSpec) {
           let local2891 = local2882.textSpec,
-            local2892 = textGeometry_c(local2891.fontId),
+            local2892 = textGeometry_resolveTextFontPreset(local2891.fontId),
             local2893 = local2882.bounds?.size || [0, 0, 0];
           (local2868.append(
             appLogger_m("p", {
@@ -20098,7 +20101,8 @@ function fn120(arg1326) {
                             ? "standing"
                             : "flat",
                       },
-                      local2895 = await textGeometry_e(local2894);
+                      local2895 =
+                        await textGeometry_buildText3DGeometry(local2894);
                     (arg1326.doc.transact("切换 3D 文字朝向", (arg1338) => {
                       let local2896 = arg1338.entities.find(
                         (arg1339) => arg1339.id === local2881.id,
@@ -25260,7 +25264,7 @@ value43.command = async (arg1629, arg1630 = {}) => {
           throw Error("请先启用实体插件：" + local3405.type);
       let local3396 = local3390
         ? 0
-        : await machiningAccessories_b(
+        : await machiningAccessories_normalizeOpposedStudSpecifications(
             local3392.state,
             value43.connectionRecipes,
             value43.catalog,

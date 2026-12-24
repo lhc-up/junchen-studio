@@ -1,0 +1,30 @@
+{
+  "exports": {
+    "a": "TEXT_FONT_PRESETS",
+    "b": "DEFAULT_TEXT_OPTIONS",
+    "c": "resolveTextFontPreset",
+    "d": "normalizeTextOptions",
+    "e": "buildText3DGeometry"
+  },
+  "bindings": {
+    "value1": "fontCache",
+    "value2": "glyphCache",
+    "fn1": "loadFontBuffer",
+    "fn2": "loadFont",
+    "fn3": "encodeGlyphPath",
+    "fn4": "buildFontGlyphs",
+    "fn5": "hashString",
+    "fn6": "buildTextMeshGeometry",
+    "fn7": "mergeBufferGeometries",
+    "arg1": "fontId",
+    "arg3": "fontFile",
+    "arg4": "fontId",
+    "arg6": "glyph",
+    "arg7": "scale",
+    "arg8": "fontId",
+    "arg9": "font",
+    "arg10": "text",
+    "arg11": "options",
+    "arg12": "text"
+  }
+}

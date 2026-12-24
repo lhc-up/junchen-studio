@@ -3,7 +3,7 @@
 // 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
 
 import { a as profileMachiningMesh_a } from "./profile-machining-mesh.js";
-import { c as machiningAccessories_c } from "./machining-accessories.js";
+import { planMachiningAccessories as machiningAccessories_planMachiningAccessories } from "./machining-accessories.js";
 import {
   c as hardwareGeometry_c,
   e as hardwareGeometry_e,
@@ -1768,7 +1768,7 @@ var export_g = class {
             ...local132,
           ],
         },
-        local266 = await machiningAccessories_c(
+        local266 = await machiningAccessories_planMachiningAccessories(
           local265,
           local115,
           this.app.catalog || {
@@ -1969,7 +1969,7 @@ var export_g = class {
           if (local310 || !this.app.machining.readyFor(local309, local287))
             throw Error("加工实体未生成：" + (local310 || local309.id));
         }
-        let local306 = await machiningAccessories_c(
+        let local306 = await machiningAccessories_planMachiningAccessories(
             local287,
             this.app.connectionRecipes,
             this.app.catalog || {

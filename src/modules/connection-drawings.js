@@ -3,9 +3,9 @@
 // 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
 
 import {
-  a as connectionMachining_a,
-  b as connectionMachining_b,
-  c as connectionMachining_c,
+  getConnectionMachiningRecords as connectionMachining_getConnectionMachiningRecords,
+  exportConnectionMachiningDrawings as connectionMachining_exportConnectionMachiningDrawings,
+  openConnectionMachiningDrawingPreview as connectionMachining_openConnectionMachiningDrawingPreview,
 } from "./connection-machining.js";
 import "./machining-plan.js";
 import "./profile-catalog.js";
@@ -24,7 +24,7 @@ import "./model-transforms.js";
 import "./material-assets.js";
 import "./internal-export-helper.js";
 export {
-  connectionMachining_a as connectionDrawingSvg,
-  connectionMachining_b as exportConnectionDrawings,
-  connectionMachining_c as openConnectionDrawingPreview,
+  connectionMachining_getConnectionMachiningRecords as connectionDrawingSvg,
+  connectionMachining_exportConnectionMachiningDrawings as exportConnectionDrawings,
+  connectionMachining_openConnectionMachiningDrawingPreview as openConnectionDrawingPreview,
 };

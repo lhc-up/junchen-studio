@@ -7,7 +7,7 @@ import {
   classifyExtrudedTriangles as polygonExtrusion_classifyExtrudedTriangles,
   splitGeometryBySurfaceGroups as polygonExtrusion_splitGeometryBySurfaceGroups,
 } from "./polygon-extrusion.js";
-import { b as contourGeometry_b } from "./contour-geometry.js";
+import { buildContourSolidGeometry as contourGeometry_buildContourSolidGeometry } from "./contour-geometry.js";
 import { Z as geometryCore_Z, ia as geometryCore_ia } from "./geometry-core.js";
 import { buildEntityTransformMatrix as modelTransforms_buildEntityTransformMatrix } from "./model-transforms.js";
 import * as THREE from "three";
@@ -822,7 +822,7 @@ var export_b = class {
                   arg33.size[1] / 2,
                   arg33.size[2] / 2,
                 )
-              : contourGeometry_b(local192),
+              : contourGeometry_buildContourSolidGeometry(local192),
           local194 = polygonExtrusion_classifyExtrudedTriangles(
             local192,
             local193,
