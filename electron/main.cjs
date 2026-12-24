@@ -83,9 +83,15 @@ protocol.registerSchemesAsPrivileged([
   },
 ]);
 
-const PROJECT_ROOT = path.resolve(__dirname, '..');
+const FRAME_BUILD = typeof __BC_BUILD__ !== 'undefined' && __BC_BUILD__ ? __BC_BUILD__ : null;
+const FRAME_DEV = !!(FRAME_BUILD && FRAME_BUILD.isPkgDev);
+const PROJECT_ROOT = FRAME_DEV ? process.cwd() : path.resolve(__dirname, '..');
 const IS_PACKAGED = app.isPackaged;
-const DEV_SERVER_URL = process.env.ALU_DEV_SERVER_URL || '';
+const DEV_SERVER_URL =
+  process.env.ALU_DEV_SERVER_URL || (FRAME_DEV && FRAME_BUILD.devUrl ? FRAME_BUILD.devUrl : '');
+const PRELOAD_PATH = fs.existsSync(path.join(__dirname, '..', 'preload', 'index.js'))
+  ? path.join(__dirname, '..', 'preload', 'index.js')
+  : path.join(__dirname, 'preload.cjs');
 const SMOKE_TEST = process.env.ALU_SMOKE === '1';
 const SMOKE_SHOW_WINDOW = SMOKE_TEST && process.env.ALU_SMOKE_SHOW === '1';
 
@@ -1162,7 +1168,7 @@ function createWindow() {
     backgroundColor: '#f4f7fb',
     title: '峻晨木业Studio',
     webPreferences: {
-      preload: path.join(__dirname, 'preload.cjs'),
+      preload: PRELOAD_PATH,
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: false,
@@ -1258,7 +1264,7 @@ function createLoginWindow() {
     backgroundColor: '#eef2f7',
     title: '登录 · 峻晨木业Studio',
     webPreferences: {
-      preload: path.join(__dirname, 'preload.cjs'),
+      preload: PRELOAD_PATH,
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: false,

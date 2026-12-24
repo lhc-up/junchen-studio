@@ -25921,7 +25921,7 @@ async function fn154() {
       try {
         (await value43.host.load(
           local3459,
-          await import(local3459.url + "?v=" + Date.now()),
+          await import(/* webpackIgnore: true */ local3459.url + "?v=" + Date.now()),
         ),
           (local3459.runtimeError = null));
       } catch (local3460) {
@@ -25947,7 +25947,7 @@ async function fn155() {
                 (arg1675.target.checked
                   ? (await value43.host.load(
                       local3463,
-                      await import(local3463.url + "?v=" + Date.now()),
+                      await import(/* webpackIgnore: true */ local3463.url + "?v=" + Date.now()),
                     ),
                     value51.delete(local3463.id))
                   : (value43.host.unload(local3463.id),

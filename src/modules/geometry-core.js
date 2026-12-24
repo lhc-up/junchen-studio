@@ -111,7 +111,7 @@ async function fn6() {
   if (typeof window < "u") return (await fetch("/" + local9)).json();
   let { readFile: local10 } = await import("node:fs/promises");
   return JSON.parse(
-    await local10(new URL("../../" + local9, import.meta.url), "utf8"),
+    await local10(new globalThis.URL("../../" + local9, import.meta.url), "utf8"),
   );
 }
 function fn7(arg18) {

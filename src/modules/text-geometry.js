@@ -71,7 +71,7 @@ async function loadFontBuffer(fontFile) {
     return await local4.arrayBuffer();
   }
   let { readFile: local2 } = await import("node:fs/promises"),
-    local3 = await local2(new URL("../../" + local1, import.meta.url));
+    local3 = await local2(new globalThis.URL("../../" + local1, import.meta.url));
   return local3.buffer.slice(
     local3.byteOffset,
     local3.byteOffset + local3.byteLength,

@@ -3,8 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "description": "峻晨木业Studio（junchen-studio）离线桌面版",
-  "type": "module",
-  "main": "electron/main.cjs",
+  "main": "app/main/index.js",
   "scripts": {
     "dev": "node scripts/dev.cjs",
     "build": "node scripts/build.cjs",
@@ -16,7 +15,13 @@
     "baseline": "node baseline/run.cjs",
     "baseline:record": "node baseline/run.cjs --record",
     "baseline:ui": "node baseline/run.cjs --screenshots",
-    "baseline:list": "node baseline/run.cjs --list"
+    "baseline:list": "node baseline/run.cjs --list",
+    "base:dev": "base-client dev:app",
+    "base:dev:pkg": "base-client dev:app --pkg-only",
+    "base:build": "base-client build",
+    "base:pack": "base-client pack",
+    "base:pack:dir": "base-client pack --dir",
+    "base:installer": "base-client installer"
   },
   "dependencies": {
     "@zip.js/zip.js": "2.25.0",
@@ -31,6 +36,7 @@
     "@babel/types": "^7.29.20",
     "@base-client/frame": "^0.1.2",
     "@base-client/toolkit": "^0.1.4",
+    "copy-webpack-plugin": "^13.0.1",
     "css-loader": "^7.1.5",
     "css-minimizer-webpack-plugin": "^7.0.4",
     "electron": "^22.3.1",
