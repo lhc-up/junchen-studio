@@ -9,14 +9,14 @@ import {
   buildText3DGeometry as textGeometry_buildText3DGeometry,
 } from "./modules/text-geometry.js";
 import {
-  b as lightChannelSpecs_b,
-  h as lightChannelSpecs_h,
+  LIGHT_COLOR_PRESETS as lightChannelSpecs_LIGHT_COLOR_PRESETS,
+  buildLightChannelDeviceProfile as lightChannelSpecs_buildLightChannelDeviceProfile,
 } from "./modules/light-channel-specs.js";
 import {
   a as drawerDialogCore_a,
   b as drawerDialogCore_b,
 } from "./modules/drawer-dialog-core.js";
-import { a as machiningFeatures_a } from "./modules/machining-features.js";
+import { reconcilePurchaseOverrides as machiningFeatures_reconcilePurchaseOverrides } from "./modules/machining-features.js";
 import {
   a as profileCatalog_a,
   b as profileCatalog_b,
@@ -33,16 +33,16 @@ import {
 } from "./modules/project-container.js";
 import { findProfilePlacementCandidates as profilePlacementSolver_findProfilePlacementCandidates } from "./modules/profile-placement-solver.js";
 import {
-  a as profileMachiningMesh_a,
-  b as profileMachiningMesh_b,
+  buildClosedProfileBaseMesh as profileMachiningMesh_buildClosedProfileBaseMesh,
+  ProfileMachiningMeshBuilder as profileMachiningMesh_ProfileMachiningMeshBuilder,
 } from "./modules/profile-machining-mesh.js";
 import {
   normalizeOpposedStudSpecifications as machiningAccessories_normalizeOpposedStudSpecifications,
   planMachiningAccessories as machiningAccessories_planMachiningAccessories,
 } from "./modules/machining-accessories.js";
 import {
-  a as meshSlicing_a,
-  b as meshSlicing_b,
+  splitProfileEndFaceVertices as meshSlicing_splitProfileEndFaceVertices,
+  MeshFactory as meshSlicing_MeshFactory,
 } from "./modules/mesh-slicing.js";
 import {
   a as hardwareGeometry_a,
@@ -237,10 +237,10 @@ import {
   quarterTurnProfileOnAxis as modelTransforms_quarterTurnProfileOnAxis,
 } from "./modules/model-transforms.js";
 import {
-  a as materialAssets_a,
-  b as materialAssets_b,
-  d as materialAssets_d,
-  g as materialAssets_g,
+  MARINE_PLYWOOD_TEXTURE_ASSET as materialAssets_MARINE_PLYWOOD_TEXTURE_ASSET,
+  BUILTIN_MATERIALS as materialAssets_BUILTIN_MATERIALS,
+  resolvePartMaterialId as materialAssets_resolvePartMaterialId,
+  MaterialManager as materialAssets_MaterialManager,
 } from "./modules/material-assets.js";
 import "./modules/internal-export-helper.js";
 import * as THREE_2 from "three";
@@ -1561,7 +1561,7 @@ function fn9(arg127, arg128) {
 function fn10(arg129, arg130, arg131, arg132, arg133 = 0, arg134) {
   let local243 = arg134?.get(arg129);
   local243 ||
-    ((local243 = profileMachiningMesh_a(
+    ((local243 = profileMachiningMesh_buildClosedProfileBaseMesh(
       arg130.meshData,
       arg129.length,
       arg130,
@@ -2421,8 +2421,8 @@ var Class8 = class {
   constructor(arg225, arg226) {
     ((this.app = arg225),
       (this.el = arg226),
-      (this.geometry = new meshSlicing_b(arg225)),
-      (this.plannedGeometry = new meshSlicing_b()),
+      (this.geometry = new meshSlicing_MeshFactory(arg225)),
+      (this.plannedGeometry = new meshSlicing_MeshFactory()),
       (this.scene = new THREE_4.Scene()),
       (this.scene.background = new THREE_4.Color("#729caf")),
       (this.camera = new THREE_4.PerspectiveCamera(38, 1, 0.1, 1000000)),
@@ -8394,9 +8394,9 @@ var value14 = [
     title: "木作（海洋板 15 色）",
     bg:
       'url("data:' +
-      materialAssets_a.mime +
+      materialAssets_MARINE_PLYWOOD_TEXTURE_ASSET.mime +
       ";base64," +
-      materialAssets_a.data +
+      materialAssets_MARINE_PLYWOOD_TEXTURE_ASSET.data +
       '") center / cover',
   },
   {
@@ -8659,7 +8659,10 @@ function fn47(
       let local1316 =
           arg656.kind === "profile" &&
           local1315.normals?.length !== local1315.positions.length
-            ? meshSlicing_a(local1315, local1292.baseLength)
+            ? meshSlicing_splitProfileEndFaceVertices(
+                local1315,
+                local1292.baseLength,
+              )
             : local1315,
         local1317 = new THREE_15.BufferGeometry();
       (local1317.setAttribute(
@@ -8675,9 +8678,9 @@ function fn47(
           arg657[local1314] ||
           (arg656.localFloorSpec?.type === "foot" &&
           local1319 === "steel-polished"
-            ? materialAssets_b["local-floor-foot-silver"]
+            ? materialAssets_BUILTIN_MATERIALS["local-floor-foot-silver"]
             : arg656.resources?.materials?.[local1319] ||
-              materialAssets_b[local1319]),
+              materialAssets_BUILTIN_MATERIALS[local1319]),
         local1321 =
           arg658 === "board" &&
           (local1319 === "marine-plywood" ||
@@ -19902,10 +19905,11 @@ function fn120(arg1326) {
           let local2884 = local2882.lightChannelSpec,
             fn312 = (arg1332, arg1333) => {
               try {
-                let local2888 = lightChannelSpecs_h({
-                  ...local2884,
-                  ...arg1332,
-                });
+                let local2888 =
+                  lightChannelSpecs_buildLightChannelDeviceProfile({
+                    ...local2884,
+                    ...arg1332,
+                  });
                 arg1326.doc.transact(arg1333 || "调整灯带光效", (arg1334) => {
                   let local2889 = arg1334.entities.find(
                     (arg1335) => arg1335.id === local2881.id,
@@ -19949,7 +19953,7 @@ function fn120(arg1326) {
             {
               "aria-label": "灯带色温",
             },
-            ...lightChannelSpecs_b.map((arg1336) =>
+            ...lightChannelSpecs_LIGHT_COLOR_PRESETS.map((arg1336) =>
               appLogger_m("option", {
                 value: arg1336.id,
                 text: arg1336.label,
@@ -23243,7 +23247,11 @@ function fn126(arg1504, arg1505, { partMatrices: arg1506 = new Map() } = {}) {
             local3194.set(local3204, crypto.randomUUID());
           let local3205 = fn124(arg1508, local3191, arg1510),
             local3206 = fn125(local3191, local3205),
-            local3207 = materialAssets_d(arg1508, local3191, arg1510),
+            local3207 = materialAssets_resolvePartMaterialId(
+              arg1508,
+              local3191,
+              arg1510,
+            ),
             local3208 =
               arg1509.productionBoard ||
               arg1509.pluginBoard ||
@@ -24239,7 +24247,8 @@ async function fn143(arg1587) {
   let local3306 = local3303.materialId;
   ((arg1587.materials.currentId =
     local3306 &&
-    (materialAssets_b[local3306] || arg1587.doc.state.materials?.[local3306])
+    (materialAssets_BUILTIN_MATERIALS[local3306] ||
+      arg1587.doc.state.materials?.[local3306])
       ? local3306
       : null),
     arg1587.doc.emit("material-current", arg1587.materials.currentId || ""));
@@ -24282,7 +24291,9 @@ var value46 = value43.doc.transactEntities.bind(value43.doc);
     throw Error("板材面添加模式中只能生成或更新板材面");
   return value46(...arg1596);
 }),
-  (value43.machining = new profileMachiningMesh_b(value43)),
+  (value43.machining = new profileMachiningMesh_ProfileMachiningMeshBuilder(
+    value43,
+  )),
   (value43.connectionInstaller = new projectContainer_g(value43)),
   (value43.installedConnectionStatus = (arg1597, arg1598) => {
     let local3307 = hardwareGeometry_r(
@@ -24299,7 +24310,7 @@ var value46 = value43.doc.transactEntities.bind(value43.doc);
         }
       : local3307;
   }),
-  (value43.materials = new materialAssets_g(value43)),
+  (value43.materials = new materialAssets_MaterialManager(value43)),
   (value43.ui = new appLogger_o(value43)),
   (value43.docks = new Class12(value43)),
   (value43.host = new Class1(value43)),
@@ -24631,7 +24642,10 @@ function fn149(arg1614) {
   let local3332 = profileCatalog_b(arg1614, {
     recipes: value43.connectionRecipes,
   });
-  return machiningFeatures_a(local3332, arg1614.bomPurchase);
+  return machiningFeatures_reconcilePurchaseOverrides(
+    local3332,
+    arg1614.bomPurchase,
+  );
 }
 async function fn150(arg1615 = false) {
   let local3333 = fn149(value43.doc.state);

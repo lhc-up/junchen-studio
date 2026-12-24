@@ -2,9 +2,9 @@
 // 职责：加工特征解析（打孔、攻丝、起点/两端攻丝等）
 // 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
 
-function fn1(arg1) {
+function formatTappingSummary(rows_2) {
   let local1 = new Map();
-  for (let local2 of arg1) {
+  for (let local2 of rows_2) {
     let local3 =
       new Set(
         (local2.notes || [])
@@ -34,16 +34,18 @@ function fn1(arg1) {
   }
   return [...local1].map(([arg4, arg5]) => arg5 + " 根" + arg4).join("；");
 }
-function fn2(arg6) {
-  if (typeof arg6 != "string") return null;
-  let local5 = arg6.indexOf(":");
+function normalizeLegacyOverrideSourceKey(sourceKey_2) {
+  if (typeof sourceKey_2 != "string") return null;
+  let local5 = sourceKey_2.indexOf(":");
   if (
     local5 < 0 ||
-    !["profiles", "boards", "accessories"].includes(arg6.slice(0, local5))
+    !["profiles", "boards", "accessories"].includes(
+      sourceKey_2.slice(0, local5),
+    )
   )
     return null;
   try {
-    let local6 = JSON.parse(arg6.slice(local5 + 1));
+    let local6 = JSON.parse(sourceKey_2.slice(local5 + 1));
     if (
       !Array.isArray(local6) ||
       local6.length !== 7 ||
@@ -59,15 +61,16 @@ function fn2(arg6) {
         !Array.isArray(local7[0]))
       ? null
       : ((local6[3] = JSON.stringify(local7.slice(0, 4))),
-        arg6.slice(0, local5 + 1) + JSON.stringify(local6));
+        sourceKey_2.slice(0, local5 + 1) + JSON.stringify(local6));
   } catch {
     return null;
   }
 }
-function fn3(arg7) {
-  if (typeof arg7 != "string" || !arg7.startsWith("profiles:")) return null;
+function projectProfileSourceKey(sourceKey_3) {
+  if (typeof sourceKey_3 != "string" || !sourceKey_3.startsWith("profiles:"))
+    return null;
   try {
-    let local8 = JSON.parse(arg7.slice(9));
+    let local8 = JSON.parse(sourceKey_3.slice(9));
     return Array.isArray(local8) && local8.length === 7
       ? JSON.stringify(local8.slice(0, -1))
       : null;
@@ -75,9 +78,9 @@ function fn3(arg7) {
     return null;
   }
 }
-function fn4(arg8) {
+function parseLegacyOverrideSignature(signature) {
   try {
-    let [local9, local10, local11] = JSON.parse(arg8);
+    let [local9, local10, local11] = JSON.parse(signature);
     return Number.isInteger(local9) &&
       Array.isArray(local10) &&
       Array.isArray(local11) &&
@@ -100,15 +103,17 @@ function fn4(arg8) {
     return null;
   }
 }
-function fn5(arg12, arg13) {
-  if (!arg13?.overrides?.length)
+function expandLegacyOverrides(summary_2, purchase_2) {
+  if (!purchase_2?.overrides?.length)
     return {
-      purchase: arg13,
+      purchase: purchase_2,
       changed: false,
     };
-  let local12 = new Map(arg12.rows.map((arg14) => [arg14.sourceKey, arg14])),
+  let local12 = new Map(
+      summary_2.rows.map((arg14) => [arg14.sourceKey, arg14]),
+    ),
     local13 = new Set(
-      arg13.overrides
+      purchase_2.overrides
         .filter(
           (arg15) =>
             local12.get(arg15.sourceKey)?.sourceSignature ===
@@ -117,12 +122,12 @@ function fn5(arg12, arg13) {
         .map((arg16) => arg16.sourceKey),
     ),
     local14 = false,
-    local15 = arg13.overrides.flatMap((arg17) => {
+    local15 = purchase_2.overrides.flatMap((arg17) => {
       if (
         local12.get(arg17.sourceKey)?.sourceSignature === arg17.sourceSignature
       )
         return [arg17];
-      let local16 = fn2(arg17.sourceKey),
+      let local16 = normalizeLegacyOverrideSourceKey(arg17.sourceKey),
         local17 = local12.get(local16);
       if (
         local17 &&
@@ -139,12 +144,12 @@ function fn5(arg12, arg13) {
             },
           ]
         );
-      let local18 = fn3(arg17.sourceKey),
-        local19 = fn4(arg17.sourceSignature);
+      let local18 = projectProfileSourceKey(arg17.sourceKey),
+        local19 = parseLegacyOverrideSignature(arg17.sourceSignature);
       if (!local18 || !local19) return [arg17];
-      let local20 = arg12.sections[0].rows.filter(
+      let local20 = summary_2.sections[0].rows.filter(
         (arg18) =>
-          fn3(arg18.sourceKey) === local18 &&
+          projectProfileSourceKey(arg18.sourceKey) === local18 &&
           !local13.has(arg18.sourceKey) &&
           arg18.members.every((arg19) => local19.members.has(arg19.id)),
       );
@@ -180,22 +185,22 @@ function fn5(arg12, arg13) {
   return {
     purchase: local14
       ? {
-          ...arg13,
+          ...purchase_2,
           overrides: local15,
         }
-      : arg13,
+      : purchase_2,
     changed: local14,
   };
 }
-function export_a(arg25, arg26) {
-  if (!arg26?.overrides?.length)
+function reconcilePurchaseOverrides(summary_3, purchase_3) {
+  if (!purchase_3?.overrides?.length)
     return {
-      purchase: arg26,
+      purchase: purchase_3,
       changed: false,
     };
-  let local26 = fn5(arg25, arg26),
+  let local26 = expandLegacyOverrides(summary_3, purchase_3),
     local27 = new Map(
-      arg25.rows.map((arg27) => [arg27.sourceKey, arg27.sourceSignature]),
+      summary_3.rows.map((arg27) => [arg27.sourceKey, arg27.sourceSignature]),
     ),
     local28 = local26.purchase.overrides.filter(
       (arg28) => local27.get(arg28.sourceKey) === arg28.sourceSignature,
@@ -208,22 +213,22 @@ function export_a(arg25, arg26) {
           ...local26.purchase,
           overrides: local28,
         }
-      : arg26,
+      : purchase_3,
     changed: local29,
   };
 }
-function export_b(arg29, arg30) {
-  arg30 = fn5(arg29, arg30).purchase;
+function buildPurchasePlan(summary_4, purchase_4) {
+  purchase_4 = expandLegacyOverrides(summary_4, purchase_4).purchase;
   let local30 = new Map(
-      (arg30?.overrides || []).map((arg31) => [arg31.sourceKey, arg31]),
+      (purchase_4?.overrides || []).map((arg31) => [arg31.sourceKey, arg31]),
     ),
     local31 = [],
     local32 = new Set(
-      Array.isArray(arg30?.removedKeys) ? arg30.removedKeys : [],
+      Array.isArray(purchase_4?.removedKeys) ? purchase_4.removedKeys : [],
     ),
     local33 = 0,
     local34 = [],
-    local35 = arg29.sections.map((arg32) => ({
+    local35 = summary_4.sections.map((arg32) => ({
       ...arg32,
       rows: arg32.rows
         .filter((arg33) =>
@@ -304,7 +309,7 @@ function export_b(arg29, arg30) {
             .filter((arg40) => arg40 !== "未关联"),
         ),
       ].join("、") || "未关联",
-    tapSummary: fn1(arg36.sourceRows),
+    tapSummary: formatTappingSummary(arg36.sourceRows),
   }));
   for (let local48 of local35.filter((arg41) => arg41.key !== "profiles")) {
     let local49 = new Map();
@@ -375,7 +380,7 @@ function export_b(arg29, arg30) {
     }));
   }
   let local38 = local35.find((arg49) => arg49.key === "accessories");
-  for (let [local55, local56] of (arg30?.items || []).entries())
+  for (let [local55, local56] of (purchase_4?.items || []).entries())
     local38.rows.push({
       section: "accessories",
       position: "自" + (local55 + 1),
@@ -406,8 +411,8 @@ function export_b(arg29, arg30) {
       recordQuantities: new Map(),
       manualPurchase: true,
     });
-  let local39 = new Set(arg29.rows.map((arg50) => arg50.sourceKey));
-  for (let local57 of arg30?.overrides || [])
+  let local39 = new Set(summary_4.rows.map((arg50) => arg50.sourceKey));
+  for (let local57 of purchase_4?.overrides || [])
     local39.has(local57.sourceKey) ||
       (local31.push(
         "采购设置“" +
@@ -425,7 +430,7 @@ function export_b(arg29, arg30) {
     );
   let local40 = local35.flatMap((arg53) => arg53.rows),
     local41 = {
-      ...arg29.summary,
+      ...summary_4.summary,
       types: local40.length,
       totalPieces: local40.reduce((arg54, arg55) => arg54 + arg55.quantity, 0),
       profilePieces: local35[0].subtotal,
@@ -438,15 +443,15 @@ function export_b(arg29, arg30) {
         ) / 1000,
     };
   return {
-    ...arg29,
+    ...summary_4,
     sections: local35,
     rows: local40,
     summary: local41,
-    modelSummary: arg29.summary,
+    modelSummary: summary_4.summary,
     cuttingSource: "模型用量",
     purchaseIssues: local31,
     unresolvedOverrides: local34,
     removedCount: local33,
   };
 }
-export { export_a as a, export_b as b };
+export { reconcilePurchaseOverrides, buildPurchasePlan };

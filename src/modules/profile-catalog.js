@@ -21,7 +21,7 @@ import {
 } from "./geometry-core.js";
 import { l as materialCatalog_l } from "./material-catalog.js";
 import { buildEntityTransformMatrix as modelTransforms_buildEntityTransformMatrix } from "./model-transforms.js";
-import { b as materialAssets_b } from "./material-assets.js";
+import { BUILTIN_MATERIALS as materialAssets_BUILTIN_MATERIALS } from "./material-assets.js";
 import * as THREE from "three";
 var value1 = new Set(["line", "curve", "guide", "dimension"]),
   value2 = {
@@ -121,7 +121,7 @@ function fn10(arg24, arg25, arg26) {
       label: arg24.color ? "对象原色 " + arg24.color : "材质未指定",
     };
   let local9 = {
-    ...materialAssets_b,
+    ...materialAssets_BUILTIN_MATERIALS,
     ...arg25?.resources?.materials,
     ...arg26.materials,
   };
@@ -418,7 +418,7 @@ function export_a(
 ) {
   if (!arg63?.drawerSpec || !arg64) return [];
   let local49 = {
-      ...materialAssets_b,
+      ...materialAssets_BUILTIN_MATERIALS,
       ...arg63.resources?.materials,
       ...arg65.materials,
     },
@@ -1049,7 +1049,7 @@ function export_b(
           local199 = local74.get(local106.id),
           local200 =
             local198?.material ||
-            materialAssets_b[local179.material]?.name ||
+            materialAssets_BUILTIN_MATERIALS[local179.material]?.name ||
             (local179.material === "acrylic" ? "透明亚克力" : "海洋板"),
           local201 = local198
             ? [

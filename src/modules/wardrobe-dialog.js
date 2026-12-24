@@ -38,7 +38,7 @@ import {
   w as materialCatalog_w,
 } from "./material-catalog.js";
 import "./model-transforms.js";
-import { a as materialAssets_a } from "./material-assets.js";
+import { MARINE_PLYWOOD_TEXTURE_ASSET as materialAssets_MARINE_PLYWOOD_TEXTURE_ASSET } from "./material-assets.js";
 import "./internal-export-helper.js";
 import * as THREE from "three";
 var fn1 = (arg1) => Math.round(Number(arg1) * 2) / 2,
@@ -1364,8 +1364,9 @@ function fn17(arg70) {
 }
 function fn18(arg72) {
   ((arg72.assets = arg72.assets || {}),
-    arg72.assets[materialAssets_a.hash] ||
-      (arg72.assets[materialAssets_a.hash] = materialAssets_a));
+    arg72.assets[materialAssets_MARINE_PLYWOOD_TEXTURE_ASSET.hash] ||
+      (arg72.assets[materialAssets_MARINE_PLYWOOD_TEXTURE_ASSET.hash] =
+        materialAssets_MARINE_PLYWOOD_TEXTURE_ASSET));
 }
 async function fn19(
   arg73,

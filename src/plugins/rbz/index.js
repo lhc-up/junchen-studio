@@ -8,8 +8,8 @@ import "../../modules/number-validation.js";
 import "../../modules/material-catalog.js";
 import { rotateEntityAroundPoint as modelTransforms_rotateEntityAroundPoint } from "../../modules/model-transforms.js";
 import {
-  b as materialAssets_b,
-  e as materialAssets_e,
+  BUILTIN_MATERIALS as materialAssets_BUILTIN_MATERIALS,
+  normalizeMaterialDefinition as materialAssets_normalizeMaterialDefinition,
 } from "../../modules/material-assets.js";
 import "../../modules/internal-export-helper.js";
 import {
@@ -272,7 +272,9 @@ function fn6(arg19, arg20, arg21 = "RBZ 插件命令") {
             }
           } else {
             if (local25.type === "material-register") {
-              let local36 = materialAssets_e(local25.material);
+              let local36 = materialAssets_normalizeMaterialDefinition(
+                local25.material,
+              );
               arg22.materials[local36.id] = local36;
             } else {
               if (local25.type === "material") {
@@ -286,7 +288,10 @@ function fn6(arg19, arg20, arg21 = "RBZ 插件命令") {
                   continue;
                 }
                 let local38 = local25.material;
-                if (!arg22.materials[local38] && !materialAssets_b[local38]) {
+                if (
+                  !arg22.materials[local38] &&
+                  !materialAssets_BUILTIN_MATERIALS[local38]
+                ) {
                   let local39 =
                     {
                       red: "#ff0000",
@@ -299,11 +304,12 @@ function fn6(arg19, arg20, arg21 = "RBZ 插件命令") {
                   if (!/^#[a-f\d]{6}$/i.test(local39))
                     throw Error("RBZ不支持该材质：" + local38);
                   ((local38 = "rbz-" + local39.slice(1).toLowerCase()),
-                    (arg22.materials[local38] = materialAssets_e({
-                      id: local38,
-                      name: String(local25.material),
-                      color: local39,
-                    })));
+                    (arg22.materials[local38] =
+                      materialAssets_normalizeMaterialDefinition({
+                        id: local38,
+                        name: String(local25.material),
+                        color: local39,
+                      })));
                 }
                 local37.materialId = local38;
               } else throw Error("未支持的RBZ编辑：" + local25.type);

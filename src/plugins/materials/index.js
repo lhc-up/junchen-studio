@@ -3,9 +3,9 @@
 // 依赖：modeling；API 契约见 docs/plugin-api.md
 
 import {
-  a as materialAssets_a,
-  c as materialAssets_c,
-  f as materialAssets_f,
+  MARINE_PLYWOOD_TEXTURE_ASSET as materialAssets_MARINE_PLYWOOD_TEXTURE_ASSET,
+  getFlutedAcrylicAxis as materialAssets_getFlutedAcrylicAxis,
+  resolveMaterialSwatchDataUrl as materialAssets_resolveMaterialSwatchDataUrl,
 } from "../../modules/material-assets.js";
 import "../../modules/internal-export-helper.js";
 function fn1(arg1) {
@@ -173,13 +173,16 @@ function activate_2(arg5) {
             (arg5.materials.assetUrl(local44.textureHash) ||
               (local44.id === "marine-plywood" &&
                 "data:" +
-                  materialAssets_a.mime +
+                  materialAssets_MARINE_PLYWOOD_TEXTURE_ASSET.mime +
                   ";base64," +
-                  materialAssets_a.data)),
-          local48 = materialAssets_c(local44),
-          local49 = materialAssets_f(local44, (arg18) => {
-            local46.style.background = 'url("' + arg18 + '") center / cover';
-          });
+                  materialAssets_MARINE_PLYWOOD_TEXTURE_ASSET.data)),
+          local48 = materialAssets_getFlutedAcrylicAxis(local44),
+          local49 = materialAssets_resolveMaterialSwatchDataUrl(
+            local44,
+            (arg18) => {
+              local46.style.background = 'url("' + arg18 + '") center / cover';
+            },
+          );
         local46.style.background = local48
           ? "repeating-linear-gradient(" +
             (local48 === "x" ? "0deg" : "90deg") +
@@ -212,7 +215,7 @@ function activate_2(arg5) {
             (arg19) =>
               arg19.id ===
               (local10 === "亚克力"
-                ? materialAssets_c(local23)
+                ? materialAssets_getFlutedAcrylicAxis(local23)
                   ? local23.baseMaterialId || local23.id
                   : "acrylic-clear"
                 : "glass-clear"),
@@ -297,7 +300,7 @@ function activate_2(arg5) {
               let local66 = arg5.materials.get(local30.value),
                 local67 = local66.baseMaterialId || local66.id,
                 local68 =
-                  !!materialAssets_c(local66) ||
+                  !!materialAssets_getFlutedAcrylicAxis(local66) ||
                   local67.startsWith("acrylic-") ||
                   local67.startsWith("glass-");
               for (let local69 of fn1(arg5)) {
@@ -343,7 +346,9 @@ function activate_2(arg5) {
       ((local33.textContent = "导入贴图并绑定"),
         (local33.disabled =
           !local30.value ||
-          !!materialAssets_c(arg5.materials.get(local30.value))),
+          !!materialAssets_getFlutedAcrylicAxis(
+            arg5.materials.get(local30.value),
+          )),
         (local33.onclick = () => fn2(arg5, local30.value)));
       let fn5 = (arg26) => {
         let local77 = document.createElement("strong");
@@ -531,13 +536,13 @@ function activate_2(arg5) {
             local36.metalness +
             " · 粗糙度 " +
             local36.roughness +
-            (materialAssets_c(local36)
+            (materialAssets_getFlutedAcrylicAxis(local36)
               ? " · 内置直纹示意"
               : local36.textureHash
                 ? " · 已绑定贴图"
                 : "")),
           local34.append(local103),
-          !materialAssets_c(local36))
+          !materialAssets_getFlutedAcrylicAxis(local36))
         )
           for (let [local104, local105, local106, local107] of [
             [

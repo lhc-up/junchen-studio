@@ -1,0 +1,14 @@
+{
+  "exports": {
+    "a": "splitProfileEndFaceVertices",
+    "b": "MeshFactory"
+  },
+  "bindings": {
+    "arg1": "part",
+    "arg2": "baseLength",
+    "fn1": "vertexKey",
+    "arg3": "positionAttribute",
+    "arg4": "index",
+    "arg31": "app"
+  }
+}

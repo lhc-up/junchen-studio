@@ -1,0 +1,24 @@
+{
+  "exports": {
+    "a": "buildClosedProfileBaseMesh",
+    "b": "ProfileMachiningMeshBuilder"
+  },
+  "bindings": {
+    "fn1": "nearEqual",
+    "arg1": "a",
+    "arg2": "b",
+    "fn2": "isValidDiameter",
+    "arg3": "value",
+    "fn3": "isValidLength",
+    "arg4": "value",
+    "fn4": "validateMachiningFeature",
+    "arg13": "feature",
+    "arg14": "entity",
+    "arg15": "definition",
+    "fn5": "applyMachiningOperations",
+    "arg5": "profile",
+    "arg6": "targetLength",
+    "arg7": "definition",
+    "arg31": "app"
+  }
+}

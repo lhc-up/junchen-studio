@@ -11,16 +11,19 @@ import {
   B as geometryCore_B,
   p as geometryCore_p,
 } from "./geometry-core.js";
-var fn1 = (arg1, arg2) => Math.abs(arg1 - arg2) < 0.00001,
-  fn2 = (arg3) => Number.isFinite(arg3) && arg3 > 0 && arg3 <= 1000,
-  fn3 = (arg4) => Number.isFinite(arg4) && arg4 > 0 && arg4 <= 1000000;
-function export_a(arg5, arg6, arg7) {
-  arg5 = geometryCore_p(arg5, arg7);
+var nearEqual = (a, b) => Math.abs(a - b) < 0.00001,
+  isValidDiameter = (value) =>
+    Number.isFinite(value) && value > 0 && value <= 1000,
+  isValidLength = (value_2) =>
+    Number.isFinite(value_2) && value_2 > 0 && value_2 <= 1000000;
+function buildClosedProfileBaseMesh(profile, targetLength, definition_2) {
+  profile = geometryCore_p(profile, definition_2);
   let local1 = [],
     local2 = [],
     local3 = new Map(),
-    local4 = arg6 / arg5.baseLength;
-  if (!fn3(arg5.baseLength) || !fn3(arg6)) throw Error("型材加工基准长度无效");
+    local4 = targetLength / profile.baseLength;
+  if (!isValidLength(profile.baseLength) || !isValidLength(targetLength))
+    throw Error("型材加工基准长度无效");
   let fn6 = (arg8, arg9) => {
     let local7 = arg8[arg9 * 3],
       local8 = arg8[arg9 * 3 + 1],
@@ -35,7 +38,7 @@ function export_a(arg5, arg6, arg7) {
       local3.get(local10)
     );
   };
-  for (let local11 of arg5.parts)
+  for (let local11 of profile.parts)
     for (let local12 = 0; local12 < local11.indices.length; local12 += 3) {
       let local13 = [0, 1, 2].map((arg11) =>
         fn6(local11.positions, local11.indices[local12 + arg11]),
@@ -77,35 +80,35 @@ function export_a(arg5, arg6, arg7) {
     triangles: local2,
   };
 }
-function fn4(arg13, arg14, arg15) {
-  let { parameters: local23 } = arg13,
-    local24 = arg13.localAxis,
-    local25 = arg13.localOrigin,
+function validateMachiningFeature(feature, entity, definition) {
+  let { parameters: local23 } = feature,
+    local24 = feature.localAxis,
+    local25 = feature.localOrigin,
     local26 =
-      arg13.provenance === "manual-specification"
+      feature.provenance === "manual-specification"
         ? hardwareGeometry_s
-        : ["user-specification", "jlcfa-process"].includes(arg13.provenance)
+        : ["user-specification", "jlcfa-process"].includes(feature.provenance)
           ? geometryCore_A
-          : arg15.sourceHash;
+          : definition.sourceHash;
   if (
-    arg13.sourceHash !== local26 ||
+    feature.sourceHash !== local26 ||
     !Array.isArray(local24) ||
     local24.length !== 3 ||
     local24.some((arg16) => !Number.isFinite(arg16)) ||
-    !fn1(Math.hypot(...local24), 1) ||
+    !nearEqual(Math.hypot(...local24), 1) ||
     !Array.isArray(local25) ||
     local25.length !== 3 ||
     local25.some((arg17) => !Number.isFinite(arg17))
   )
     throw Error("加工坐标或目录哈希无效");
   if (
-    !fn2(local23.diameter) ||
-    !fn2(local23.depth) ||
-    local23.depth > Math.max(arg14.length, 1000)
+    !isValidDiameter(local23.diameter) ||
+    !isValidDiameter(local23.depth) ||
+    local23.depth > Math.max(entity.length, 1000)
   )
     throw Error("加工孔径或深度超限");
-  if (arg13.kind === "crossBlind") {
-    let local28 = arg15.bores[arg13.recipeId];
+  if (feature.kind === "crossBlind") {
+    let local28 = definition.bores[feature.recipeId];
     if (
       local28?.bore_type !== "CROSS_BLIND" ||
       ![
@@ -113,63 +116,66 @@ function fn4(arg13, arg14, arg15) {
         local23.depth,
         local23.secondDiameter,
         local23.secondDepth,
-      ].every(fn2) ||
+      ].every(isValidDiameter) ||
       local23.secondDepth > local23.depth ||
-      !fn1(local23.diameter, local28.normalized?.diameterMm) ||
-      !fn1(local23.depth, local28.normalized?.depthMm) ||
-      !fn1(local23.secondDiameter, local28.normalized?.value2Mm) ||
-      !fn1(local23.secondDepth, local28.normalized?.value3Mm)
+      !nearEqual(local23.diameter, local28.normalized?.diameterMm) ||
+      !nearEqual(local23.depth, local28.normalized?.depthMm) ||
+      !nearEqual(local23.secondDiameter, local28.normalized?.value2Mm) ||
+      !nearEqual(local23.secondDepth, local28.normalized?.value3Mm)
     )
       throw Error("横衬套阶梯孔参数与源配方不符");
   } else {
-    if (arg13.kind === "endTap") {
-      let local29 = arg15.taps[arg13.recipeId];
+    if (feature.kind === "endTap") {
+      let local29 = definition.taps[feature.recipeId];
       if (
         local29?.bore_type !== "END_TAP" ||
-        !fn1(local23.diameter, local29.diameter) ||
-        !fn1(local23.depth, local29.depth)
+        !nearEqual(local23.diameter, local29.diameter) ||
+        !nearEqual(local23.depth, local29.depth)
       )
         throw Error("端面攻丝底孔与源配方不符");
     } else {
-      if (arg13.kind === "counterbore") {
-        let local30 = arg15.counterbores[arg13.recipeId],
+      if (feature.kind === "counterbore") {
+        let local30 = definition.counterbores[feature.recipeId],
           local31 = Object.values(geometryCore_B).find(
-            (arg18) => "user-" + arg18.key === arg13.recipeId,
+            (arg18) => "user-" + arg18.key === feature.recipeId,
           ),
           local32 =
-            !fn2(local23.secondDiameter) ||
-            !fn2(local23.secondDepth) ||
+            !isValidDiameter(local23.secondDiameter) ||
+            !isValidDiameter(local23.secondDepth) ||
             local23.secondDepth > local23.depth,
           local33 =
-            arg13.provenance === "manual-specification"
-              ? arg13.recipeId !== "manual-counterbore"
-              : arg13.provenance === "user-specification"
+            feature.provenance === "manual-specification"
+              ? feature.recipeId !== "manual-counterbore"
+              : feature.provenance === "user-specification"
                 ? !local31 ||
-                  !fn1(local23.diameter, local31.clearanceDiameterMm) ||
-                  !fn1(local23.secondDiameter, local31.counterboreDiameterMm)
+                  !nearEqual(local23.diameter, local31.clearanceDiameterMm) ||
+                  !nearEqual(
+                    local23.secondDiameter,
+                    local31.counterboreDiameterMm,
+                  )
                 : !local30 ||
-                  !fn1(local23.diameter, local30.main_diameter) ||
-                  !fn1(local23.secondDiameter, local30.second_diameter) ||
-                  !fn1(local23.secondDepth, local30.second_depth);
+                  !nearEqual(local23.diameter, local30.main_diameter) ||
+                  !nearEqual(local23.secondDiameter, local30.second_diameter) ||
+                  !nearEqual(local23.secondDepth, local30.second_depth);
         if (local32 || local33) throw Error("沉头阶梯孔参数与指定规格不符");
       } else {
-        if (arg13.kind === "throughHole") {
+        if (feature.kind === "throughHole") {
           if (
-            arg13.provenance !== "manual-specification" ||
-            arg13.recipeId !== "manual-throughHole" ||
-            arg13.geometryEffect !== "cut"
+            feature.provenance !== "manual-specification" ||
+            feature.recipeId !== "manual-throughHole" ||
+            feature.geometryEffect !== "cut"
           )
             throw Error("手动通孔参数无效");
         } else {
-          if (arg13.kind === "accessHole") {
+          if (feature.kind === "accessHole") {
             if (
               !["user-specification", "jlcfa-process"].includes(
-                arg13.provenance,
+                feature.provenance,
               ) ||
-              arg13.geometryEffect !== "cut" ||
-              !fn1(local23.diameter, arg13.accessDiameterMm) ||
-              arg13.recipeId !== "user-access-hole" ||
-              arg13.sourceHash !== geometryCore_A
+              feature.geometryEffect !== "cut" ||
+              !nearEqual(local23.diameter, feature.accessDiameterMm) ||
+              feature.recipeId !== "user-access-hole" ||
+              feature.sourceHash !== geometryCore_A
             )
               throw Error("扳手通孔参数与来源规格不符");
           } else throw Error("不支持的加工类型");
@@ -177,16 +183,16 @@ function fn4(arg13, arg14, arg15) {
       }
     }
   }
-  let local27 = (arg13.endAnchor ? arg14.length : 0) + local25[2];
+  let local27 = (feature.endAnchor ? entity.length : 0) + local25[2];
   if (
     local27 < -0.001 ||
-    local27 > arg14.length + 0.001 ||
-    (arg13.kind === "endTap" && local23.depth > arg14.length + 0.001)
+    local27 > entity.length + 0.001 ||
+    (feature.kind === "endTap" && local23.depth > entity.length + 0.001)
   )
     throw Error("型材改长后加工孔越出实体");
   return [local25[0], local25[1], local27];
 }
-function fn5(arg19, arg20, arg21, arg22, arg23) {
+function applyMachiningOperations(arg19, arg20, arg21, arg22, arg23) {
   let local34 = arg21.map((arg24) => Math.round(arg24));
   if (
     local34.reduce((arg25, arg26) => arg25 + Math.abs(arg26), 0) !== 1 ||
@@ -218,9 +224,9 @@ function fn5(arg19, arg20, arg21, arg22, arg23) {
     );
   return (local36.delete(), local38.delete(), local39);
 }
-var export_b = class {
-  constructor(arg31) {
-    ((this.app = arg31),
+var ProfileMachiningMeshBuilder = class {
+  constructor(app_2) {
+    ((this.app = app_2),
       (this.wasm = null),
       (this.initializing = null),
       (this.cache = new Map()),
@@ -364,7 +370,11 @@ var export_b = class {
   }
   ["cut"](arg60, arg61, arg62) {
     if (arg62.length > 128) throw Error("单根型材加工孔数超限");
-    let local67 = export_a(arg60.meshData, arg61.length, arg60),
+    let local67 = buildClosedProfileBaseMesh(
+        arg60.meshData,
+        arg61.length,
+        arg60,
+      ),
       { Manifold: local68, Mesh: local69 } = this.wasm,
       local70 = [];
     try {
@@ -383,13 +393,17 @@ var export_b = class {
       let local72 = local71,
         local73 = local71.volume();
       for (let local78 of arg62) {
-        let local79 = fn4(local78, arg61, this.app.connectionRecipes),
+        let local79 = validateMachiningFeature(
+            local78,
+            arg61,
+            this.app.connectionRecipes,
+          ),
           local80 = local78.parameters,
           local81 = [[local80.diameter, local80.depth]];
         ["crossBlind", "counterbore"].includes(local78.kind) &&
           local81.push([local80.secondDiameter, local80.secondDepth]);
         for (let [local82, local83] of local81) {
-          let local84 = fn5(
+          let local84 = applyMachiningOperations(
             this.wasm,
             local79,
             local78.localAxis,
@@ -449,4 +463,4 @@ var export_b = class {
     }
   }
 };
-export { export_a as a, export_b as b };
+export { buildClosedProfileBaseMesh, ProfileMachiningMeshBuilder };

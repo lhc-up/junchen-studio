@@ -1,0 +1,23 @@
+{
+  "exports": {
+    "a": "reconcilePurchaseOverrides",
+    "b": "buildPurchasePlan"
+  },
+  "bindings": {
+    "fn1": "formatTappingSummary",
+    "arg1": "rows",
+    "fn2": "normalizeLegacyOverrideSourceKey",
+    "arg6": "sourceKey",
+    "fn3": "projectProfileSourceKey",
+    "arg7": "sourceKey",
+    "fn4": "parseLegacyOverrideSignature",
+    "arg8": "signature",
+    "fn5": "expandLegacyOverrides",
+    "arg12": "summary",
+    "arg13": "purchase",
+    "arg25": "summary",
+    "arg26": "purchase",
+    "arg29": "summary",
+    "arg30": "purchase"
+  }
+}

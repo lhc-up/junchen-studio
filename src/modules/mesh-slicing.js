@@ -12,8 +12,8 @@ import { Z as geometryCore_Z, ia as geometryCore_ia } from "./geometry-core.js";
 import { buildEntityTransformMatrix as modelTransforms_buildEntityTransformMatrix } from "./model-transforms.js";
 import * as THREE from "three";
 import { LineSegmentsGeometry as three_LineSegmentsGeometry } from "three/addons/lines/LineSegmentsGeometry.js";
-function export_a(arg1, arg2) {
-  let { positions: local1, indices: local2, uvs: local3 } = arg1,
+function splitProfileEndFaceVertices(part, baseLength_2) {
+  let { positions: local1, indices: local2, uvs: local3 } = part,
     local4 = new Map(),
     local5 = local1.slice(),
     local6 = local2.slice(),
@@ -21,7 +21,7 @@ function export_a(arg1, arg2) {
   for (let local8 = 0; local8 < local2.length; local8 += 3) {
     let local9 = local1[local2[local8] * 3 + 2];
     if (!(
-      (local9 !== 0 && local9 !== arg2) ||
+      (local9 !== 0 && local9 !== baseLength_2) ||
       local1[local2[local8 + 1] * 3 + 2] !== local9 ||
       local1[local2[local8 + 2] * 3 + 2] !== local9
     ))
@@ -35,7 +35,7 @@ function export_a(arg1, arg2) {
       }
   }
   return {
-    ...arg1,
+    ...part,
     positions: local5,
     indices: local6,
     uvs: local7,
@@ -45,12 +45,12 @@ import * as THREE_2 from "three";
 import { LineSegments2 as three_LineSegments2 } from "three/addons/lines/LineSegments2.js";
 import { LineSegmentsGeometry as three_LineSegmentsGeometry_2 } from "three/addons/lines/LineSegmentsGeometry.js";
 import { LineMaterial as three_LineMaterial } from "three/addons/lines/LineMaterial.js";
-var fn1 = (arg3, arg4) =>
-  Math.round(arg3.getX(arg4) * 1000000) +
+var vertexKey = (positionAttribute, index_2) =>
+  Math.round(positionAttribute.getX(index_2) * 1000000) +
   "," +
-  Math.round(arg3.getY(arg4) * 1000000) +
+  Math.round(positionAttribute.getY(index_2) * 1000000) +
   "," +
-  Math.round(arg3.getZ(arg4) * 1000000);
+  Math.round(positionAttribute.getZ(index_2) * 1000000);
 function fn2(arg5) {
   let local12 = arg5.attributes.position,
     local13 =
@@ -68,7 +68,7 @@ function fn2(arg5) {
     let local21 = [];
     for (let local27 = 0; local27 < 3; local27++) {
       let local28 = local13[local20 + local27],
-        local29 = fn1(local12, local28);
+        local29 = vertexKey(local12, local28);
       (local14.has(local29) || local14.set(local29, local28),
         local21.push(local14.get(local29)));
     }
@@ -473,9 +473,9 @@ function fn8(arg29, arg30) {
   }
   return ((local109.needsUpdate = true), local107);
 }
-var export_b = class {
-  constructor(arg31 = null) {
-    ((this.app = arg31), (this.cache = new Map()));
+var MeshFactory = class {
+  constructor(app_2 = null) {
+    ((this.app = app_2), (this.cache = new Map()));
   }
   ["component"](arg32) {
     let local125 = arg32.id + ":" + arg32.meshHash;
@@ -486,7 +486,7 @@ var export_b = class {
       let local129 =
           arg32.kind === "profile" &&
           local128.normals?.length !== local128.positions.length
-            ? export_a(local128, local126.baseLength)
+            ? splitProfileEndFaceVertices(local128, local126.baseLength)
             : local128,
         local130 = new THREE.BufferGeometry(),
         local131 = new Float32Array(local129.positions);
@@ -951,4 +951,4 @@ var export_b = class {
     });
   }
 };
-export { export_a as a, export_b as b };
+export { splitProfileEndFaceVertices, MeshFactory };

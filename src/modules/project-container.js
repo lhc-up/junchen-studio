@@ -2,7 +2,7 @@
 // 职责：YJL 工程容器编解码（AES-GCM、deflate、预览 PNG）
 // 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
 
-import { a as profileMachiningMesh_a } from "./profile-machining-mesh.js";
+import { buildClosedProfileBaseMesh as profileMachiningMesh_buildClosedProfileBaseMesh } from "./profile-machining-mesh.js";
 import { planMachiningAccessories as machiningAccessories_planMachiningAccessories } from "./machining-accessories.js";
 import {
   c as hardwareGeometry_c,
@@ -193,7 +193,11 @@ function export_b(arg9, arg10, arg11, arg12, { definitionFor: arg13 } = {}) {
   if (local15?.kind !== "profile" || local16?.kind !== "profile" || !arg9)
     return null;
   let fn24 = (arg14, arg15) => {
-      let local19 = profileMachiningMesh_a(arg15.meshData, arg14.length, arg15),
+      let local19 = profileMachiningMesh_buildClosedProfileBaseMesh(
+          arg15.meshData,
+          arg14.length,
+          arg15,
+        ),
         local20 = new THREE_2.Quaternion(...arg14.quaternion),
         local21 = new THREE_2.Vector3(...arg14.position),
         local22 = new THREE_2.Vector3();

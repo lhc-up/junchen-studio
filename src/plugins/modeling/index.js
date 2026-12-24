@@ -91,7 +91,7 @@ import {
   buildPointScaleMatrix as modelTransforms_buildPointScaleMatrix,
   orientEntityToMatrix as modelTransforms_orientEntityToMatrix,
 } from "../../modules/model-transforms.js";
-import { e as materialAssets_e } from "../../modules/material-assets.js";
+import { normalizeMaterialDefinition as materialAssets_normalizeMaterialDefinition } from "../../modules/material-assets.js";
 import "../../modules/internal-export-helper.js";
 import * as THREE_2 from "three";
 import * as THREE_3 from "three";
@@ -2465,14 +2465,15 @@ function fn23(arg198) {
         else {
           let local355 = local344.object.material;
           ((local352 = "sample-" + crypto.randomUUID()),
-            (arg198.materials.pendingMaterial = materialAssets_e({
-              id: local352,
-              name: "吸取的对象颜色",
-              color: "#" + local355.color.getHexString(),
-              opacity: local355.opacity,
-              metalness: local355.metalness,
-              roughness: local355.roughness,
-            })));
+            (arg198.materials.pendingMaterial =
+              materialAssets_normalizeMaterialDefinition({
+                id: local352,
+                name: "吸取的对象颜色",
+                color: "#" + local355.color.getHexString(),
+                opacity: local355.opacity,
+                metalness: local355.metalness,
+                roughness: local355.roughness,
+              })));
         }
         (arg198.materials.select(local352),
           arg198.ui.message("已吸取：" + (local354?.name || "对象颜色")));

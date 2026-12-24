@@ -2,9 +2,9 @@
 // 职责：工程缩略图场景渲染
 // 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
 
-import { b as profileMachiningMesh_b } from "./profile-machining-mesh.js";
-import { b as meshSlicing_b } from "./mesh-slicing.js";
-import { g as materialAssets_g } from "./material-assets.js";
+import { ProfileMachiningMeshBuilder as profileMachiningMesh_ProfileMachiningMeshBuilder } from "./profile-machining-mesh.js";
+import { MeshFactory as meshSlicing_MeshFactory } from "./mesh-slicing.js";
+import { MaterialManager as materialAssets_MaterialManager } from "./material-assets.js";
 import * as THREE from "three";
 var loadImageElement = async (url) => {
   let local1 = new Image();
@@ -26,9 +26,10 @@ async function renderProjectPreview(
       !arg9.hidden && ["component", "panel", "face"].includes(arg9.type),
   );
   if (!visibleEntities.length) throw Error("工程没有可显示的实体");
-  let profileMachiningMesh = new profileMachiningMesh_b({
-    connectionRecipes: context.connectionRecipes,
-  });
+  let profileMachiningMesh =
+    new profileMachiningMesh_ProfileMachiningMeshBuilder({
+      connectionRecipes: context.connectionRecipes,
+    });
   profileMachiningMesh.wasm = context.machining?.wasm || null;
   try {
     await profileMachiningMesh.prepareState(doc_2);
@@ -40,7 +41,7 @@ async function renderProjectPreview(
       alpha: circle_2 || transparent_2,
       preserveDrawingBuffer: true,
     }),
-    materials_2 = new materialAssets_g({
+    materials_2 = new materialAssets_MaterialManager({
       doc: {
         state: doc_2,
       },
@@ -48,7 +49,7 @@ async function renderProjectPreview(
         message: () => {},
       },
     }),
-    meshSlicing = new meshSlicing_b({
+    meshSlicing = new meshSlicing_MeshFactory({
       machining: profileMachiningMesh,
       materials: materials_2,
     }),

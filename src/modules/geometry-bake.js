@@ -40,7 +40,7 @@ import {
   rotateEntityAroundPoint as modelTransforms_rotateEntityAroundPoint,
   signedAngleAroundAxis as modelTransforms_signedAngleAroundAxis,
 } from "./model-transforms.js";
-import { e as materialAssets_e } from "./material-assets.js";
+import { normalizeMaterialDefinition as materialAssets_normalizeMaterialDefinition } from "./material-assets.js";
 import { defineEnumerableGetters as internalExportHelper_defineEnumerableGetters } from "./internal-export-helper.js";
 import * as THREE from "three";
 function fn1(arg1, arg2, arg3) {
@@ -204,7 +204,7 @@ async function export_a(
                     ...arg9.materials,
                   },
                 })
-              : materialAssets_e({
+              : materialAssets_normalizeMaterialDefinition({
                   id: "custom-" + local29 + "-" + local25.length,
                   name: arg10 + " / " + (local25.length + 1),
                   color: "#" + arg19.material.color.getHexString(),

@@ -73,7 +73,7 @@ import {
   n as materialCatalog_n,
 } from "../../modules/material-catalog.js";
 import "../../modules/model-transforms.js";
-import { a as materialAssets_a } from "../../modules/material-assets.js";
+import { MARINE_PLYWOOD_TEXTURE_ASSET as materialAssets_MARINE_PLYWOOD_TEXTURE_ASSET } from "../../modules/material-assets.js";
 import "../../modules/internal-export-helper.js";
 var value1 = "double-drawer-marine-table",
   fn1 = (arg1, arg2) => Math.abs(arg1 - arg2) < 0.2;
@@ -347,7 +347,8 @@ async function fn3(
   for (let local54 of [...local25.faces, ...local25.kits])
     ((local54.productId = arg10), local14.entities.push(local54));
   ((local25.faces[0].materialId = "marine-plywood"),
-    (local14.assets[materialAssets_a.hash] = materialAssets_a));
+    (local14.assets[materialAssets_MARINE_PLYWOOD_TEXTURE_ASSET.hash] =
+      materialAssets_MARINE_PLYWOOD_TEXTURE_ASSET));
   let local26 = local15.map((arg32) => arg32.id),
     local27 = await new projectContainer_g({
       connectionRecipes: local13,

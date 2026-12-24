@@ -1,0 +1,38 @@
+{
+  "exports": {
+    "a": "MARINE_PLYWOOD_TEXTURE_ASSET",
+    "b": "BUILTIN_MATERIALS",
+    "c": "getFlutedAcrylicAxis",
+    "d": "resolvePartMaterialId",
+    "e": "normalizeMaterialDefinition",
+    "f": "resolveMaterialSwatchDataUrl",
+    "g": "MaterialManager"
+  },
+  "bindings": {
+    "fn1": "clampNumber",
+    "arg1": "value",
+    "arg2": "min",
+    "arg3": "max",
+    "arg4": "fallback",
+    "fn2": "createFlutedTexture",
+    "arg9": "axis",
+    "export_c": "getFlutedAcrylicAxis",
+    "arg5": "material",
+    "fn3": "isValidSwatchColor",
+    "fn4": "createColorSwatchAsync",
+    "fn5": "normalizeHexColor",
+    "fn6": "renderColorSwatch",
+    "arg6": "entity",
+    "arg7": "definition",
+    "arg8": "partIndex",
+    "local1": "part",
+    "local2": "partMaterialId",
+    "arg10": "input",
+    "export_d": "resolvePartMaterialId",
+    "export_e": "normalizeMaterialDefinition",
+    "export_f": "resolveMaterialSwatchDataUrl",
+    "export_g": "MaterialManager",
+    "arg17": "material",
+    "arg18": "onResolved"
+  }
+}

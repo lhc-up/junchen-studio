@@ -17,9 +17,9 @@ import {
 } from "./material-catalog.js";
 import { buildEntityTransformMatrix as modelTransforms_buildEntityTransformMatrix } from "./model-transforms.js";
 import {
-  a as materialAssets_a,
-  b as materialAssets_b,
-  e as materialAssets_e,
+  MARINE_PLYWOOD_TEXTURE_ASSET as materialAssets_MARINE_PLYWOOD_TEXTURE_ASSET,
+  BUILTIN_MATERIALS as materialAssets_BUILTIN_MATERIALS,
+  normalizeMaterialDefinition as materialAssets_normalizeMaterialDefinition,
 } from "./material-assets.js";
 import * as THREE from "three";
 var value1 = "user-photographs:2026-10-28",
@@ -20224,7 +20224,8 @@ function fn106(
     resources: {
       materials: {},
       assets: {
-        [materialAssets_a.hash]: materialAssets_a,
+        [materialAssets_MARINE_PLYWOOD_TEXTURE_ASSET.hash]:
+          materialAssets_MARINE_PLYWOOD_TEXTURE_ASSET,
       },
     },
     doorSpec: local1244,
@@ -43687,7 +43688,9 @@ async function export_Ta(arg1133) {
     for (let [local2067, local2068] of Object.entries(
       local2057.resources.materials,
     ))
-      if (materialAssets_e(local2068).id !== local2067)
+      if (
+        materialAssets_normalizeMaterialDefinition(local2068).id !== local2067
+      )
         throw Error("组件材质ID不一致");
     for (let [local2069, local2070] of Object.entries(
       local2057.resources.assets,
@@ -43719,7 +43722,7 @@ async function export_Ta(arg1133) {
     for (let local2073 of Object.values(local2057.partMaterials || {}))
       if (
         !local2057.resources.materials[local2073] &&
-        !materialAssets_b[local2073]
+        !materialAssets_BUILTIN_MATERIALS[local2073]
       )
         throw Error("组件分件材质缺失");
   }
@@ -65077,7 +65080,8 @@ function fn388(arg3195, { legacyAcrylicCorners: arg3196 = false } = {}) {
     resources: {
       materials: {},
       assets: {
-        [materialAssets_a.hash]: materialAssets_a,
+        [materialAssets_MARINE_PLYWOOD_TEXTURE_ASSET.hash]:
+          materialAssets_MARINE_PLYWOOD_TEXTURE_ASSET,
       },
     },
     drawerSpec: {

@@ -27,8 +27,8 @@ import {
   z as machiningPlan_z,
 } from "../../modules/machining-plan.js";
 import {
-  a as machiningFeatures_a,
-  b as machiningFeatures_b,
+  reconcilePurchaseOverrides as machiningFeatures_reconcilePurchaseOverrides,
+  buildPurchasePlan as machiningFeatures_buildPurchasePlan,
 } from "../../modules/machining-features.js";
 import { b as profileCatalog_b } from "../../modules/profile-catalog.js";
 import { b as dimensionAnchors_b } from "../../modules/dimension-anchors.js";
@@ -36,7 +36,7 @@ import {
   listSpecifiedHardwareRequirements as machiningAccessories_listSpecifiedHardwareRequirements,
   planMachiningAccessories as machiningAccessories_planMachiningAccessories,
 } from "../../modules/machining-accessories.js";
-import { b as meshSlicing_b } from "../../modules/mesh-slicing.js";
+import { MeshFactory as meshSlicing_MeshFactory } from "../../modules/mesh-slicing.js";
 import { l as hardwareGeometry_l } from "../../modules/hardware-geometry.js";
 import {
   canAccessReports as reportAccess_canAccessReports,
@@ -80,8 +80,8 @@ import "../../modules/number-validation.js";
 import "../../modules/material-catalog.js";
 import "../../modules/model-transforms.js";
 import {
-  b as materialAssets_b,
-  c as materialAssets_c,
+  BUILTIN_MATERIALS as materialAssets_BUILTIN_MATERIALS,
+  getFlutedAcrylicAxis as materialAssets_getFlutedAcrylicAxis,
 } from "../../modules/material-assets.js";
 import "../../modules/internal-export-helper.js";
 var fn1 = (arg1) =>
@@ -2367,7 +2367,7 @@ var Class1 = class {
   constructor(arg226, arg227, arg228 = null) {
     ((this.state = arg226),
       (this.app = arg227),
-      (this.geometry = new meshSlicing_b({
+      (this.geometry = new meshSlicing_MeshFactory({
         machining: arg227.machining,
         materials: arg227.materials,
       })),
@@ -3668,9 +3668,12 @@ async function fn21(
     }),
     local543 =
       arg328 ||
-      machiningFeatures_b(
+      machiningFeatures_buildPurchasePlan(
         local542.bom,
-        machiningFeatures_a(local542.bom, arg330.bomPurchase).purchase,
+        machiningFeatures_reconcilePurchaseOverrides(
+          local542.bom,
+          arg330.bomPurchase,
+        ).purchase,
       ),
     local544 = new Class1(arg330, local541, local542.bom);
   try {
@@ -5571,14 +5574,14 @@ function fn47(arg491, arg492, arg493) {
     return null;
   let local782 =
       arg493.materials?.[local781.materialId] ||
-      materialAssets_b[local781.materialId] ||
+      materialAssets_BUILTIN_MATERIALS[local781.materialId] ||
       {},
     local783 = local782.baseMaterialId || local781.baseMaterialId,
     local784 =
       local783 === "marine-plywood" || local781.materialId === "marine-plywood",
     local785 =
-      materialAssets_c(local782) ||
-      materialAssets_c({
+      materialAssets_getFlutedAcrylicAxis(local782) ||
+      materialAssets_getFlutedAcrylicAxis({
         id: local781.materialId,
       }),
     local786 =
@@ -6549,7 +6552,7 @@ function activate_2(arg563) {
               let local1000 = profileCatalog_b(local903, {
                   recipes: local904,
                 }),
-                local1001 = machiningFeatures_a(
+                local1001 = machiningFeatures_reconcilePurchaseOverrides(
                   local1000,
                   local903.bomPurchase,
                 );
@@ -7541,7 +7544,7 @@ function activate_2(arg563) {
                   recipes: local904,
                   ...fn97(),
                 })),
-                  (local932 = machiningFeatures_b(
+                  (local932 = machiningFeatures_buildPurchasePlan(
                     local931,
                     local903.bomPurchase,
                   )),

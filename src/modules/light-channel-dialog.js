@@ -3,14 +3,14 @@
 // 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
 
 import {
-  a as lightChannelSpecs_a,
-  b as lightChannelSpecs_b,
-  c as lightChannelSpecs_c,
-  d as lightChannelSpecs_d,
-  e as lightChannelSpecs_e,
-  f as lightChannelSpecs_f,
-  g as lightChannelSpecs_g,
-  i as lightChannelSpecs_i,
+  LIGHT_CHANNEL_SPECS as lightChannelSpecs_LIGHT_CHANNEL_SPECS,
+  LIGHT_COLOR_PRESETS as lightChannelSpecs_LIGHT_COLOR_PRESETS,
+  resolveLightColorHex as lightChannelSpecs_resolveLightColorHex,
+  describeBoardForLightChannel as lightChannelSpecs_describeBoardForLightChannel,
+  normalizeLightChannelSlot as lightChannelSpecs_normalizeLightChannelSlot,
+  computeLightChannelSlotRect as lightChannelSpecs_computeLightChannelSlotRect,
+  buildLightChannelPlan as lightChannelSpecs_buildLightChannelPlan,
+  applyLightChannelsToBoards as lightChannelSpecs_applyLightChannelsToBoards,
 } from "./light-channel-specs.js";
 import {
   readProjectMemo as projectIdentity_readProjectMemo,
@@ -52,7 +52,10 @@ async function openLightChannelDialog_2(
     );
   let local5 = local3
     .map((arg9) => {
-      let local45 = lightChannelSpecs_d(arg9, local1);
+      let local45 = lightChannelSpecs_describeBoardForLightChannel(
+        arg9,
+        local1,
+      );
       if (!local45) return null;
       let local46 = local45.thickness < 10,
         local47 = local46
@@ -70,7 +73,7 @@ async function openLightChannelDialog_2(
         board: arg9,
         frame: local45,
         slotEnabled: !local46,
-        slot: lightChannelSpecs_e(local45),
+        slot: lightChannelSpecs_normalizeLightChannelSlot(local45),
         wireHoles: local47,
       };
     })
@@ -97,7 +100,7 @@ async function openLightChannelDialog_2(
             arg10,
           ]),
         ),
-        local49 = lightChannelSpecs_g(
+        local49 = lightChannelSpecs_buildLightChannelPlan(
           local1,
           local5.filter((arg11) => arg11.slotEnabled),
           local4.map((arg12) => arg12.id),
@@ -162,7 +165,7 @@ async function openLightChannelDialog_2(
   let local18 = appLogger_m("select", {
     "aria-label": "灯槽规格",
   });
-  for (let local52 of lightChannelSpecs_a)
+  for (let local52 of lightChannelSpecs_LIGHT_CHANNEL_SPECS)
     local18.append(
       appLogger_m("option", {
         value: local52.id,
@@ -257,7 +260,7 @@ async function openLightChannelDialog_2(
       }),
     ),
     local28 = appLogger_m("select", {});
-  for (let local53 of lightChannelSpecs_b)
+  for (let local53 of lightChannelSpecs_LIGHT_COLOR_PRESETS)
     local28.append(
       appLogger_m("option", {
         value: local53.id,
@@ -543,7 +546,10 @@ async function openLightChannelDialog_2(
       let local63 = local16.getContext("2d"),
         local64 = local5[local6],
         { frame: local65, slot: local66 } = local64,
-        local67 = lightChannelSpecs_f(local65, local66),
+        local67 = lightChannelSpecs_computeLightChannelSlotRect(
+          local65,
+          local66,
+        ),
         local68 = local16.width,
         local69 = local16.height,
         local70 = 46;
@@ -599,7 +605,10 @@ async function openLightChannelDialog_2(
           local75 = fn16(local67.cy + local67.h / 2),
           local76 = Math.max(4, local67.w * local71),
           local77 = Math.max(4, local67.h * local71),
-          local78 = lightChannelSpecs_c(local8.colorTemp, local8.colorHex);
+          local78 = lightChannelSpecs_resolveLightColorHex(
+            local8.colorTemp,
+            local8.colorHex,
+          );
         if (
           ((local63.fillStyle =
             local8.housingColor === "silver" ? "#94a3b8" : "#1e293b"),
@@ -785,7 +794,10 @@ async function openLightChannelDialog_2(
       }
     }
     if (local101.slotEnabled) {
-      let local107 = lightChannelSpecs_f(local101.frame, local101.slot),
+      let local107 = lightChannelSpecs_computeLightChannelSlotRect(
+          local101.frame,
+          local101.slot,
+        ),
         local108 = local42.ox + (local107.cx - local107.w / 2) * local42.scale,
         local109 = local42.ox + (local107.cx + local107.w / 2) * local42.scale,
         local110 = local42.oy - (local107.cy + local107.h / 2) * local42.scale,
@@ -1040,7 +1052,10 @@ async function openLightChannelDialog_2(
         }));
     },
     fn11 = () => {
-      let local140 = lightChannelSpecs_c(local8.colorTemp, local8.colorHex);
+      let local140 = lightChannelSpecs_resolveLightColorHex(
+        local8.colorTemp,
+        local8.colorHex,
+      );
       ((local29.hidden = local8.colorTemp !== "custom"),
         (local31.textContent = local8.brightness + "%"),
         local8.enabled
@@ -1149,7 +1164,7 @@ async function openLightChannelDialog_2(
   }),
     (local18.onchange = () => {
       local8.presetId = local18.value;
-      let local148 = lightChannelSpecs_a.find(
+      let local148 = lightChannelSpecs_LIGHT_CHANNEL_SPECS.find(
         (arg38) => arg38.id === local18.value,
       );
       if (local148 && local148.id !== "custom") {
@@ -1243,16 +1258,19 @@ async function openLightChannelDialog_2(
               ((local151.disabled = true),
               (local151.textContent = "正在联动开槽与打孔…"));
             try {
-              let local152 = await lightChannelSpecs_i(arg2, {
-                ...local8,
-                boards: local5.map((arg51) => ({
-                  boardId: arg51.board.id,
-                  slotEnabled: arg51.slotEnabled,
-                  slot: arg51.slot,
-                  wireHoles: arg51.wireHoles,
-                })),
-                holes: local9,
-              });
+              let local152 = await lightChannelSpecs_applyLightChannelsToBoards(
+                arg2,
+                {
+                  ...local8,
+                  boards: local5.map((arg51) => ({
+                    boardId: arg51.board.id,
+                    slotEnabled: arg51.slotEnabled,
+                    slot: arg51.slot,
+                    wireHoles: arg51.wireHoles,
+                  })),
+                  holes: local9,
+                },
+              );
               (projectIdentity_writeProjectMemo(
                 arg2.doc,
                 "light-channel",
