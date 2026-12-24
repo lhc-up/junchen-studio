@@ -29,22 +29,8 @@ if (typeof globalThis.structuredClone !== 'function') {
   };
 }
 
-// 固定独立的用户数据目录，避免与原安装版（中文目录）互相污染。
-const USER_DATA_DIR = process.env.ALU_USER_DATA
-  ? path.resolve(process.env.ALU_USER_DATA)
-  : path.join(app.getPath('appData'), 'junchen-studio');
-// 旧版离线数据目录一次性迁移到新目录，避免升级后丢失本地账号/设置。
-if (!process.env.ALU_USER_DATA) {
-  const legacyUserDataDir = path.join(app.getPath('appData'), 'yujing-aluminum-studio');
-  if (!fs.existsSync(USER_DATA_DIR) && fs.existsSync(legacyUserDataDir)) {
-    try {
-      fs.cpSync(legacyUserDataDir, USER_DATA_DIR, { recursive: true });
-    } catch (error) {
-      console.error('迁移旧用户数据目录失败：', error);
-    }
-  }
-}
-app.setPath('userData', USER_DATA_DIR);
+// 用户数据目录由宿主入口在 ready 前设置（frame/toolkit 宿主持有路径与迁移逻辑）
+const USER_DATA_DIR = app.getPath('userData');
 
 // Electron 22 内置 Node 16 没有 Web Response，app:// 协议适配层使用极简替代
 if (typeof globalThis.Response !== 'function') {
@@ -70,18 +56,7 @@ if (typeof globalThis.Response !== 'function') {
   };
 }
 
-protocol.registerSchemesAsPrivileged([
-  {
-    scheme: 'app',
-    privileges: {
-      standard: true,
-      secure: true,
-      supportFetchAPI: true,
-      corsEnabled: true,
-      stream: true,
-    },
-  },
-]);
+// app:// 特权 scheme 声明由宿主入口在 ready 前完成（见 src/main/index.js）
 
 const FRAME_BUILD = typeof __BC_BUILD__ !== 'undefined' && __BC_BUILD__ ? __BC_BUILD__ : null;
 const FRAME_DEV = !!(FRAME_BUILD && FRAME_BUILD.isPkgDev);
@@ -89,9 +64,12 @@ const PROJECT_ROOT = FRAME_DEV ? process.cwd() : path.resolve(__dirname, '..');
 const IS_PACKAGED = app.isPackaged;
 const DEV_SERVER_URL =
   process.env.ALU_DEV_SERVER_URL || (FRAME_DEV && FRAME_BUILD.devUrl ? FRAME_BUILD.devUrl : '');
-const PRELOAD_PATH = fs.existsSync(path.join(__dirname, '..', 'preload', 'index.js'))
-  ? path.join(__dirname, '..', 'preload', 'index.js')
-  : path.join(__dirname, 'preload.cjs');
+const PRELOAD_PATH =
+  [
+    path.join(app.getAppPath(), 'preload', 'index.js'),
+    path.join(__dirname, '..', 'preload', 'index.js'),
+    path.join(__dirname, 'preload.cjs'),
+  ].find((candidate) => fs.existsSync(candidate)) || path.join(__dirname, 'preload.cjs');
 const SMOKE_TEST = process.env.ALU_SMOKE === '1';
 const SMOKE_SHOW_WINDOW = SMOKE_TEST && process.env.ALU_SMOKE_SHOW === '1';
 
@@ -1434,10 +1412,13 @@ function setupSmokeTest(targetWindow = mainWindow) {
   });
 }
 
-const gotLock = app.requestSingleInstanceLock();
-if (!gotLock) {
-  app.quit();
-} else {
+function startAppRuntime() {
+  const gotLock = app.requestSingleInstanceLock();
+  if (!gotLock) {
+    app.quit();
+    return;
+  }
+  {
   app.on('second-instance', (_event, argv) => {
     const file = extractFileArg(argv);
     if (mainWindow) {
@@ -1501,3 +1482,6 @@ if (!gotLock) {
     app.quit();
   });
 }
+}
+
+module.exports = { startAppRuntime };
