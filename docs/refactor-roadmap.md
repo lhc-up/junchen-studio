@@ -9,7 +9,7 @@
 |---|---|---|---|---|
 | Step 0 | 基线冻结 | 自动化基线脚本 + 12 黄金场景 + 手工清单 | `baseline-v1` | ✅ 完成 |
 | Step 1 | 反混淆 / 源码化 | `dist/`、`plugins/` → `src/main.js` + `src/modules/*.js` + `src/plugins/*`；去 `_0x`、字面量/属性归一化、模块语义文件名与导入别名重写；构建/开发链路切到 `src/`；模块台账与插件 API 文档 | `phase1-source-baseline` | ✅ 完成 |
-| Step 2 | 美化（可读化） | 语义命名（函数/变量/类/导出别名）、JSDoc 与注释、主入口 `src/main.js` 分域拆分、目录分层与清理、开发态示例问题修复 | `phase2-readability-baseline` | ⏳ 待开始 |
+| Step 2 | 美化（可读化） | 语义命名（函数/变量/类/导出别名）、JSDoc 与注释、主入口 `src/main.js` 分域拆分、目录分层与清理、开发态示例问题修复 | `phase2-readability-baseline` | 🔄 进行中（S2.1 第 1~2 批完成：14 个模块） |
 | Step 3 | 框架化 / 工程化 | TypeScript、主流 UI 框架（建议 Vue 3 + TS，仅接管 UI 壳，保留 Three.js/几何/核心模块）、目录架构、Lint/格式化/测试（Vitest/E2E）、插件 SDK 类型、构建发布流水线 | `phase3-framework-baseline` | ⏳ 待开始 |
 
 ## Step 1 已冻结的事实（作为 Step 2 起点）
@@ -56,3 +56,9 @@
 - `npm run package` 产物 + 打包版冒烟通过；
 - `baseline/manual-checklist.md` P0 项在每步收尾时人工回归一次；
 - 黄金文件更新只允许在确认是预期变更后进行，并在提交说明写清原因。
+
+## Step 2 进度记录
+
+- **2026-12-24 · S2.1 第 1 批**（提交 `7fc452c`）：`clone-utils`、`internal-export-helper`、`number-validation`、`project-identity`、`tool-parameters`、`report-styles`、`report-access`、`display-settings` 完成导出与内部绑定语义命名；新增 `scripts/source/semantic-rename.cjs` 与 `scripts/source/names/*.json`（支持幂等复跑、同步更新 importer）。
+- **2026-12-24 · S2.1 第 2 批**（提交 `95212d8`）：`profile-clearance`、`profile-section`、`project-preview`、`dialog-utils`、`polygon-extrusion`、`model-transforms` 完成语义命名。
+- 每批均 `node --check` + `npm run build` + `npm run baseline` 通过（12/12）；下一步继续 S2.1 剩余中小模块与 S2.3 `main.js` 拆分。
