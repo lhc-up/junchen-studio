@@ -14,13 +14,6 @@ const {
   shell,
 } = require('electron');
 
-const { LocalStore, writeFileAtomic } = require('./lib/store.cjs');
-const { extractPreviewPng, decodeProjectJson, normalizeBytes } = require('./lib/yjl.cjs');
-const { createProcessRunner } = require('./lib/processes.cjs');
-const { LocalCatalog, sha256Hex } = require('./lib/catalog.cjs');
-const { QuoteService } = require('./lib/quote.cjs');
-const { LocalAuth } = require('./lib/auth.cjs');
-
 // Electron 22 内置 Node 16 没有 global structuredClone，主进程兜底（仅克隆纯数据对象）
 if (typeof globalThis.structuredClone !== 'function') {
   globalThis.structuredClone = (value) => {
@@ -28,6 +21,13 @@ if (typeof globalThis.structuredClone !== 'function') {
     return JSON.parse(JSON.stringify(value));
   };
 }
+
+const { LocalStore, writeFileAtomic } = require('./lib/store.cjs');
+const { extractPreviewPng, decodeProjectJson, normalizeBytes } = require('./lib/yjl.cjs');
+const { createProcessRunner } = require('./lib/processes.cjs');
+const { LocalCatalog, sha256Hex } = require('./lib/catalog.cjs');
+const { QuoteService } = require('./lib/quote.cjs');
+const { LocalAuth } = require('./lib/auth.cjs');
 
 // 用户数据目录由宿主入口在 ready 前设置（frame/toolkit 宿主持有路径与迁移逻辑）
 const USER_DATA_DIR = app.getPath('userData');
