@@ -9,7 +9,7 @@
 |---|---|---|---|---|
 | Step 0 | 基线冻结 | 自动化基线脚本 + 12 黄金场景 + 手工清单 | `baseline-v1` | ✅ 完成 |
 | Step 1 | 反混淆 / 源码化 | `dist/`、`plugins/` → `src/main.js` + `src/modules/*.js` + `src/plugins/*`；去 `_0x`、字面量/属性归一化、模块语义文件名与导入别名重写；构建/开发链路切到 `src/`；模块台账与插件 API 文档 | `phase1-source-baseline` | ✅ 完成 |
-| Step 2 | 美化（可读化） | 语义命名（函数/变量/类/导出别名）、JSDoc 与注释、主入口 `src/main.js` 分域拆分、目录分层与清理、开发态示例问题修复 | `phase2-readability-baseline` | 🔄 进行中（S2.1 第 1~4 批完成：25 个模块） |
+| Step 2 | 美化（可读化） | 语义命名（函数/变量/类/导出别名）、JSDoc 与注释、主入口 `src/main.js` 分域拆分、目录分层与清理、开发态示例问题修复 | `phase2-readability-baseline` | 🔄 进行中（S2.1 第 1~5 批完成：30 个模块） |
 | Step 3 | 框架化 / 工程化 | TypeScript、主流 UI 框架（建议 Vue 3 + TS，仅接管 UI 壳，保留 Three.js/几何/核心模块）、目录架构、Lint/格式化/测试（Vitest/E2E）、插件 SDK 类型、构建发布流水线 | `phase3-framework-baseline` | ⏳ 待开始 |
 
 ## Step 1 已冻结的事实（作为 Step 2 起点）
@@ -65,3 +65,4 @@
 
 - **2026-12-24 · S2.1 第 3 批**（提交 `56ad7a3`）：`connection-machining`、`contour-geometry`、`machining-accessories`、`profile-placement-solver`、`text-geometry`、`product-instance` 完成语义命名。
 - **2026-12-24 · S2.1 第 4 批**：`machining-features`、`profile-machining-mesh`、`material-assets`、`light-channel-specs`、`mesh-slicing` 完成语义命名。
+- **2026-12-24 · S2.1 第 5 批**：`product-templates`、`profile-catalog`、`dimension-anchors`、`export-cad`、`text-dialog` 完成语义命名。

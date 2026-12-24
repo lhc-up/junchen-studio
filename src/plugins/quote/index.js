@@ -2,7 +2,7 @@
 // 职责：沿用原六页报价界面；离线版在本机完成计算与 Excel 导出。
 // 依赖：无；API 契约见 docs/plugin-api.md
 
-import { b as profileCatalog_b } from "../../modules/profile-catalog.js";
+import { computeProfileCatalogBom as profileCatalog_computeProfileCatalogBom } from "../../modules/profile-catalog.js";
 import "../../modules/hardware-geometry.js";
 import "../../modules/panel-geometry.js";
 import "../../modules/hardware-catalog.js";
@@ -196,7 +196,7 @@ function fn10(arg38, arg39 = "model") {
     ),
     local23 = new Map(local22.map((arg41) => [arg41.id, arg41])),
     local24 = [...local23.keys()],
-    local25 = profileCatalog_b(local20, {
+    local25 = profileCatalog_computeProfileCatalogBom(local20, {
       recipes: arg38.viewport.app.connectionRecipes,
       entityIds: local24,
     }),

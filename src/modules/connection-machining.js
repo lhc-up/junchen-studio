@@ -11,7 +11,7 @@ import {
   f as machiningPlan_f,
   s as machiningPlan_s,
 } from "./machining-plan.js";
-import { b as profileCatalog_b } from "./profile-catalog.js";
+import { computeProfileCatalogBom as profileCatalog_computeProfileCatalogBom } from "./profile-catalog.js";
 import {
   canAccessReports as reportAccess_canAccessReports,
   canPreviewReports as reportAccess_canPreviewReports,
@@ -102,7 +102,7 @@ async function exportConnectionMachiningDrawings(
           arg8 === void 0 &&
           arg9 === void 0 &&
           (local8.profileSummary = machiningPlan_s(
-            profileCatalog_b(local4, {
+            profileCatalog_computeProfileCatalogBom(local4, {
               recipes: arg7.connectionRecipes,
             }),
           )),

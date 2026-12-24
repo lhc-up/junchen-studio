@@ -1,0 +1,8 @@
+{
+  "exports": {
+    "collectSceneMeshes": "collectSceneMeshes",
+    "exportStep": "exportStep",
+    "exportMaycadScene": "exportMaycadScene"
+  },
+  "bindings": {}
+}

@@ -1,0 +1,10 @@
+{
+  "exports": {
+    "openTextDialog": "openTextDialog"
+  },
+  "bindings": {
+    "value1": "TEXT_STYLE_PRESETS",
+    "arg1": "app",
+    "arg2": "editingEntity"
+  }
+}

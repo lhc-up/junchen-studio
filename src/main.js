@@ -18,8 +18,8 @@ import {
 } from "./modules/drawer-dialog-core.js";
 import { reconcilePurchaseOverrides as machiningFeatures_reconcilePurchaseOverrides } from "./modules/machining-features.js";
 import {
-  a as profileCatalog_a,
-  b as profileCatalog_b,
+  createDrawerReferenceProfiles as profileCatalog_createDrawerReferenceProfiles,
+  computeProfileCatalogBom as profileCatalog_computeProfileCatalogBom,
 } from "./modules/profile-catalog.js";
 import { DisplaySettingsController as displaySettings_DisplaySettingsController } from "./modules/display-settings.js";
 import {
@@ -18607,9 +18607,11 @@ function fn110(arg1227, arg1228, arg1229) {
   let local2691 = arg1227.definitions[arg1228?.componentId],
     local2692 = local2691?.meshData?.parts?.[arg1229];
   if (local2692?.role !== "reference-profile") return null;
-  let local2693 = profileCatalog_a(local2691, arg1228, arg1227).find(
-    (arg1230) => arg1230.partIndex === arg1229,
-  );
+  let local2693 = profileCatalog_createDrawerReferenceProfiles(
+    local2691,
+    arg1228,
+    arg1227,
+  ).find((arg1230) => arg1230.partIndex === arg1229);
   return local2693
     ? {
         member: local2693,
@@ -18658,7 +18660,11 @@ function fn111(arg1231, arg1232, arg1233) {
   );
 }
 function fn112(arg1234, arg1235, arg1236, arg1237) {
-  let local2697 = profileCatalog_a(arg1236, arg1235, arg1234.doc.state);
+  let local2697 = profileCatalog_createDrawerReferenceProfiles(
+    arg1236,
+    arg1235,
+    arg1234.doc.state,
+  );
   if (!local2697.length) return null;
   let local2698 =
       arg1234.drawerPartSelection?.entityId === arg1235.id
@@ -24639,7 +24645,7 @@ async function fn148(arg1612) {
 }
 function fn149(arg1614) {
   if (!arg1614.bomPurchase?.overrides?.length) return null;
-  let local3332 = profileCatalog_b(arg1614, {
+  let local3332 = profileCatalog_computeProfileCatalogBom(arg1614, {
     recipes: value43.connectionRecipes,
   });
   return machiningFeatures_reconcilePurchaseOverrides(

@@ -30,8 +30,8 @@ import {
   reconcilePurchaseOverrides as machiningFeatures_reconcilePurchaseOverrides,
   buildPurchasePlan as machiningFeatures_buildPurchasePlan,
 } from "../../modules/machining-features.js";
-import { b as profileCatalog_b } from "../../modules/profile-catalog.js";
-import { b as dimensionAnchors_b } from "../../modules/dimension-anchors.js";
+import { computeProfileCatalogBom as profileCatalog_computeProfileCatalogBom } from "../../modules/profile-catalog.js";
+import { collectAutoDimensionGroups as dimensionAnchors_collectAutoDimensionGroups } from "../../modules/dimension-anchors.js";
 import {
   listSpecifiedHardwareRequirements as machiningAccessories_listSpecifiedHardwareRequirements,
   planMachiningAccessories as machiningAccessories_planMachiningAccessories,
@@ -1597,7 +1597,7 @@ function fn13(
   arg136,
   { recipes: arg137, settings: arg138 = arg136.assemblyManual } = {},
 ) {
-  let local153 = profileCatalog_b(arg136, {
+  let local153 = profileCatalog_computeProfileCatalogBom(arg136, {
       recipes: arg137,
     }),
     local154 = arg136.entities.filter(fn10),
@@ -2401,7 +2401,7 @@ var Class1 = class {
       (this.connectionIds = new Map()));
     let local301 = (
       arg228 ||
-      profileCatalog_b(arg226, {
+      profileCatalog_computeProfileCatalogBom(arg226, {
         recipes: arg227.connectionRecipes,
       })
     ).rows;
@@ -3789,7 +3789,7 @@ async function fn21(
             arg351 === "front"
               ? [0, local559 - 10000, local563]
               : [local559 - 10000, 0, local563],
-          local565 = dimensionAnchors_b(local562, {
+          local565 = dimensionAnchors_collectAutoDimensionGroups(local562, {
             cameraPosition: local564,
           }).flatMap((arg357) =>
             arg357.dimensions
@@ -6549,9 +6549,12 @@ function activate_2(arg563) {
             local904 = arg563.viewport.app.connectionRecipes;
           try {
             if (local903.bomPurchase?.overrides?.length) {
-              let local1000 = profileCatalog_b(local903, {
-                  recipes: local904,
-                }),
+              let local1000 = profileCatalog_computeProfileCatalogBom(
+                  local903,
+                  {
+                    recipes: local904,
+                  },
+                ),
                 local1001 = machiningFeatures_reconcilePurchaseOverrides(
                   local1000,
                   local903.bomPurchase,
@@ -7540,7 +7543,7 @@ function activate_2(arg563) {
             },
             fn106 = () => {
               try {
-                ((local931 = profileCatalog_b(local903, {
+                ((local931 = profileCatalog_computeProfileCatalogBom(local903, {
                   recipes: local904,
                   ...fn97(),
                 })),

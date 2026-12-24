@@ -23,7 +23,7 @@ import { l as materialCatalog_l } from "./material-catalog.js";
 import { buildEntityTransformMatrix as modelTransforms_buildEntityTransformMatrix } from "./model-transforms.js";
 import { BUILTIN_MATERIALS as materialAssets_BUILTIN_MATERIALS } from "./material-assets.js";
 import * as THREE from "three";
-var value1 = new Set(["line", "curve", "guide", "dimension"]),
+var NON_ENTITY_TYPES = new Set(["line", "curve", "guide", "dimension"]),
   value2 = {
     20: 14,
     30: 16,
@@ -409,52 +409,52 @@ function fn17(arg58, arg59) {
       "位置 " + arg62.position + " " + arg62.name + " × " + arg62.quantity,
   );
 }
-function export_a(
-  arg63,
-  arg64,
-  arg65 = {
+function createDrawerReferenceProfiles(
+  definition,
+  entity_2,
+  context = {
     materials: {},
   },
 ) {
-  if (!arg63?.drawerSpec || !arg64) return [];
+  if (!definition?.drawerSpec || !entity_2) return [];
   let local49 = {
       ...materialAssets_BUILTIN_MATERIALS,
-      ...arg63.resources?.materials,
-      ...arg65.materials,
+      ...definition.resources?.materials,
+      ...context.materials,
     },
     local50 = 0;
-  for (let local53 of arg65.entities || []) {
+  for (let local53 of context.entities || []) {
     let local54 = String(local53?.partNumber || "").match(/^P(\d+)$/i);
     local54 && (local50 = Math.max(local50, Number(local54[1])));
   }
   let local51 = 0;
-  for (let local55 of arg65.entities || []) {
-    if (local55.id === arg64.id) break;
-    let local56 = arg65.definitions?.[local55.componentId];
+  for (let local55 of context.entities || []) {
+    if (local55.id === entity_2.id) break;
+    let local56 = context.definitions?.[local55.componentId];
     local56?.drawerSpec &&
       (local51 += (local56.meshData?.parts || []).filter(
         (arg66) => arg66.role === "reference-profile",
       ).length);
   }
   let local52 = 0;
-  return (arg63.meshData?.parts || []).flatMap((arg67, arg68) => {
+  return (definition.meshData?.parts || []).flatMap((arg67, arg68) => {
     if (arg67.role !== "reference-profile") return [];
     let local57 = arg67.cutSize?.[0];
     if (!Number.isFinite(local57) || local57 <= 0)
       throw Error("抽屉型材长度无效，无法导出");
     let local58 =
-      arg64.partMaterials?.[String(arg68)] ||
-      arg64.materialId ||
-      arg63.partMaterials?.[String(arg68)] ||
-      arg63.materialId ||
+      entity_2.partMaterials?.[String(arg68)] ||
+      entity_2.materialId ||
+      definition.partMaterials?.[String(arg68)] ||
+      definition.materialId ||
       "aluminum-natural";
     local52++;
     let local59 = local50 + local51 + local52,
       local60 = arg67.cutSize[1] + "x" + arg67.cutSize[2] + ", 4F, LP";
     return [
       {
-        id: arg64.id + ":rod:" + (arg68 + 1),
-        parentId: arg64.id,
+        id: entity_2.id + ":rod:" + (arg68 + 1),
+        parentId: entity_2.id,
         partIndex: arg68,
         partNumber: "P" + String(local59).padStart(3, "0"),
         length: local57,
@@ -465,7 +465,7 @@ function export_a(
         code:
           arg67.profileSourceId === "bda457307048856dc1e44123"
             ? "1.10.020020.43LP"
-            : arg63.sku,
+            : definition.sku,
         stockName:
           local60 +
           "｜" +
@@ -486,45 +486,47 @@ function export_a(
     ];
   });
 }
-function export_b(
-  arg69,
+function computeProfileCatalogBom(
+  doc,
   {
-    recipes: arg70,
-    metadata: arg72 = {},
-    stockLength: arg73 = 6000,
-    kerf: arg74 = 3.5,
-    entityIds: arg71,
+    recipes: recipes_2,
+    metadata: metadata_2 = {},
+    stockLength: stockLength_2 = 6000,
+    kerf: kerf_2 = 3.5,
+    entityIds: entityIds_2,
   } = {},
 ) {
   if (
-    !arg69 ||
-    !Array.isArray(arg69.entities) ||
-    !arg69.definitions ||
-    !Array.isArray(arg69.connections || [])
+    !doc ||
+    !Array.isArray(doc.entities) ||
+    !doc.definitions ||
+    !Array.isArray(doc.connections || [])
   )
     throw Error("工程结构不完整，无法导出清单");
   if (
-    !Number.isFinite(arg73) ||
-    arg73 <= 0 ||
-    !Number.isFinite(arg74) ||
-    arg74 < 0
+    !Number.isFinite(stockLength_2) ||
+    stockLength_2 <= 0 ||
+    !Number.isFinite(kerf_2) ||
+    kerf_2 < 0
   )
     throw Error("原料长必须为正数，锯缝必须为非负数");
-  let local61 = new Set(arg71 || arg69.entities.map((arg75) => arg75.id)),
-    local62 = arg69.entities.filter(
+  let local61 = new Set(entityIds_2 || doc.entities.map((arg75) => arg75.id)),
+    local62 = doc.entities.filter(
       (arg76) =>
-        local61.has(arg76.id) && !arg76.hidden && !value1.has(arg76.type),
+        local61.has(arg76.id) &&
+        !arg76.hidden &&
+        !NON_ENTITY_TYPES.has(arg76.type),
     ),
     local63 = new Map(local62.map((arg77) => [arg77.id, arg77])),
     local64 = local62.filter(
-      (arg78) => arg69.definitions[arg78.componentId]?.kind === "profile",
+      (arg78) => doc.definitions[arg78.componentId]?.kind === "profile",
     );
   for (let local90 of local64)
     if (!Number.isFinite(local90.length) || local90.length <= 0)
       throw Error(
         "型材 " + (local90.partNumber || local90.id) + " 长度无效，无法导出",
       );
-  let local65 = hardwareGeometry_v(arg69, arg70, {
+  let local65 = hardwareGeometry_v(doc, recipes_2, {
       ownerIds: local64.map((arg79) => arg79.id),
     }),
     local66 = local65.issues.filter(
@@ -546,7 +548,7 @@ function export_b(
         (local68.has(arg82) || local68.set(arg82, new Set()),
         local68.get(arg82).add(arg83));
     };
-  for (let local93 of arg69.connections || []) {
+  for (let local93 of doc.connections || []) {
     let local94 = [
       local93.srcEntityId,
       local93.dstEntityId,
@@ -581,9 +583,8 @@ function export_b(
       boards: [],
     },
     local70 = local62.filter((arg85) => arg85.sourceAssemblyPart),
-    fn20 = (arg86) =>
-      arg69.definitions[arg86.componentId]?.meshData?.parts?.[0],
-    local71 = panelGeometry_d(arg69),
+    fn20 = (arg86) => doc.definitions[arg86.componentId]?.meshData?.parts?.[0],
+    local71 = panelGeometry_d(doc),
     local72 = new Map(local71.boards.map((arg87) => [arg87.id, arg87])),
     local73 = new Map(local71.boards.map((arg88) => [arg88.entityId, arg88])),
     local74 = new Map(
@@ -623,10 +624,10 @@ function export_b(
   let local76 = new Map(),
     local77 = new Map();
   for (let local106 of local62) {
-    let local107 = arg69.definitions[local106.componentId];
+    let local107 = doc.definitions[local106.componentId];
     (local107?.cornerBracketProductCode && geometryCore_g(local107),
       local107?.slotPlateSpec && geometryCore_w(local107));
-    let local108 = fn10(local106, local107, arg69),
+    let local108 = fn10(local106, local107, doc),
       local109 = fn15(local106, local107),
       local110 = local107?.kind === "profile",
       local111 =
@@ -641,7 +642,7 @@ function export_b(
           : null,
         local149 =
           (local106.drawerHandleMount?.drawerKind ||
-            arg69.definitions[local148?.componentId]?.drawerSpec?.kind) ===
+            doc.definitions[local148?.componentId]?.drawerSpec?.kind) ===
           "aluminum-acrylic",
         local150 = local147.holeCount === 1 ? 1 : 2;
       (local69.accessories.push({
@@ -813,7 +814,7 @@ function export_b(
         if (local167 && local152.thread === 5) {
           let local170 = local106.shaftGuardMountSeries;
           if (!local170 && local106.groupId) {
-            let local171 = arg69.entities.filter(
+            let local171 = doc.entities.filter(
               (arg95) =>
                 arg95.groupId === local106.groupId &&
                 Number.isInteger(arg95.shaftGuardMountSeries),
@@ -951,7 +952,7 @@ function export_b(
       let local178 = local106.sourceAssemblyPart,
         local179 = local107?.meshData?.parts?.[0],
         local180 = local179?.role || local178.role,
-        local181 = arg69.definitions[local178.sourceComponentId],
+        local181 = doc.definitions[local178.sourceComponentId],
         local182 = local178.sourceSku || local181?.sku || "—",
         local183 = local179?.cutSize,
         local184 =
@@ -1361,9 +1362,9 @@ function export_b(
       for (let [local220, local221] of local107.meshData.parts.entries())
         if (["left", "right", "bottom", "top"].includes(local221.role)) {
           let local222 =
-              arg69.entities
+              doc.entities
                 .filter(
-                  (arg105) => arg69.definitions[arg105.componentId]?.doorSpec,
+                  (arg105) => doc.definitions[arg105.componentId]?.doorSpec,
                 )
                 .findIndex((arg106) => arg106.id === local106.id) + 1,
             local223 = local221.role,
@@ -1498,7 +1499,7 @@ function export_b(
     }
     if (local107?.railAccessorySpec) {
       let local229 = local107.railAccessorySpec,
-        local230 = geometryCore_U(arg69, local106),
+        local230 = geometryCore_U(doc, local106),
         local231 = [
           local230.installed
             ? "已绑定固定纵梁与移动件；安装孔和紧固件需按实物核验"
@@ -1508,7 +1509,7 @@ function export_b(
           ? local63.get(local106.railMount.fixedHostId)
           : null,
         local233 = String(
-          arg69.definitions[local232?.componentId]?.abstractId || "",
+          doc.definitions[local232?.componentId]?.abstractId || "",
         ).match(/^PROF(20|30|40)-/),
         local234 = local233 ? Number(local233[1]) : local229.series,
         local235 =
@@ -1590,9 +1591,9 @@ function export_b(
       let local239 =
           "抽屉" +
           String(
-            (arg69.entities || [])
+            (doc.entities || [])
               .filter(
-                (arg108) => arg69.definitions[arg108.componentId]?.drawerSpec,
+                (arg108) => doc.definitions[arg108.componentId]?.drawerSpec,
               )
               .findIndex((arg109) => arg109.id === local106.id) + 1,
           ).padStart(2, "0"),
@@ -1773,7 +1774,11 @@ function export_b(
           }
         }
       if (local107.drawerSpec.version >= 2)
-        for (let local256 of export_a(local107, local106, arg69)) {
+        for (let local256 of createDrawerReferenceProfiles(
+          local107,
+          local106,
+          doc,
+        )) {
           let local257 = local256.lengthMm,
             local258 =
               local256.tappedEnds === 2
@@ -1853,7 +1858,7 @@ function export_b(
       let local242 =
           local107.drawerSpec.kind === "aluminum-acrylic" &&
           local107.drawerSpec.version >= 4
-            ? geometryCore_Qb(arg69, local106)
+            ? geometryCore_Qb(doc, local106)
             : null,
         local243 = local107.drawerBom.hardware.filter(
           (arg121) => arg121.role === "rail-screw" && arg121.quantity < 8,
@@ -2113,7 +2118,7 @@ function export_b(
       local131 = local107?.localFloorSpec,
       local132 =
         local131 &&
-        arg69.connections?.find(
+        doc.connections?.find(
           (arg138) =>
             arg138.kind === "floor-mount" &&
             arg138.connectorEntityIds?.includes(local106.id),
@@ -2566,7 +2571,7 @@ function export_b(
       status: "",
       kind: "drawer-slide-pair",
     });
-  for (let local281 of arg69.connections || []) {
+  for (let local281 of doc.connections || []) {
     if (local281.kind === "end-cap") {
       if (
         !local63.has(local281.hostEntityId) ||
@@ -2903,7 +2908,7 @@ function export_b(
         name: local314.name,
         quantity: local314.recordQuantities.get(local315.id),
       });
-  for (let local317 of arg69.connections || [])
+  for (let local317 of doc.connections || [])
     if (
       local317.purpose !== "machining-plan" ||
       ["end-cap", "floor-mount"].includes(local317.kind)
@@ -3006,7 +3011,7 @@ function export_b(
         ? "含面积待确认板件"
         : "已计算",
     },
-    local87 = fn16(local84, arg73, arg74),
+    local87 = fn16(local84, stockLength_2, kerf_2),
     local88 = new Date(),
     local89 =
       local88.getFullYear() +
@@ -3016,13 +3021,13 @@ function export_b(
       String(local88.getDate()).padStart(2, "0");
   return {
     meta: {
-      project: fn4(arg72.project || arg69.name || ""),
-      customer: fn4(arg72.customer),
-      size: fn12(local62, arg69),
-      designer: fn4(arg72.designer),
-      phone: fn4(arg72.phone),
-      date: fn4(arg72.date || local89),
-      scope: arg71 ? "选定可见实体" : "整个工程（仅可见实体）",
+      project: fn4(metadata_2.project || doc.name || ""),
+      customer: fn4(metadata_2.customer),
+      size: fn12(local62, doc),
+      designer: fn4(metadata_2.designer),
+      phone: fn4(metadata_2.phone),
+      date: fn4(metadata_2.date || local89),
+      scope: entityIds_2 ? "选定可见实体" : "整个工程（仅可见实体）",
     },
     sections: local78,
     rows: local79,
@@ -3031,4 +3036,4 @@ function export_b(
     issues: local66,
   };
 }
-export { export_a as a, export_b as b };
+export { createDrawerReferenceProfiles, computeProfileCatalogBom };

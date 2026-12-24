@@ -11,7 +11,7 @@ import {
 import { b as materialCatalog_b } from "./material-catalog.js";
 import { buildEntityTransformMatrix as modelTransforms_buildEntityTransformMatrix } from "./model-transforms.js";
 import * as THREE from "three";
-var value1 = 0.01,
+var POINT_EPSILON = 0.01,
   fn1 = (arg1, arg2, arg3) => arg1.clone().addScaledVector(arg2, arg3),
   fn2 = (arg4, arg5 = null, arg6 = null) => {
     let local1 = {
@@ -40,7 +40,8 @@ function fn3(arg7, arg8, arg9, arg10, arg11) {
       local11 = arg11.min[local8],
       local12 = arg11.max[local8];
     if (Math.abs(local10) < 1e-12) {
-      if (local9 < local11 - value1 || local9 > local12 + value1) return null;
+      if (local9 < local11 - POINT_EPSILON || local9 > local12 + POINT_EPSILON)
+        return null;
       continue;
     }
     let local13 = (local11 - local9) / local10,
@@ -49,7 +50,7 @@ function fn3(arg7, arg8, arg9, arg10, arg11) {
       (local13 > local14 && ([local13, local14] = [local14, local13]),
       (local6 = Math.max(local6, local13)),
       (local7 = Math.min(local7, local14)),
-      local7 - local6 < value1 / Math.max(arg9.distanceTo(arg10), 1))
+      local7 - local6 < POINT_EPSILON / Math.max(arg9.distanceTo(arg10), 1))
     )
       return null;
   }
@@ -74,7 +75,7 @@ function fn4(arg12, arg13) {
       );
   if (arg12.type !== "face") return [];
   let local16 = [arg12.polygon, ...(arg12.holes || [])],
-    local17 = Math.abs(arg12.depth) > value1 ? [0, arg12.depth] : [0],
+    local17 = Math.abs(arg12.depth) > POINT_EPSILON ? [0, arg12.depth] : [0],
     local18 = [];
   for (let local19 of local16) {
     for (let local20 of local17)
@@ -101,9 +102,9 @@ function fn5(arg17, arg18, arg19, arg20) {
     local27 = Math.min(0, local26),
     local28 = Math.max(0, local26);
   if (
-    Math.abs(local24.z - local25.z) > value1 ||
-    local24.z < local27 - value1 ||
-    local24.z > local28 + value1
+    Math.abs(local24.z - local25.z) > POINT_EPSILON ||
+    local24.z < local27 - POINT_EPSILON ||
+    local24.z > local28 + POINT_EPSILON
   )
     return null;
   let local29 = [arg17.polygon, ...(arg17.holes || [])],
@@ -181,8 +182,8 @@ function fn6(arg27, arg28, arg29, arg30) {
     local62 = local56.dot(local57),
     local63 = local58 * local60 - local59 * local59;
   if (
-    local58 < value1 * value1 ||
-    local60 < value1 * value1 ||
+    local58 < POINT_EPSILON * POINT_EPSILON ||
+    local60 < POINT_EPSILON * POINT_EPSILON ||
     Math.abs(local63) < 1e-12
   )
     return null;
@@ -194,11 +195,11 @@ function fn6(arg27, arg28, arg29, arg30) {
     local65 > 1 + 0.000001
     ? null
     : fn1(arg27, local55, local64).distanceTo(fn1(arg29, local56, local65)) <
-        value1
+        POINT_EPSILON
       ? Math.max(0, Math.min(1, local64))
       : null;
 }
-var fn7 = (arg31, arg32) => Math.abs(arg31 - arg32) < 0.00001,
+var almostEqual = (arg31, arg32) => Math.abs(arg31 - arg32) < 0.00001,
   fn8 = (arg33) =>
     arg33
       .sort(
@@ -210,35 +211,36 @@ var fn7 = (arg31, arg32) => Math.abs(arg31 - arg32) < 0.00001,
           ),
       )
       .filter(
-        (arg36, arg37, arg38) => !arg37 || !fn7(arg36.t, arg38[arg37 - 1].t),
+        (arg36, arg37, arg38) =>
+          !arg37 || !almostEqual(arg36.t, arg38[arg37 - 1].t),
       );
-function export_a(
-  arg39,
-  arg40,
-  arg41,
+function createBatchDimensionsAlongBaseline(
+  doc,
+  startPoint,
+  endPoint,
   {
-    selectedIds: arg42 = [],
-    editingGroup: arg43 = null,
-    mode: arg44 = "net",
+    selectedIds: selectedIds_2 = [],
+    editingGroup: editingGroup_2 = null,
+    mode: mode_2 = "net",
   } = {},
 ) {
-  if (!["net", "continuous"].includes(arg44)) throw Error("未知批量尺寸模式");
+  if (!["net", "continuous"].includes(mode_2)) throw Error("未知批量尺寸模式");
   let local66 =
-      arg40 instanceof THREE.Vector3
-        ? arg40.clone()
-        : new THREE.Vector3(...arg40),
+      startPoint instanceof THREE.Vector3
+        ? startPoint.clone()
+        : new THREE.Vector3(...startPoint),
     local67 =
-      arg41 instanceof THREE.Vector3
-        ? arg41.clone()
-        : new THREE.Vector3(...arg41),
+      endPoint instanceof THREE.Vector3
+        ? endPoint.clone()
+        : new THREE.Vector3(...endPoint),
     local68 = local67.clone().sub(local66),
     local69 = local68.length();
-  if (local69 < value1) throw Error("批量尺寸基线两端不能重合");
-  let local70 = new Set(arg42),
-    local71 = arg39.entities.filter(
+  if (local69 < POINT_EPSILON) throw Error("批量尺寸基线两端不能重合");
+  let local70 = new Set(selectedIds_2),
+    local71 = doc.entities.filter(
       (arg45) =>
         !arg45.hidden &&
-        (!arg43 || arg45.groupId === arg43) &&
+        (!editingGroup_2 || arg45.groupId === editingGroup_2) &&
         (!local70.size || local70.has(arg45.id)),
     ),
     local72 = [],
@@ -248,13 +250,13 @@ function export_a(
       local79 = false;
     if (
       local77.type === "component" &&
-      arg39.definitions[local77.componentId]?.kind === "profile"
+      doc.definitions[local77.componentId]?.kind === "profile"
     ) {
       let local80 = new THREE.Vector3(0, 0, 1)
         .applyQuaternion(new THREE.Quaternion(...local77.quaternion))
         .normalize();
       local79 = Math.abs(local80.dot(local68.clone().normalize())) > 0.9999;
-      let local81 = arg39.definitions[local77.componentId],
+      let local81 = doc.definitions[local77.componentId],
         local82 = local81.bounds || local81.meshData?.bounds;
       local82 &&
         (local78 = {
@@ -268,19 +270,20 @@ function export_a(
           max: local77.size,
         });
     if (local78) {
-      let local83 = fn3(local77, arg39, local66, local67, local78);
+      let local83 = fn3(local77, doc, local66, local67, local78);
       if (local83) {
         if (local79) {
           let local84 = geometryCore_O(
             local77,
-            arg39.definitions[local77.componentId],
+            doc.definitions[local77.componentId],
           );
           for (let local85 of [local84.start, local84.end]) {
             let local86 =
               local85.clone().sub(local66).dot(local68) / local68.lengthSq();
             local86 >= -1e-8 &&
               local86 <= 1 + 1e-8 &&
-              (fn7(local86, local83.lo) || fn7(local86, local83.hi)) &&
+              (almostEqual(local86, local83.lo) ||
+                almostEqual(local86, local83.hi)) &&
               local73.push({
                 t: Math.max(0, Math.min(1, local86)),
                 entity: local77,
@@ -291,13 +294,13 @@ function export_a(
       continue;
     }
     if (local77.type === "face") {
-      let local87 = fn5(local77, arg39, local66, local67);
+      let local87 = fn5(local77, doc, local66, local67);
       if (local87) {
         local72.push(...local87);
         continue;
       }
     }
-    for (let [local88, local89] of fn4(local77, arg39)) {
+    for (let [local88, local89] of fn4(local77, doc)) {
       let local90 = fn6(local66, local67, local88, local89);
       local90 !== null &&
         local73.push({
@@ -310,7 +313,7 @@ function export_a(
   let local74 = [];
   for (let local91 of local72) {
     let local92 = local74.at(-1);
-    local92 && local91.lo <= local92.hi + value1 / local69
+    local92 && local91.lo <= local92.hi + POINT_EPSILON / local69
       ? local91.hi > local92.hi &&
         ((local92.hi = local91.hi), (local92.endOwner = local91.entity))
       : local74.push({
@@ -348,37 +351,37 @@ function export_a(
       local96 = (local94.t + local95.t) / 2,
       local97 = local74.some(
         (arg49) =>
-          local96 > arg49.lo - value1 / local69 &&
-          local96 < arg49.hi + value1 / local69,
+          local96 > arg49.lo - POINT_EPSILON / local69 &&
+          local96 < arg49.hi + POINT_EPSILON / local69,
       );
-    (local95.t - local94.t) * local69 < value1 ||
-      (arg44 === "net" && local97) ||
+    (local95.t - local94.t) * local69 < POINT_EPSILON ||
+      (mode_2 === "net" && local97) ||
       local76.push({
-        kind: arg44 === "net" ? "net" : "continuous",
+        kind: mode_2 === "net" ? "net" : "continuous",
         value: (local95.t - local94.t) * local69,
         a: fn1(local66, local68, local94.t),
         b: fn1(local66, local68, local95.t),
-        first: fn2(fn1(local66, local68, local94.t), local94.entity, arg39),
-        second: fn2(fn1(local66, local68, local95.t), local95.entity, arg39),
+        first: fn2(fn1(local66, local68, local94.t), local94.entity, doc),
+        second: fn2(fn1(local66, local68, local95.t), local95.entity, doc),
       });
   }
   return {
-    mode: arg44,
+    mode: mode_2,
     spans: local76,
     total: {
       kind: "total",
       value: local69,
       a: local66,
       b: local67,
-      first: fn2(local66, local75[0]?.entity, arg39),
-      second: fn2(local67, local75.at(-1)?.entity, arg39),
+      first: fn2(local66, local75[0]?.entity, doc),
+      second: fn2(local67, local75.at(-1)?.entity, doc),
     },
     occupied: local74,
     unsupported: local71
       .filter(
         (arg50) =>
           arg50.type === "component" &&
-          arg39.definitions[arg50.componentId]?.kind !== "profile",
+          doc.definitions[arg50.componentId]?.kind !== "profile",
       )
       .map((arg51) => arg51.id),
   };
@@ -486,7 +489,7 @@ function fn14(
       ) || local106[0],
     local121 = [],
     fn20 = (arg90, arg91, arg92, arg93, arg94, arg95, arg96 = "") => {
-      arg91.distanceTo(arg92) < value1 ||
+      arg91.distanceTo(arg92) < POINT_EPSILON ||
         local121.push({
           kind: arg90,
           cellKey: arg96,
@@ -563,12 +566,12 @@ function fn14(
     let local133 = (local127.inner[0] + local127.inner[1]) / 2,
       local134 = (local127.inner[2] + local127.inner[3]) / 2,
       local135 = local127.normalCenter,
-      local136 = export_a(
+      local136 = createBatchDimensionsAlongBaseline(
         local122,
         fn9(local127, local127.outer[0], local134, local135),
         fn9(local127, local127.outer[1], local134, local135),
       ),
-      local137 = export_a(
+      local137 = createBatchDimensionsAlongBaseline(
         local122,
         fn9(local127, local133, local127.outer[2], local135),
         fn9(local127, local133, local127.outer[3], local135),
@@ -618,25 +621,25 @@ function fn14(
     dimensions: local121,
   };
 }
-function export_b(arg105, arg106 = {}) {
-  let local144 = arg106.selectedIds?.length
-      ? arg106.selectedIds
-      : arg106.visibleIds || arg105.entities.map((arg107) => arg107.id),
+function collectAutoDimensionGroups(doc_2, options = {}) {
+  let local144 = options.selectedIds?.length
+      ? options.selectedIds
+      : options.visibleIds || doc_2.entities.map((arg107) => arg107.id),
     local145 = new Set(
       local144.filter((arg108) => {
-        let local147 = arg105.entities.find((arg109) => arg109.id === arg108);
+        let local147 = doc_2.entities.find((arg109) => arg109.id === arg108);
         return (
           local147?.type === "component" &&
           !local147.hidden &&
-          arg105.definitions[local147.componentId]?.kind === "profile"
+          doc_2.definitions[local147.componentId]?.kind === "profile"
         );
       }),
     ),
     local146 = [];
   for (; local145.size;) {
     let local148 = local145.values().next().value,
-      local149 = fn14(arg105, {
-        ...arg106,
+      local149 = fn14(doc_2, {
+        ...options,
         selectedIds: [local148],
       });
     if ((local145.delete(local148), !!local149)) {
@@ -751,4 +754,4 @@ function fn15(arg110, arg111, arg112) {
   }
   return false;
 }
-export { export_a as a, export_b as b };
+export { createBatchDimensionsAlongBaseline, collectAutoDimensionGroups };

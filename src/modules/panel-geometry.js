@@ -7,7 +7,7 @@ import {
   g as hardwareCatalog_g,
   i as hardwareCatalog_i,
 } from "./hardware-catalog.js";
-import { a as productTemplates_a } from "./product-templates.js";
+import { PRODUCT_TEMPLATES as productTemplates_PRODUCT_TEMPLATES } from "./product-templates.js";
 import { createEntityFingerprint as cloneUtils_createEntityFingerprint } from "./clone-utils.js";
 import { I as geometryCore_I, Y as geometryCore_Y } from "./geometry-core.js";
 import {
@@ -324,7 +324,7 @@ async function export_c(arg47, arg48 = {}, arg49 = null) {
   });
 }
 function fn20(arg63, arg64) {
-  let local39 = productTemplates_a;
+  let local39 = productTemplates_PRODUCT_TEMPLATES;
   if (
     !local39.boards.find(
       (arg65) => arg65.memberKey === arg64.cabinetBoard?.memberKey,
@@ -1152,7 +1152,7 @@ function export_d(arg111) {
         bounds: local150,
         status: "ready",
         cutting: local141
-          ? structuredClone(productTemplates_a.cutting)
+          ? structuredClone(productTemplates_PRODUCT_TEMPLATES.cutting)
           : {
               allowance: false,
               dogbone: false,

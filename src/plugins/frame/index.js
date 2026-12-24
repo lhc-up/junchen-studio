@@ -29,7 +29,7 @@ import {
   e as profilePlacement_e,
   p as profilePlacement_p,
 } from "../../modules/profile-placement.js";
-import { a as productTemplates_a } from "../../modules/product-templates.js";
+import { PRODUCT_TEMPLATES as productTemplates_PRODUCT_TEMPLATES } from "../../modules/product-templates.js";
 import "../../modules/polygon-extrusion.js";
 import "../../modules/contour-geometry.js";
 import { createEntityFingerprint as cloneUtils_createEntityFingerprint } from "../../modules/clone-utils.js";
@@ -572,7 +572,7 @@ function fn7(
     local85 = arg50.THREE;
   if (
     arg55 &&
-    !Object.entries(productTemplates_a.params).every(
+    !Object.entries(productTemplates_PRODUCT_TEMPLATES.params).every(
       ([arg56, arg57]) => arg51[arg56] === arg57,
     )
   )
@@ -583,7 +583,9 @@ function fn7(
     local91 && local90[2].negate();
     let local92 = new local85.Matrix4().makeBasis(...local90),
       local93 = new local85.Quaternion().setFromRotationMatrix(local92),
-      local94 = arg55 ? productTemplates_a.boards[local88] : null,
+      local94 = arg55
+        ? productTemplates_PRODUCT_TEMPLATES.boards[local88]
+        : null,
       local95 =
         local89.role +
         ":" +
@@ -625,7 +627,7 @@ function fn7(
         memberKey: local95,
         ...(local94
           ? {
-              templateId: productTemplates_a.id,
+              templateId: productTemplates_PRODUCT_TEMPLATES.id,
             }
           : {
               joineryStatus: "unverified",
@@ -645,7 +647,7 @@ function fn7(
       shelfCount: Number(arg51.shelfCount),
       ...(arg55
         ? {
-            verifiedTemplateId: productTemplates_a.id,
+            verifiedTemplateId: productTemplates_PRODUCT_TEMPLATES.id,
           }
         : {}),
     };
@@ -5197,7 +5199,7 @@ function activate_2(arg563) {
                   ),
                 })
               : local799 === "cabinet-verified"
-                ? productTemplates_a.params
+                ? productTemplates_PRODUCT_TEMPLATES.params
                 : local799 === "cabinet"
                   ? await arg563.ui.form({
                       title: "海洋板柜体 — 外包尺寸（mm）",

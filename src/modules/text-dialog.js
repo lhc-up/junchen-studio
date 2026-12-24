@@ -17,7 +17,7 @@ import "./material-catalog.js";
 import "./model-transforms.js";
 import "./material-assets.js";
 import "./internal-export-helper.js";
-var value1 = [
+var TEXT_STYLE_PRESETS = [
   {
     id: "aluminum-white",
     label: "铝合金 · 白色喷涂（招牌常用）",
@@ -55,12 +55,14 @@ var value1 = [
     label: "海洋板 · 玄墨黑 MP-BK-01",
   },
 ];
-async function openTextDialog_2(arg1, arg2 = null) {
-  let local1 = arg2 ? arg1.doc.state.definitions[arg2.componentId] : null,
+async function openTextDialog_2(app, editingEntity = null) {
+  let local1 = editingEntity
+      ? app.doc.state.definitions[editingEntity.componentId]
+      : null,
     local2 = textGeometry_normalizeTextOptions(
       local1?.textSpec || textGeometry_DEFAULT_TEXT_OPTIONS,
     ),
-    local3 = arg2?.materialId || "aluminum-white",
+    local3 = editingEntity?.materialId || "aluminum-white",
     local4 = appLogger_m("div", {
       class: "help",
     }),
@@ -165,9 +167,9 @@ async function openTextDialog_2(arg1, arg2 = null) {
   let local16 = appLogger_m("select", {
       "aria-label": "初始材质",
     }),
-    local17 = arg1.materials?.list?.() || [],
+    local17 = app.materials?.list?.() || [],
     local18 = new Set();
-  for (let local24 of value1)
+  for (let local24 of TEXT_STYLE_PRESETS)
     (local16.append(
       appLogger_m("option", {
         value: local24.id,
@@ -235,20 +237,24 @@ async function openTextDialog_2(arg1, arg2 = null) {
     ),
     local4.append(local6, local5));
   let local20 = false,
-    local21 = arg1.ui.dialog(arg2 ? "编辑 3D 文字" : "生成 3D 文字", local4, {
-      width: 520,
-      buttons: [
-        {
-          label: "取消",
-          run: (arg6) => arg6.close(),
-        },
-        {
-          label: arg2 ? "更新 3D 文字" : "生成 3D 文字",
-          primary: true,
-          run: () => local5.requestSubmit(),
-        },
-      ],
-    }),
+    local21 = app.ui.dialog(
+      editingEntity ? "编辑 3D 文字" : "生成 3D 文字",
+      local4,
+      {
+        width: 520,
+        buttons: [
+          {
+            label: "取消",
+            run: (arg6) => arg6.close(),
+          },
+          {
+            label: editingEntity ? "更新 3D 文字" : "生成 3D 文字",
+            primary: true,
+            run: () => local5.requestSubmit(),
+          },
+        ],
+      },
+    ),
     local22 = local21.querySelector(".dialog-buttons .primary");
   return (
     (local5.onsubmit = async (arg7) => {
@@ -274,17 +280,19 @@ async function openTextDialog_2(arg1, arg2 = null) {
           }),
           local27 = await textGeometry_buildText3DGeometry(local26),
           local28 = local16.value || "aluminum-white";
-        if (arg2)
-          (arg1.doc.transact("编辑 3D 文字", (arg8) => {
-            let local29 = arg8.entities.find((arg9) => arg9.id === arg2.id);
+        if (editingEntity)
+          (app.doc.transact("编辑 3D 文字", (arg8) => {
+            let local29 = arg8.entities.find(
+              (arg9) => arg9.id === editingEntity.id,
+            );
             if (!local29) throw Error("该 3D 文字已不存在");
             ((arg8.definitions[local27.id] = local27),
               (local29.componentId = local27.id),
               (local29.name = local27.name),
               (local29.materialId = local28));
           }),
-            arg1.doc.select([arg2.id]),
-            arg1.ui.message(
+            app.doc.select([editingEntity.id]),
+            app.ui.message(
               "已更新 3D 文字（" +
                 local27.bounds.size
                   .map((arg10) => Math.round(arg10))
@@ -292,7 +300,7 @@ async function openTextDialog_2(arg1, arg2 = null) {
                 " mm）",
             ));
         else {
-          let local30 = arg1.viewport?.controls?.target,
+          let local30 = app.viewport?.controls?.target,
             local31 = Number.isFinite(local30?.x) ? Math.round(local30.x) : 0,
             local32 = Number.isFinite(local30?.y) ? Math.round(local30.y) : 0,
             local33 = Number.isFinite(local30?.z)
@@ -304,12 +312,12 @@ async function openTextDialog_2(arg1, arg2 = null) {
               position: [local31, local32, local33],
               materialId: local28,
             });
-          (arg1.doc.transact("生成 3D 文字", (arg11) => {
+          (app.doc.transact("生成 3D 文字", (arg11) => {
             ((arg11.definitions[local27.id] = local27),
               arg11.entities.push(local34));
           }),
-            arg1.doc.select([local34.id]),
-            arg1.ui.message(
+            app.doc.select([local34.id]),
+            app.ui.message(
               "已生成 3D 文字（" +
                 local27.bounds.size
                   .map((arg12) => Math.round(arg12))
@@ -323,7 +331,9 @@ async function openTextDialog_2(arg1, arg2 = null) {
       } finally {
         ((local20 = false),
           (local22.disabled = false),
-          (local22.textContent = arg2 ? "更新 3D 文字" : "生成 3D 文字"));
+          (local22.textContent = editingEntity
+            ? "更新 3D 文字"
+            : "生成 3D 文字"));
       }
     }),
     local21

@@ -2,7 +2,7 @@
 // 职责：型材加工计划、加工图与导出
 // 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
 
-import { b as profileCatalog_b } from "./profile-catalog.js";
+import { computeProfileCatalogBom as profileCatalog_computeProfileCatalogBom } from "./profile-catalog.js";
 import {
   c as hardwareGeometry_c,
   d as hardwareGeometry_d,
@@ -6030,7 +6030,7 @@ function export_t(arg512, arg513, { recipes: arg514 } = {}) {
 function export_u(arg523, arg524, arg525, { recipes: arg526 } = {}) {
   let local822 = export_t(
       arg523,
-      profileCatalog_b(arg523, {
+      profileCatalog_computeProfileCatalogBom(arg523, {
         recipes: arg526,
       }),
       {

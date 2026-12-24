@@ -3,8 +3,8 @@
 // 依赖：modeling；API 契约见 docs/plugin-api.md
 
 import {
-  a as dimensionAnchors_a,
-  b as dimensionAnchors_b,
+  createBatchDimensionsAlongBaseline as dimensionAnchors_createBatchDimensionsAlongBaseline,
+  collectAutoDimensionGroups as dimensionAnchors_collectAutoDimensionGroups,
 } from "../../modules/dimension-anchors.js";
 import {
   d as dimensionGeometry_d,
@@ -154,11 +154,16 @@ function fn2(arg6) {
           arg7.ui.setMeasureMode("尺寸"));
       },
       fn6 = () =>
-        dimensionAnchors_a(arg7.doc.state, local11.point, local12.point, {
-          selectedIds: local15,
-          editingGroup: arg7.editingGroup,
-          mode: local14,
-        }),
+        dimensionAnchors_createBatchDimensionsAlongBaseline(
+          arg7.doc.state,
+          local11.point,
+          local12.point,
+          {
+            selectedIds: local15,
+            editingGroup: arg7.editingGroup,
+            mode: local14,
+          },
+        ),
       fn7 = () => {
         let local19 = fn6(),
           local20 = new THREE.Vector3(...local11.point),
@@ -465,7 +470,7 @@ function activate_2(arg28) {
               return local47.intersectsBox(local61);
             })
             .map((arg46) => arg46.id),
-          local49 = dimensionAnchors_b(local42, {
+          local49 = dimensionAnchors_collectAutoDimensionGroups(local42, {
             selectedIds: local45,
             visibleIds: local48,
             editingGroup: local41.editingGroup,

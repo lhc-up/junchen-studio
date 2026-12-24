@@ -1,0 +1,6 @@
+{
+  "exports": {
+    "a": "PRODUCT_TEMPLATES"
+  },
+  "bindings": {}
+}

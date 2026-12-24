@@ -239,7 +239,11 @@ async function updateImporters(exportMap) {
         if (!arg || arg.type !== 'StringLiteral') return;
         const target = path.resolve(path.dirname(file), arg.value);
         if (targets.has(target)) {
-          throw new Error(`${path.relative(ROOT, file)} 使用动态 import 引用 ${targets.get(target).moduleName}，需手工适配`);
+          const info = targets.get(target);
+          const changed = Object.entries(info.exportRenames).some(([from, to]) => from !== to);
+          if (changed) {
+            throw new Error(`${path.relative(ROOT, file)} 使用动态 import 引用 ${info.moduleName}，需手工适配`);
+          }
         }
       },
     });
