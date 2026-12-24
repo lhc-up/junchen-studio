@@ -1,0 +1,10 @@
+{
+  "exports": {
+    "drawerPlacementTool": "drawerPlacementTool",
+    "editDrawerFront": "editDrawerFront",
+    "editDrawerSupportCount": "editDrawerSupportCount",
+    "openDrawerDialog": "openDrawerDialog",
+    "rebindDrawer": "rebindDrawer"
+  },
+  "bindings": {}
+}

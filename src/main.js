@@ -13,8 +13,8 @@ import {
   buildLightChannelDeviceProfile as lightChannelSpecs_buildLightChannelDeviceProfile,
 } from "./modules/light-channel-specs.js";
 import {
-  a as drawerDialogCore_a,
-  b as drawerDialogCore_b,
+  openDrawerDialog as drawerDialogCore_openDrawerDialog,
+  drawerPlacementTool as drawerDialogCore_drawerPlacementTool,
 } from "./modules/drawer-dialog-core.js";
 import { reconcilePurchaseOverrides as machiningFeatures_reconcilePurchaseOverrides } from "./modules/machining-features.js";
 import {
@@ -24368,7 +24368,7 @@ try {
   }),
   value43.host.tools.set("drawer", {
     owner: "kernel",
-    factory: drawerDialogCore_b,
+    factory: drawerDialogCore_drawerPlacementTool,
   }),
   value43.host.tools.set("door", {
     owner: "kernel",
@@ -25049,7 +25049,8 @@ value43.command = async (arg1629, arg1630 = {}) => {
     }
     if (value43.host.commands.has(arg1629))
       return await value43.host.run(arg1629, arg1630);
-    if (arg1629 === "drawer.create") return await drawerDialogCore_a(value43);
+    if (arg1629 === "drawer.create")
+      return await drawerDialogCore_openDrawerDialog(value43);
     if (arg1629 === "main.door" || arg1629 === "door.create")
       return await fn54(value43);
     if (arg1629 === "text3d.create") {

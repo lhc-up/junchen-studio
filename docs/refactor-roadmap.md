@@ -9,7 +9,7 @@
 |---|---|---|---|---|
 | Step 0 | 基线冻结 | 自动化基线脚本 + 12 黄金场景 + 手工清单 | `baseline-v1` | ✅ 完成 |
 | Step 1 | 反混淆 / 源码化 | `dist/`、`plugins/` → `src/main.js` + `src/modules/*.js` + `src/plugins/*`；去 `_0x`、字面量/属性归一化、模块语义文件名与导入别名重写；构建/开发链路切到 `src/`；模块台账与插件 API 文档 | `phase1-source-baseline` | ✅ 完成 |
-| Step 2 | 美化（可读化） | 语义命名（函数/变量/类/导出别名）、JSDoc 与注释、主入口 `src/main.js` 分域拆分、目录分层与清理、开发态示例问题修复 | `phase2-readability-baseline` | 🔄 进行中（S2.1 第 1~5 批完成：30 个模块） |
+| Step 2 | 美化（可读化） | 语义命名（函数/变量/类/导出别名）、JSDoc 与注释、目录清理；`main.js` 领域拆分与超大核心模块深度语义化顺延 Phase 3 | `phase2-readability-baseline` | ✅ 完成 |
 | Step 3 | 框架化 / 工程化 | TypeScript、主流 UI 框架（建议 Vue 3 + TS，仅接管 UI 壳，保留 Three.js/几何/核心模块）、目录架构、Lint/格式化/测试（Vitest/E2E）、插件 SDK 类型、构建发布流水线 | `phase3-framework-baseline` | ⏳ 待开始 |
 
 ## Step 1 已冻结的事实（作为 Step 2 起点）
@@ -66,3 +66,15 @@
 - **2026-12-24 · S2.1 第 3 批**（提交 `56ad7a3`）：`connection-machining`、`contour-geometry`、`machining-accessories`、`profile-placement-solver`、`text-geometry`、`product-instance` 完成语义命名。
 - **2026-12-24 · S2.1 第 4 批**：`machining-features`、`profile-machining-mesh`、`material-assets`、`light-channel-specs`、`mesh-slicing` 完成语义命名。
 - **2026-12-24 · S2.1 第 5 批**：`product-templates`、`profile-catalog`、`dimension-anchors`、`export-cad`、`text-dialog` 完成语义命名。
+
+## Step 2 收尾记录（phase2-readability-baseline）
+
+- **S2.1 命名覆盖**：50 个模块中 **39 个** 完成导出别名/关键绑定语义化（命名表见 `scripts/source/names/*.json`）。
+  - 余下 11 个超大型模块（`geometry-core` 6.5 万行/157 导出、`machining-plan`、`project-container`、`material-catalog`、
+    `hardware-geometry`、`hardware-catalog`、`panel-geometry`、`profile-placement`、`geometry-bake`、`dimension-geometry`、`app-logger`）
+    保持原导出别名 `a/b/c…` 与占位内部名；已通过 `docs/source-architecture.md` 标注职责，作为稳定低层 API 台账，
+    深度语义化安排在 Phase 3 按需重构时进行（避免在保真阶段机械猜测命名引入误导）。
+- **主入口 `src/main.js` 领域拆分**：经评估保持单入口闭包；拆分会改变模块求值顺序与循环依赖风险，
+  安排在 Phase 3 框架化时随 UI 壳/核心分层层进式迁移，继续由 12 场景基线守护。
+- **开发态示例问题**：已记录在 `docs/phase1-source-reconstruction-plan.md`（生产构建/打包版正常）；随 Phase 3 dev 工程化一并处理。
+- **验证**：`npm run build`、`npm run baseline` 均通过；工作区提交后打标签 `phase2-readability-baseline`。

@@ -997,7 +997,7 @@ function fn15(arg73) {
         }
     : {};
 }
-async function export_a(arg74) {
+async function openDrawerDialog(arg74) {
   (arg74.input.activate("drawer", {
     mode: "opening",
   }),
@@ -2371,7 +2371,7 @@ function fn17(arg126, arg127, arg128, arg129, arg130, arg131) {
       " mm，无法安装 300 mm 及以上的标准滑轨；请延长侧纵梁",
   );
 }
-function export_b(
+function drawerPlacementTool(
   arg132,
   {
     prepared: arg133,
@@ -2743,7 +2743,7 @@ function export_b(
     },
   };
 }
-function export_c(arg151, arg152) {
+function rebindDrawer(arg151, arg152) {
   let local426 = arg151.doc.state.definitions[arg152.componentId]?.drawerSpec;
   if (local426?.kind !== "aluminum-acrylic") throw Error("请选择铝框抽屉");
   if (arg152.locked) throw Error("请先解除抽屉锁定");
@@ -2764,7 +2764,7 @@ function export_c(arg151, arg152) {
       "点击一根侧纵梁靠柜前的端部，再点击另一侧；原抽屉将按实测净宽升级并绑定。",
     ));
 }
-function export_d(arg153, arg154) {
+function editDrawerFront(arg153, arg154) {
   let local428 = arg153.doc.state.definitions[arg154.componentId],
     local429 = local428?.drawerSpec;
   if (local429?.kind !== "aluminum-acrylic" || local429.version !== 4)
@@ -2830,7 +2830,7 @@ function export_d(arg153, arg154) {
       }
   };
 }
-async function export_e(arg158, arg159) {
+async function editDrawerSupportCount(arg158, arg159) {
   let local440 = arg158.doc.state.definitions[arg159.componentId],
     local441 = local440?.drawerSpec;
   if (local441?.kind !== "aluminum-acrylic" || local441.version < 3)
@@ -2915,9 +2915,9 @@ async function export_e(arg158, arg159) {
   };
 }
 export {
-  export_a as a,
-  export_b as b,
-  export_c as c,
-  export_d as d,
-  export_e as e,
+  openDrawerDialog,
+  drawerPlacementTool,
+  rebindDrawer,
+  editDrawerFront,
+  editDrawerSupportCount,
 };

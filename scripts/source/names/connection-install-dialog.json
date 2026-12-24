@@ -1,0 +1,7 @@
+{
+  "exports": {
+    "openConnectionInstallDialog": "openConnectionInstallDialog",
+    "openConnectionMachiningDialog": "openConnectionMachiningDialog"
+  },
+  "bindings": {}
+}

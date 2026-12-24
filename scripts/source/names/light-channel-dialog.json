@@ -1,0 +1,6 @@
+{
+  "exports": {
+    "openLightChannelDialog": "openLightChannelDialog"
+  },
+  "bindings": {}
+}
