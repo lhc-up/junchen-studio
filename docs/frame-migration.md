@@ -67,3 +67,5 @@ src/main/business-main.cjs         现有业务主进程实现（由宿主入口
 - 2026-12-25 目录分层：`src/renderer/app-main.js` → `src/renderer/app-main.js`；`src/renderer/modules/*` 按职责分为 `core/geometry/materials/machining/ui/features`；`src/renderer/plugins/*` → `src/renderer/plugins/*`；所有 import 路径与 webpack 插件入口已同步，打包与 12 场景基线通过。
 
 - 2026-12-25 工程化补充：接入 Vitest（`npm test`），新增 core 数值校验、指纹/工程缓存、本地报价引擎、YJL 容器解析 8 个单测。
+
+- 2026-12-25 可读化拆分批次 1：从 `app-main.js` 提取纯 Three.js 场景概览合批/轮廓逻辑 → `src/renderer/modules/geometry/overview-builder.js`（`buildOverviewGroup` / `rebuildOverviewSilhouette` / `disposeOverviewGroup`），12 场景基线通过。
