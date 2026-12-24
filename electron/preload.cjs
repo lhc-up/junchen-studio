@@ -2,6 +2,12 @@
 
 const { contextBridge, ipcRenderer, webUtils } = require('electron');
 
+// Electron 22 没有 webUtils.getPathForFile，使用旧版 File.path 兜底
+const getPathForFile = (file) => {
+  if (webUtils && typeof webUtils.getPathForFile === 'function') return webUtils.getPathForFile(file);
+  return file && typeof file.path === 'string' ? file.path : '';
+};
+
 const invoke = (channel) => (...args) => ipcRenderer.invoke(channel, ...args);
 
 const listen = (channel, transform) => (callback) => {
@@ -148,7 +154,7 @@ window.addEventListener(
     event.preventDefault();
     if (files.length !== 1) return;
     try {
-      const filePath = webUtils.getPathForFile(files[0]);
+      const filePath = getPathForFile(files[0]);
       if (filePath) ipcRenderer.send('project:open-dropped', filePath);
     } catch (error) {
       console.error(error);

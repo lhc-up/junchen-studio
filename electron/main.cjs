@@ -21,6 +21,14 @@ const { LocalCatalog, sha256Hex } = require('./lib/catalog.cjs');
 const { QuoteService } = require('./lib/quote.cjs');
 const { LocalAuth } = require('./lib/auth.cjs');
 
+// Electron 22 内置 Node 16 没有 global structuredClone，主进程兜底（仅克隆纯数据对象）
+if (typeof globalThis.structuredClone !== 'function') {
+  globalThis.structuredClone = (value) => {
+    if (value === undefined) return undefined;
+    return JSON.parse(JSON.stringify(value));
+  };
+}
+
 // 固定独立的用户数据目录，避免与原安装版（中文目录）互相污染。
 const USER_DATA_DIR = process.env.ALU_USER_DATA
   ? path.resolve(process.env.ALU_USER_DATA)
@@ -37,6 +45,30 @@ if (!process.env.ALU_USER_DATA) {
   }
 }
 app.setPath('userData', USER_DATA_DIR);
+
+// Electron 22 内置 Node 16 没有 Web Response，app:// 协议适配层使用极简替代
+if (typeof globalThis.Response !== 'function') {
+  globalThis.Response = class Response {
+    constructor(body, init = {}) {
+      this.body = body;
+      this.status = init.status || 200;
+      this.headers = new Map(
+        Object.entries(init.headers || {}).map(([key, value]) => [String(key).toLowerCase(), value]),
+      );
+    }
+    async arrayBuffer() {
+      const body = this.body;
+      if (typeof body === 'string') return new TextEncoder().encode(body).buffer;
+      if (Buffer.isBuffer(body)) return body.buffer.slice(body.byteOffset, body.byteOffset + body.byteLength);
+      if (body instanceof Uint8Array) return body.buffer.slice(body.byteOffset, body.byteOffset + body.byteLength);
+      return new ArrayBuffer(0);
+    }
+    async text() {
+      if (typeof this.body === 'string') return this.body;
+      return Buffer.from(await this.arrayBuffer()).toString('utf8');
+    }
+  };
+}
 
 protocol.registerSchemesAsPrivileged([
   {
@@ -215,6 +247,57 @@ function userPlugins() {
 }
 
 // ----------------------------- app:// 静态协议 -----------------------------
+
+function handleAppRequestSync(rawUrl) {
+  let url;
+  try {
+    url = new URL(rawUrl);
+  } catch {
+    return { mimeType: 'text/plain; charset=utf-8', data: Buffer.from('Bad Request') };
+  }
+  let pathname;
+  try {
+    pathname = decodeURIComponent(url.pathname);
+  } catch {
+    return { mimeType: 'text/plain; charset=utf-8', data: Buffer.from('Bad Request') };
+  }
+  const fromFile = (file) => {
+    if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile()) return null;
+    return { mimeType: mimeFor(file), data: fs.readFileSync(file) };
+  };
+  const fromText = (text, mimeType) => ({ mimeType, data: Buffer.from(String(text), 'utf8') });
+  if (pathname.startsWith('/__print/')) {
+    const id = pathname.slice('/__print/'.length);
+    const html = printPages.get(id);
+    return html ? fromText(html, 'text/html; charset=utf-8') : null;
+  }
+  if (pathname === '/api/plugins') {
+    let builtin = [];
+    try {
+      builtin = JSON.parse(fs.readFileSync(path.join(RUNTIME.webRoot, 'api', 'plugins'), 'utf8'));
+    } catch {
+      builtin = [];
+    }
+    return fromText(JSON.stringify([...builtin, ...userPlugins()]), 'application/json; charset=utf-8');
+  }
+  if (pathname.startsWith('/plugins-local/')) {
+    return fromFile(safeJoin(store.pluginsDir, pathname.slice('/plugins-local/'.length)));
+  }
+  if (pathname.startsWith('/assets/')) {
+    return fromFile(safeJoin(RUNTIME.assetsRoot, pathname.slice('/assets/'.length)));
+  }
+  if (pathname.startsWith('/vendor/')) {
+    return fromFile(safeJoin(RUNTIME.vendorRoot, pathname.slice('/vendor/'.length)));
+  }
+  if (!IS_PACKAGED && pathname !== '/' && pathname !== '/index.html') {
+    const projectFile = safeJoin(PROJECT_ROOT, pathname);
+    if (projectFile && fs.existsSync(projectFile) && fs.statSync(projectFile).isFile()) {
+      if (!fileExists(path.join(RUNTIME.webRoot, pathname))) return fromFile(projectFile);
+    }
+  }
+  const relative = pathname === '/' ? 'index.html' : pathname.slice(1);
+  return fromFile(safeJoin(RUNTIME.webRoot, relative));
+}
 
 async function handleAppRequest(request) {
   let url;
@@ -1355,7 +1438,24 @@ if (!gotLock) {
     runner = createProcessRunner(RUNTIME);
     pendingOpenPath = pendingOpenPath || extractFileArg(process.argv);
 
-    protocol.handle('app', handleAppRequest);
+    if (typeof protocol.handle === 'function') {
+      protocol.handle('app', handleAppRequest);
+    } else {
+      // Electron 22 兼容：没有 protocol.handle，用同步 registerBufferProtocol 适配
+      protocol.registerBufferProtocol('app', (request, callback) => {
+        try {
+          const result = handleAppRequestSync(request && request.url);
+          if (!result) return callback({ error: -6 });
+          callback({
+            mimeType: result.mimeType,
+            headers: { 'content-type': result.mimeType },
+            data: result.data,
+          });
+        } catch {
+          callback({ error: -6 });
+        }
+      });
+    }
     registerIpcHandlers();
     try {
       const forceLoginPage = SMOKE_TEST && process.env.ALU_SMOKE_LOGIN === '1';
