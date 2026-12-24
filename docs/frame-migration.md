@@ -27,8 +27,9 @@ src/main/pkg.js           业务包入口（definePkg；activate 调用 business
 src/preload/index.js      toolkit preload init + 现有 window.desktop 预加载
 src/renderer/index.js     主页面入口（引入 CSS 与 ../main.js）
 src/renderer/account.js   登录页入口
-src/modules/*             50 个共享业务模块
-src/plugins/*             11 个内置插件（webpack 独立 ESM 入口 → /plugins/<id>/index.js）
+src/renderer/app-main.js  主应用闭包（由原 src/main.js 迁入）
+src/renderer/modules/{core,geometry,materials,machining,ui,features}/*  50 个共享业务模块按职责分组
+src/renderer/plugins/*    11 个内置插件（webpack 独立 ESM 入口 → /plugins/<id>/index.js）
 resources/                运行时资源单一来源：marine-cam、local-catalog、desktop、ruby、tools
 build/icon.png            唯一图标输入（由 branding/logo-source.png 生成）
 src/main/business-main.cjs         现有业务主进程实现（由宿主入口加载，逐步迁入 pkg）
@@ -62,3 +63,5 @@ src/main/business-main.cjs         现有业务主进程实现（由宿主入口
 3. 基座闭环后开始 Step 3.2：Vue 3 + TypeScript UI 壳迁移（`pilot/vue-login` 登录页试点可续做；核心 `src/modules` / Three.js / 几何保持框架无关）
 
 - 2026-12-24 清理：已删除旧 Vite 配置/脚本、`branding/` 自定义 NSIS 资源、`desktop/` 原包字节码参考文件、旧 `release/`/`app/`/`build/`（仅保留 `build/icon.png`）与历史还原脚本目录；`dist/` 保留最新打包产物。
+
+- 2026-12-25 目录分层：`src/main.js` → `src/renderer/app-main.js`；`src/modules/*` 按职责分为 `core/geometry/materials/machining/ui/features`；`src/plugins/*` → `src/renderer/plugins/*`；所有 import 路径与 webpack 插件入口已同步，打包与 12 场景基线通过。

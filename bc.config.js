@@ -5,7 +5,7 @@ const CopyWebpackPlugin = require('copy-webpack-plugin');
 const { styleLoader } = require('@base-client/frame');
 
 const root = __dirname;
-const pluginsDir = path.join(root, 'src', 'plugins');
+const pluginsDir = path.join(root, 'src', 'renderer', 'plugins');
 
 function readPluginManifests() {
   if (!fs.existsSync(pluginsDir)) return [];
