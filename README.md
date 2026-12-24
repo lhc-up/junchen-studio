@@ -78,9 +78,9 @@ junchen-studio/
    - 未登录时只打开登录窗口；登录成功后进入主窗口；个人中心对话框显示本地账号/导出权益/工程隐私，
      「退出登录」会按未保存确认后返回登录页；菜单栏与启动页的「个人中心」入口已恢复。
    - 所有账号能力走 `src/main/lib/auth.cjs` 与 `account:*` IPC，**不发起任何网络请求**。
-   - `src/plugins/quote` 删除 Studio 老板账号登录表单 / 权限检查，直接进入报价工作区；
-     `src/plugins/frame` 删除上传前登录校验；`src/plugins/bom` 删除「会员权益」页签与权益卡片；
-     `src/modules/report-access.js` 报告访问 / 预览直接放行。
+   - `src/renderer/plugins/quote` 删除 Studio 老板账号登录表单 / 权限检查，直接进入报价工作区；
+     `src/renderer/plugins/frame` 删除上传前登录校验；`src/renderer/plugins/bom` 删除「会员权益」页签与权益卡片；
+     `src/renderer/modules/report-access.js` 报告访问 / 预览直接放行。
    - 云端账号/权益/点数/支付/更新/studioQuote 相关接口仍不暴露。
 2. **Electron 桌面壳**
    - 使用 Electron `44.9.3`（与原包一致），`app://bundle/` 自定义协议提供生产静态资源（`/assets`、`/vendor`、
@@ -130,7 +130,7 @@ junchen-studio/
 
 | 资源 | 原状态 | 离线版处理 | 重写难度与可行性 |
 | --- | --- | --- | --- |
-| `src/main.js` + 50 个业务模块 + 11 个插件 `index.js`（原为 62 个 `.enc`） | AES-256-GCM 加密，主进程运行时解密 | 已全部离线解密 + Prettier 格式化；工程内已无 `.enc` | 不涉及重写；产物级源码（`_0x…` 标识符），可读可局部改写 |
+| `src/renderer/app-main.js` + 50 个业务模块 + 11 个插件 `index.js`（原为 62 个 `.enc`） | AES-256-GCM 加密，主进程运行时解密 | 已全部离线解密 + Prettier 格式化；工程内已无 `.enc` | 不涉及重写；产物级源码（`_0x…` 标识符），可读可局部改写 |
 | `desktop/main.jsc`（约 426KB） | V8 字节码，未反编译 | 由 `src/main/business-main.cjs` + `src/main/lib/*` 重写替代 | **中**，已完成：按前端 IPC 调用反推契约实现了本地能力；个别原实现细节（如 Blender 渲染管线）未复刻 |
 | `desktop/rbz-worker.jsc`（约 18KB） | V8 字节码 | 由 `electron/ruby/rbz-runner.rb` + 原 `rbz-shim.rb` 替代 | **低-中**，已完成：纯 Ruby 子集加载/命令/事件/操作回传已验证 |
 | `desktop/preload.cjs` | 混淆后的 CommonJS | 由可读的 `src/preload/desktop.cjs` 替代 | **低**，已完成 |
@@ -147,7 +147,7 @@ junchen-studio/
   - 安装向导品牌图 `branding/installerSidebar.bmp`（164×314）、`branding/installerHeader.bmp`（150×57）
     及 `branding/*Icon.ico`（安装/卸载/向导头部图标）。
 - `package.json` 的 `build.win.icon` 与 `build.nsis.*` 引用上述资源；品牌文案（峻晨木业 / JUNCHEN STUDIO）
-  分布在 `index.html`、`account.html`、`src/main.js`、`src/modules/*`、`src/plugins/render-studio/index.js`、
+  分布在 `index.html`、`account.html`、`src/renderer/app-main.js`、`src/renderer/modules/*`、`src/renderer/plugins/render-studio/index.js`、
   `src/main/business-main.cjs` 与 `package.json`。
 - 为兼容原版工程文件，`.yjl` 扩展名、`.yujing` 旧扩展名、YJL 容器魔数/密钥、`localStorage` 键名等内部标识保持不变。
 - 离线版用户数据目录由 `%APPDATA%\yujing-aluminum-studio` 改为 `%APPDATA%\junchen-studio`，
@@ -157,7 +157,7 @@ junchen-studio/
 
 > 详细记录见 [`docs/known-issues.md`](docs/known-issues.md)。
 
-- `src/` 已从基线 `dist/`、`plugins/` 完成机械反混淆与模块整理：`_0x…` 与短标识符已按作用域安全重命名为确定性占位名（`fn1`/`arg1`/`local1` 等）；50 个分包已重命名为语义模块文件名（`src/modules/*.js`）并同步重写导入路径/别名（`textGeometry_c` 等）；字面量与方括号属性访问已归一化。仍保留原模块导出别名（`a/b/c`）、占位函数名；`src/main.js` 仍为单入口闭包，领域拆分顺延到 Phase 2。没有原始 TS/JSX、sourcemap。
+- `src/` 已从基线 `dist/`、`plugins/` 完成机械反混淆与模块整理：`_0x…` 与短标识符已按作用域安全重命名为确定性占位名（`fn1`/`arg1`/`local1` 等）；50 个分包已重命名为语义模块文件名（`src/renderer/modules/*.js`）并同步重写导入路径/别名（`textGeometry_c` 等）；字面量与方括号属性访问已归一化。仍保留原模块导出别名（`a/b/c`）、占位函数名；`src/renderer/app-main.js` 仍为单入口闭包，领域拆分顺延到 Phase 2。没有原始 TS/JSX、sourcemap。
 - **效果图渲染工作室（待开发，KI-001）**：原客户端安装包本身未随包 Blender 引擎（原版也未实现完整照片级渲染）；原主进程字节码只含调度逻辑
   （查找 `vendor/blender` → 调 `blender.exe` Cycles/OIDN），仅把官方 blender.exe 放到该目录还需匹配原引擎的渲染脚本/配置。
   当前 UI 明确返回不可用；后续作为功能项接入渲染引擎。
@@ -178,9 +178,9 @@ junchen-studio/
 
 模块台账见 [`docs/source-architecture.md`](docs/source-architecture.md)，插件 API 契约见 [`docs/plugin-api.md`](docs/plugin-api.md)。
 
-参考 `examples/plugins/selection-report/`：新建 `src/plugins/<id>/plugin.json` + `index.js`，导出
+参考 `examples/plugins/selection-report/`：新建 `src/renderer/plugins/<id>/plugin.json` + `index.js`，导出
 `export function activate(api) { … return () => cleanup(); }`。重启 `npm run dev` 后插件清单会自动被
-`/api/plugins` 发现并加载。开发态「插件管理 → 安装本地插件」会复制到工程 `src/plugins/`；打包后则复制到
+`/api/plugins` 发现并加载。开发态「插件管理 → 安装本地插件」会复制到工程 `src/renderer/plugins/`；打包后则复制到
 `%APPDATA%\junchen-studio\plugins\` 并由 `app://` 协议提供。
 
 ## 原还原过程记录（保留）

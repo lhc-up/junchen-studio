@@ -64,4 +64,6 @@ src/main/business-main.cjs         现有业务主进程实现（由宿主入口
 
 - 2026-12-24 清理：已删除旧 Vite 配置/脚本、`branding/` 自定义 NSIS 资源、`desktop/` 原包字节码参考文件、旧 `release/`/`app/`/`build/`（仅保留 `build/icon.png`）与历史还原脚本目录；`dist/` 保留最新打包产物。
 
-- 2026-12-25 目录分层：`src/main.js` → `src/renderer/app-main.js`；`src/modules/*` 按职责分为 `core/geometry/materials/machining/ui/features`；`src/plugins/*` → `src/renderer/plugins/*`；所有 import 路径与 webpack 插件入口已同步，打包与 12 场景基线通过。
+- 2026-12-25 目录分层：`src/renderer/app-main.js` → `src/renderer/app-main.js`；`src/renderer/modules/*` 按职责分为 `core/geometry/materials/machining/ui/features`；`src/renderer/plugins/*` → `src/renderer/plugins/*`；所有 import 路径与 webpack 插件入口已同步，打包与 12 场景基线通过。
+
+- 2026-12-25 工程化补充：接入 Vitest（`npm test`），新增 core 数值校验、指纹/工程缓存、本地报价引擎、YJL 容器解析 8 个单测。
