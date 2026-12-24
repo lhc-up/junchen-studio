@@ -3,6 +3,7 @@ const path = require('node:path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const { styleLoader } = require('@base-client/frame');
+const { VueLoaderPlugin } = require('vue-loader');
 
 const root = __dirname;
 const pluginsDir = path.join(root, 'src', 'plugins');
@@ -76,6 +77,7 @@ module.exports = (ctx) => ({
       outputModule: true,
     },
     resolve: {
+      extensions: ['.js', '.ts', '.vue', '.json'],
       fallback: {
         'node:module': false,
         'node:fs/promises': false,
@@ -85,6 +87,8 @@ module.exports = (ctx) => ({
     },
     module: {
       rules: [
+        { test: /\.vue$/i, loader: 'vue-loader' },
+        { test: /\.ts$/i, loader: 'ts-loader', options: { appendTsSuffixTo: [/\.vue$/], transpileOnly: true } },
         {
           test: /\.css$/i,
           use: [styleLoader(ctx), { loader: 'css-loader', options: { url: false, import: false } }],
@@ -92,6 +96,7 @@ module.exports = (ctx) => ({
       ],
     },
     plugins: [
+      new VueLoaderPlugin(),
       new HtmlWebpackPlugin({
         template: path.join(root, 'src', 'renderer', 'index.html'),
         filename: 'index.html',
