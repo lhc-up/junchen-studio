@@ -37,7 +37,7 @@ npm run format         # Prettier 格式化 src/、electron/、scripts/
 - 运行时资源：`resources/marine-cam`（随包 Ruby 3.3 + CAM 脚本）、`resources/local-catalog`（本地成品库种子）、
   `tools/*.py`（外部导入/SKP，需系统 Python；SKP 还需 SketchUpAPI.dll：查找 `ALU_SKETCHUP_API` →
   `tools/SketchUpAPI.dll` → `resources/sketchup/SketchUpAPI.dll` → `D:/su2022/SketchUpAPI.dll`）。
-- 品牌/图标资源：源图 `branding/logo-source.png`，`python scripts/make-brand-assets.py` 生成 `public/assets/icons/junchen-studio.{png,ico}` 与 `branding/installer{Sidebar,Header}.bmp` 等；`package.json` 的 `build.win.icon`、`build.nsis.*` 引用这些文件。
+- 品牌/图标资源：图标输入为 `build/icon.png`（由 frame 自动生成 Windows/macOS/Linux 图标）；界面 logo 为 `public/assets/icons/junchen-studio.png`。
 - 为兼容旧工程与数据，内部标识 `.yujing` 扩展名、YJL 魔数/加密密钥、`localStorage` 键名等保留旧字符串，不要随品牌改名。
 - 已知问题见 `docs/known-issues.md`（KI-001 渲染引擎缺失、KI-002 SKP DLL 等）。
 - 打包时 electron-builder 把 `build/` 打入 asar，`public/assets`/`public/vendor` 走 extraResources 到

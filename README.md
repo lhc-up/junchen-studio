@@ -140,7 +140,7 @@ junchen-studio/
 
 ## 品牌与图标
 
-- 品牌源图：`branding/logo-source.png`（官方提供的 C.J / MUZUO 图标，1024×1024）。
+- 品牌图标输入：`build/icon.png`（1024×1024，由原品牌源图生成）。
 - 运行 `python scripts/make-brand-assets.py` 可重新生成：
   - 界面 logo `public/assets/icons/junchen-studio.png`（1024×1024）；
   - 应用图标 `public/assets/icons/junchen-studio.ico`（16–256 多尺寸）；

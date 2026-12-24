@@ -1,9 +1,0 @@
-{
-  "exports": {
-    "a": "createEntityFingerprint"
-  },
-  "bindings": {
-    "arg1": "entity",
-    "local1": "clone"
-  }
-}

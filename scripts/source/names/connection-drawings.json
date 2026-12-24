@@ -1,8 +1,0 @@
-{
-  "exports": {
-    "connectionDrawingSvg": "connectionDrawingSvg",
-    "exportConnectionDrawings": "exportConnectionDrawings",
-    "openConnectionDrawingPreview": "openConnectionDrawingPreview"
-  },
-  "bindings": {}
-}

@@ -60,3 +60,5 @@ src/main/business-main.cjs         现有业务主进程实现（由宿主入口
 1. 实机运行 `dist/峻晨木业Studio-v0.0.1.exe` 做安装/卸载/快捷方式/图标人工验收（自动打包与免安装冒烟已验证）
 2. 架构细化（可选）：将 `business-main.cjs` 业务 IPC 拆为 toolkit `provides` capability，接入 `BaseWindow`/toolkit `protocol`/`logger`/`store`；当前基座迁移功能闭环已完成
 3. 基座闭环后开始 Step 3.2：Vue 3 + TypeScript UI 壳迁移（`pilot/vue-login` 登录页试点可续做；核心 `src/modules` / Three.js / 几何保持框架无关）
+
+- 2026-12-24 清理：已删除旧 Vite 配置/脚本、`branding/` 自定义 NSIS 资源、`desktop/` 原包字节码参考文件、旧 `release/`/`app/`/`build/`（仅保留 `build/icon.png`）与历史还原脚本目录；`dist/` 保留最新打包产物。

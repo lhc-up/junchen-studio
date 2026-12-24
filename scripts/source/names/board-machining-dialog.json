@@ -1,7 +1,0 @@
-{
-  "exports": {
-    "openBoardMachiningDialog": "openBoardMachiningDialog",
-    "selectedMachinableBoard": "selectedMachinableBoard"
-  },
-  "bindings": {}
-}
