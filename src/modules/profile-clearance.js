@@ -3,69 +3,94 @@
 // 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
 
 import * as THREE from "three";
-var value1 = 0.001,
-  fn1 = (arg1) => arg1?.bounds || arg1?.meshData?.bounds;
-function export_a(arg2, arg3, arg4, arg5, arg6 = []) {
-  let local1 = fn1(arg4);
-  if (!local1 || !Number.isFinite(arg3?.length)) return 1 / 0;
-  let local2 = new Set(arg6 || []),
-    local3 = new THREE.Quaternion(...arg3.quaternion),
-    local4 = new THREE.Vector3(...arg3.position),
-    local5 = new THREE.Vector3(0, 0, arg5 ? 1 : -1).applyQuaternion(local3),
-    local6 = arg5 ? arg3.length : 0,
-    local7 = [];
-  for (let local9 of [local1.min[0], local1.max[0]])
-    for (let local10 of [local1.min[1], local1.max[1]])
-      local7.push(
-        new THREE.Vector3(local9, local10, local6)
-          .applyQuaternion(local3)
-          .add(local4),
+var CLEARANCE_EPSILON = 0.001,
+  getDefinitionBounds = (arg1) => arg1?.bounds || arg1?.meshData?.bounds;
+function computeProfileEndClearance(
+  doc,
+  profileEntity,
+  definition,
+  toPositiveEnd,
+  excludeIds = [],
+) {
+  let bounds_2 = getDefinitionBounds(definition);
+  if (!bounds_2 || !Number.isFinite(profileEntity?.length)) return 1 / 0;
+  let excludeSet = new Set(excludeIds || []),
+    entityQuaternion = new THREE.Quaternion(...profileEntity.quaternion),
+    entityPosition = new THREE.Vector3(...profileEntity.position),
+    worldAxis = new THREE.Vector3(0, 0, toPositiveEnd ? 1 : -1).applyQuaternion(
+      entityQuaternion,
+    ),
+    endOffset = toPositiveEnd ? profileEntity.length : 0,
+    endCorners = [];
+  for (let local9 of [bounds_2.min[0], bounds_2.max[0]])
+    for (let local10 of [bounds_2.min[1], bounds_2.max[1]])
+      endCorners.push(
+        new THREE.Vector3(local9, local10, endOffset)
+          .applyQuaternion(entityQuaternion)
+          .add(entityPosition),
       );
-  let local8 = 1 / 0;
-  for (let local11 of arg2.entities || []) {
-    if (local11.id === arg3.id || local11.hidden || local2.has(local11.id))
+  let bestDistance = 1 / 0;
+  for (let otherEntity of doc.entities || []) {
+    if (
+      otherEntity.id === profileEntity.id ||
+      otherEntity.hidden ||
+      excludeSet.has(otherEntity.id)
+    )
       continue;
-    let local12 = arg2.definitions?.[local11.componentId];
-    if (local12?.kind !== "profile" || !Number.isFinite(local11.length))
+    let otherDefinition = doc.definitions?.[otherEntity.componentId];
+    if (
+      otherDefinition?.kind !== "profile" ||
+      !Number.isFinite(otherEntity.length)
+    )
       continue;
-    let local13 = fn1(local12);
-    if (!local13) continue;
-    let local14 = new THREE.Quaternion(...local11.quaternion),
+    let otherBounds = getDefinitionBounds(otherDefinition);
+    if (!otherBounds) continue;
+    let local14 = new THREE.Quaternion(...otherEntity.quaternion),
       local15 = local14.clone().invert(),
-      local16 = new THREE.Vector3(...local11.position),
-      local17 = local5.clone().applyQuaternion(local15),
-      local18 = local7.map((arg7) =>
-        arg7.clone().sub(local16).applyQuaternion(local15),
+      otherPosition = new THREE.Vector3(...otherEntity.position),
+      otherInverseQuaternion = worldAxis.clone().applyQuaternion(local15),
+      otherAxis = endCorners.map((arg7) =>
+        arg7.clone().sub(otherPosition).applyQuaternion(local15),
       ),
-      local19 = [local13.min[0], local13.min[1], 0],
-      local20 = [local13.max[0], local13.max[1], local11.length],
-      local21 = -1 / 0,
+      endCornersInOther = [otherBounds.min[0], otherBounds.min[1], 0],
+      otherCorners = [
+        otherBounds.max[0],
+        otherBounds.max[1],
+        otherEntity.length,
+      ],
+      otherWorldCorners = -1 / 0,
       local22 = 1 / 0,
-      local23 = true;
-    for (let local24 = 0; local24 < 3 && local23; local24++) {
+      overlapsOther = true;
+    for (let local24 = 0; local24 < 3 && overlapsOther; local24++) {
       let local25 = Math.min(
-          ...local18.map((arg8) => arg8.getComponent(local24)),
+          ...otherAxis.map((arg8) => arg8.getComponent(local24)),
         ),
         local26 = Math.max(
-          ...local18.map((arg9) => arg9.getComponent(local24)),
+          ...otherAxis.map((arg9) => arg9.getComponent(local24)),
         ),
-        local27 = local17.getComponent(local24);
+        local27 = otherInverseQuaternion.getComponent(local24);
       if (Math.abs(local27) < 1e-9) {
-        (local25 < local20[local24] - value1 &&
-          local26 > local19[local24] + value1) ||
-          (local23 = false);
+        (local25 < otherCorners[local24] - CLEARANCE_EPSILON &&
+          local26 > endCornersInOther[local24] + CLEARANCE_EPSILON) ||
+          (overlapsOther = false);
         continue;
       }
-      let local28 = (local19[local24] + value1 - local26) / local27,
-        local29 = (local20[local24] - value1 - local25) / local27;
+      let local28 =
+          (endCornersInOther[local24] + CLEARANCE_EPSILON - local26) / local27,
+        local29 =
+          (otherCorners[local24] - CLEARANCE_EPSILON - local25) / local27;
       (local28 > local29 && ([local28, local29] = [local29, local28]),
-        (local21 = Math.max(local21, local28)),
+        (otherWorldCorners = Math.max(otherWorldCorners, local28)),
         (local22 = Math.min(local22, local29)),
-        local21 >= local22 && (local23 = false));
+        otherWorldCorners >= local22 && (overlapsOther = false));
     }
-    local23 &&
-      (local21 < -value1 || (local8 = Math.min(local8, Math.max(0, local21))));
+    overlapsOther &&
+      (otherWorldCorners < -CLEARANCE_EPSILON ||
+        (bestDistance = Math.min(
+          bestDistance,
+          Math.max(0, otherWorldCorners),
+        )));
   }
-  return local8;
+  return bestDistance;
 }
-export { export_a as a };
+export { computeProfileEndClearance };

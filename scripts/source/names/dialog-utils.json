@@ -1,0 +1,11 @@
+{
+  "exports": {
+    "a": "enhanceDialogWindow"
+  },
+  "bindings": {
+    "value1": "dialogStack",
+    "arg1": "dialog",
+    "arg2": "content",
+    "arg3": "remember"
+  }
+}

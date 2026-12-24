@@ -5,24 +5,24 @@
 import { a as contourGeometry_a } from "./contour-geometry.js";
 import { Wb as geometryCore_Wb } from "./geometry-core.js";
 import { a as materialCatalog_a } from "./material-catalog.js";
-import { a as modelTransforms_a } from "./model-transforms.js";
+import { buildEntityTransformMatrix as modelTransforms_buildEntityTransformMatrix } from "./model-transforms.js";
 import * as THREE from "three";
-function fn1(arg1) {
+function collectExtrusionLoops(extrusion) {
   return [
     {
       id: "outer",
-      points: arg1.polygon,
+      points: extrusion.polygon,
     },
-    ...(arg1.holes || []).map((arg2, arg3) => ({
-      id: "hole:" + arg3,
-      points: arg2,
+    ...(extrusion.holes || []).map((hole, holeIndex) => ({
+      id: "hole:" + holeIndex,
+      points: hole,
     })),
   ];
 }
-function export_a(arg4) {
+function buildExtrusionSegments(extrusion_2) {
   let local1 = [],
-    local2 = arg4.depth;
-  for (let local3 of fn1(arg4))
+    local2 = extrusion_2.depth;
+  for (let local3 of collectExtrusionLoops(extrusion_2))
     for (let local4 = 0; local4 < local3.points.length; local4++) {
       let local5 = local3.points[local4],
         local6 = local3.points[(local4 + 1) % local3.points.length],
@@ -55,32 +55,32 @@ function export_a(arg4) {
     }
   return local1;
 }
-function export_b(arg5, arg6) {
-  let local9 = arg6.getAttribute("position"),
+function classifyExtrudedTriangles(profile, geometry_2) {
+  let local9 = geometry_2.getAttribute("position"),
     local10 =
-      arg6.index?.array ||
+      geometry_2.index?.array ||
       Array.from(
         {
           length: local9.count,
         },
         (arg7, arg8) => arg8,
       ),
-    local11 = fn1(arg5).flatMap((arg9) =>
+    local11 = collectExtrusionLoops(profile).flatMap((arg9) =>
       arg9.points.map((arg10, arg11) => ({
         id: arg9.id + ":" + arg11,
         a: arg10,
         b: arg9.points[(arg11 + 1) % arg9.points.length],
       })),
     ),
-    local12 = Math.max(0.00001, Math.abs(arg5.depth) * 2e-7),
+    local12 = Math.max(0.00001, Math.abs(profile.depth) * 2e-7),
     local13 = [];
   for (let local14 = 0; local14 < local10.length; local14 += 3) {
     let local15 = Array.from(local10.slice(local14, local14 + 3), (arg12) =>
       new THREE.Vector3().fromBufferAttribute(local9, arg12),
     );
     if (
-      Math.abs(arg5.depth) < 1e-8 ||
-      local15.every((arg13) => Math.abs(arg13.z - arg5.depth) < local12)
+      Math.abs(profile.depth) < 1e-8 ||
+      local15.every((arg13) => Math.abs(arg13.z - profile.depth) < local12)
     ) {
       local13.push("cap");
       continue;
@@ -114,13 +114,13 @@ function export_b(arg5, arg6) {
   }
   return local13;
 }
-function export_c(arg17, arg18) {
-  let local22 = arg17.index ? arg17.toNonIndexed() : arg17,
+function splitGeometryBySurfaceGroups(geometry_3, surfaceIds) {
+  let local22 = geometry_3.index ? geometry_3.toNonIndexed() : geometry_3,
     local23 = new Map();
-  for (let local25 = 0; local25 < arg18.length; local25++)
-    (local23.has(arg18[local25]) || local23.set(arg18[local25], []),
+  for (let local25 = 0; local25 < surfaceIds.length; local25++)
+    (local23.has(surfaceIds[local25]) || local23.set(surfaceIds[local25], []),
       local23
-        .get(arg18[local25])
+        .get(surfaceIds[local25])
         .push(local25 * 3, local25 * 3 + 1, local25 * 3 + 2));
   let local24 = [];
   for (let [local26, local27] of local23) {
@@ -142,10 +142,10 @@ function export_c(arg17, arg18) {
         geometry: local28,
       }));
   }
-  return (local22 !== arg17 && local22.dispose(), local24);
+  return (local22 !== geometry_3 && local22.dispose(), local24);
 }
-function export_d(arg19, arg20) {
-  let local34 = modelTransforms_a(arg19, arg20),
+function buildOpenShellFaces(shape, parentMatrix) {
+  let local34 = modelTransforms_buildEntityTransformMatrix(shape, parentMatrix),
     local35 = new THREE.Matrix3().getNormalMatrix(local34),
     local36 = [],
     fn2 = (arg21, arg22, arg23, arg24) => {
@@ -160,13 +160,16 @@ function export_d(arg19, arg20) {
       let local41 = contourGeometry_a(local38),
         local42 = geometryCore_Wb("face", {
           ...local41,
-          name: "开放壳 / " + arg19.name,
-          groupId: arg19.groupId,
+          name: "开放壳 / " + shape.name,
+          groupId: shape.groupId,
           openShell: true,
-          materialId: arg19.surfaceMaterials?.[arg23] || arg19.materialId,
-          color: arg19.color,
+          materialId: shape.surfaceMaterials?.[arg23] || shape.materialId,
+          color: shape.color,
         }),
-        local43 = modelTransforms_a(local42, arg20),
+        local43 = modelTransforms_buildEntityTransformMatrix(
+          local42,
+          parentMatrix,
+        ),
         local44 = local43.clone().invert();
       local42.holes = arg22.map((arg26) =>
         arg26.map((arg27) => {
@@ -177,10 +180,10 @@ function export_d(arg19, arg20) {
         }),
       );
       let local45 = new THREE.Matrix4().makeScale(
-        ...(arg19.scale || [1, 1, 1]).map(Math.abs),
+        ...(shape.scale || [1, 1, 1]).map(Math.abs),
       );
-      (arg19.textureMatrix &&
-        local45.multiply(new THREE.Matrix4().fromArray(arg19.textureMatrix)),
+      (shape.textureMatrix &&
+        local45.multiply(new THREE.Matrix4().fromArray(shape.textureMatrix)),
         (local42.textureMatrix = local45
           .multiply(local34.clone().invert())
           .multiply(local43)
@@ -190,20 +193,20 @@ function export_d(arg19, arg20) {
           entity: local42,
         }));
     },
-    local37 = arg19.depth < 0 ? -1 : 1;
+    local37 = shape.depth < 0 ? -1 : 1;
   for (let [local47, local48, local49] of [
     ["base", 0, -local37],
-    ["cap", arg19.depth, local37],
+    ["cap", shape.depth, local37],
   ])
     fn2(
-      arg19.polygon.map((arg28) => [...arg28, local48]),
-      (arg19.holes || []).map((arg29) =>
+      shape.polygon.map((arg28) => [...arg28, local48]),
+      (shape.holes || []).map((arg29) =>
         arg29.map((arg30) => [...arg30, local48]),
       ),
       local47,
       new THREE.Vector3(0, 0, local49),
     );
-  for (let local50 of fn1(arg19))
+  for (let local50 of collectExtrusionLoops(shape))
     for (let local51 = 0; local51 < local50.points.length; local51++) {
       let local52 = local50.points[local51],
         local53 = local50.points[(local51 + 1) % local50.points.length],
@@ -219,8 +222,8 @@ function export_d(arg19, arg20) {
         [
           [...local52, 0],
           [...local53, 0],
-          [...local53, arg19.depth],
-          [...local52, arg19.depth],
+          [...local53, shape.depth],
+          [...local52, shape.depth],
         ],
         [],
         local50.id + ":" + local51,
@@ -229,4 +232,9 @@ function export_d(arg19, arg20) {
     }
   return local36;
 }
-export { export_a as a, export_b as b, export_c as c, export_d as d };
+export {
+  buildExtrusionSegments,
+  classifyExtrudedTriangles,
+  splitGeometryBySurfaceGroups,
+  buildOpenShellFaces,
+};

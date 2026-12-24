@@ -5,7 +5,7 @@
 import { createEntityFingerprint as cloneUtils_createEntityFingerprint } from "./clone-utils.js";
 import { e as dimensionGeometry_e } from "./dimension-geometry.js";
 import { m as appLogger_m } from "./app-logger.js";
-import { a as profileSection_a } from "./profile-section.js";
+import { findCoplanarJoint as profileSection_findCoplanarJoint } from "./profile-section.js";
 import {
   Db as geometryCore_Db,
   Eb as geometryCore_Eb,
@@ -37,7 +37,7 @@ import {
   u as materialCatalog_u,
   w as materialCatalog_w,
 } from "./material-catalog.js";
-import { a as modelTransforms_a } from "./model-transforms.js";
+import { buildEntityTransformMatrix as modelTransforms_buildEntityTransformMatrix } from "./model-transforms.js";
 import * as THREE from "three";
 import * as THREE_2 from "three";
 import * as THREE_3 from "three";
@@ -843,7 +843,7 @@ function export_c(
             new THREE_2.Quaternion(...local140.quaternion),
           )
         : null,
-      local142 = profileSection_a(arg94, {
+      local142 = profileSection_findCoplanarJoint(arg94, {
         source: local139,
         axis: arg99 ? new THREE_2.Vector3(...arg99) : local141,
         referenceId: arg105?.id,
@@ -1374,7 +1374,10 @@ var export_b = class {
         arg148.includes(local206.id)
       )
         continue;
-      let local207 = modelTransforms_a(local206, local204),
+      let local207 = modelTransforms_buildEntityTransformMatrix(
+          local206,
+          local204,
+        ),
         local208 = new THREE_4.Vector3().applyMatrix4(local207),
         local209 = new THREE_4.Vector3(
           ...local206.direction,

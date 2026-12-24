@@ -9,7 +9,7 @@ import {
   P as geometryCore_P,
 } from "./geometry-core.js";
 import { b as materialCatalog_b } from "./material-catalog.js";
-import { a as modelTransforms_a } from "./model-transforms.js";
+import { buildEntityTransformMatrix as modelTransforms_buildEntityTransformMatrix } from "./model-transforms.js";
 import * as THREE from "three";
 var value1 = 0.01,
   fn1 = (arg1, arg2, arg3) => arg1.clone().addScaledVector(arg2, arg3),
@@ -28,7 +28,7 @@ var value1 = 0.01,
     );
   };
 function fn3(arg7, arg8, arg9, arg10, arg11) {
-  let local2 = modelTransforms_a(arg7, arg8).invert(),
+  let local2 = modelTransforms_buildEntityTransformMatrix(arg7, arg8).invert(),
     local3 = arg9.clone().applyMatrix4(local2),
     local4 = arg10.clone().applyMatrix4(local2),
     local5 = local4.sub(local3),
@@ -60,7 +60,7 @@ function fn3(arg7, arg8, arg9, arg10, arg11) {
   };
 }
 function fn4(arg12, arg13) {
-  let local15 = modelTransforms_a(arg12, arg13),
+  let local15 = modelTransforms_buildEntityTransformMatrix(arg12, arg13),
     fn16 = (arg14) => new THREE.Vector3(...arg14).applyMatrix4(local15);
   if (arg12.type === "line") return [[fn16([0, 0, 0]), fn16(arg12.end)]];
   if (arg12.type === "curve")
@@ -91,7 +91,10 @@ function fn4(arg12, arg13) {
   return local18;
 }
 function fn5(arg17, arg18, arg19, arg20) {
-  let local23 = modelTransforms_a(arg17, arg18).invert(),
+  let local23 = modelTransforms_buildEntityTransformMatrix(
+      arg17,
+      arg18,
+    ).invert(),
     local24 = arg19.clone().applyMatrix4(local23),
     local25 = arg20.clone().applyMatrix4(local23),
     local26 = arg17.depth || 0,
@@ -660,7 +663,10 @@ function fn15(arg110, arg111, arg112) {
   for (let local161 of arg110.entities) {
     if (local161.hidden) continue;
     if (local161.type === "face" || local161.type === "panel") {
-      let local164 = modelTransforms_a(local161, arg110),
+      let local164 = modelTransforms_buildEntityTransformMatrix(
+          local161,
+          arg110,
+        ),
         local165 = new THREE.Vector3(0, 0, 1).transformDirection(local164);
       if (Math.abs(local165.dot(local153)) < 0.999) continue;
       let local166 =
@@ -703,7 +709,7 @@ function fn15(arg110, arg111, arg112) {
     let local162 = arg110.definitions[local161.componentId];
     if (local161.type !== "component" || !local162?.meshData?.parts?.length)
       continue;
-    let local163 = modelTransforms_a(local161, arg110);
+    let local163 = modelTransforms_buildEntityTransformMatrix(local161, arg110);
     for (let local171 of local162.meshData.parts) {
       if (
         !["acrylic", "marine-plywood"].includes(local171.material) &&

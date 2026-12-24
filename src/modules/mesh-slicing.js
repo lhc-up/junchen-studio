@@ -4,12 +4,12 @@
 
 import { g as hardwareGeometry_g } from "./hardware-geometry.js";
 import {
-  b as polygonExtrusion_b,
-  c as polygonExtrusion_c,
+  classifyExtrudedTriangles as polygonExtrusion_classifyExtrudedTriangles,
+  splitGeometryBySurfaceGroups as polygonExtrusion_splitGeometryBySurfaceGroups,
 } from "./polygon-extrusion.js";
 import { b as contourGeometry_b } from "./contour-geometry.js";
 import { Z as geometryCore_Z, ia as geometryCore_ia } from "./geometry-core.js";
-import { a as modelTransforms_a } from "./model-transforms.js";
+import { buildEntityTransformMatrix as modelTransforms_buildEntityTransformMatrix } from "./model-transforms.js";
 import * as THREE from "three";
 import { LineSegmentsGeometry as three_LineSegmentsGeometry } from "three/addons/lines/LineSegmentsGeometry.js";
 function export_a(arg1, arg2) {
@@ -823,9 +823,12 @@ var export_b = class {
                   arg33.size[2] / 2,
                 )
               : contourGeometry_b(local192),
-          local194 = polygonExtrusion_b(local192, local193),
+          local194 = polygonExtrusion_classifyExtrudedTriangles(
+            local192,
+            local193,
+          ),
           local195 = Object.keys(arg33.surfaceMaterials || {}).length
-            ? polygonExtrusion_c(local193, local194)
+            ? polygonExtrusion_splitGeometryBySurfaceGroups(local193, local194)
             : [
                 {
                   geometry: local193,
@@ -927,7 +930,7 @@ var export_b = class {
       }
     }
     return (
-      modelTransforms_a(arg33, arg34).decompose(
+      modelTransforms_buildEntityTransformMatrix(arg33, arg34).decompose(
         local137.position,
         local137.quaternion,
         local137.scale,

@@ -124,7 +124,15 @@ async function processModule(moduleName, config) {
   // 1. 处理导出别名：export_a as a → newLocal as newExport
   for (const [oldAlias, rawNewAlias] of Object.entries(config.exports || {})) {
     const spec = findExportSpecifier(ast, oldAlias);
-    if (!spec) throw new Error(`${moduleName}: 找不到导出别名 ${oldAlias}`);
+    if (!spec) {
+      const newAlias = String(rawNewAlias).trim();
+      if (findExportSpecifier(ast, newAlias)) {
+        // 已应用过该命名表：跳过
+        exportRenames[oldAlias] = newAlias;
+        continue;
+      }
+      throw new Error(`${moduleName}: 找不到导出别名 ${oldAlias}`);
+    }
     const oldLocal = spec.local.name || spec.local.value;
     const newAlias = String(rawNewAlias).trim();
     if (!/^[A-Za-z_$][\w$]*$/.test(newAlias) || RESERVED.has(newAlias)) {
@@ -152,7 +160,9 @@ async function processModule(moduleName, config) {
     if (handledExportLocals.has(oldName)) continue;
     const binding = freshBindings.get(oldName) || bindings.get(oldName);
     if (!binding) {
-      console.warn(`[semantic-rename] ${moduleName}: 跳过不存在的绑定 ${oldName}`);
+      if (!freshUsed.has(rawNewName)) {
+        console.warn(`[semantic-rename] ${moduleName}: 跳过不存在的绑定 ${oldName}`);
+      }
       continue;
     }
     const newName = ensureFreeName(rawNewName, new Set([...freshUsed].filter((n) => n !== oldName)));

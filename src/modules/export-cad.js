@@ -4,7 +4,7 @@
 
 import { b as contourGeometry_b } from "./contour-geometry.js";
 import "./material-catalog.js";
-import { a as modelTransforms_a } from "./model-transforms.js";
+import { buildEntityTransformMatrix as modelTransforms_buildEntityTransformMatrix } from "./model-transforms.js";
 import "./internal-export-helper.js";
 import * as THREE from "three";
 var fn1 = (arg1) => {
@@ -37,7 +37,7 @@ function collectSceneMeshes_2(arg6) {
   for (let local4 of arg6.entities || []) {
     if (local4.hidden || !["component", "panel", "face"].includes(local4.type))
       continue;
-    let local5 = modelTransforms_a(local4, arg6),
+    let local5 = modelTransforms_buildEntityTransformMatrix(local4, arg6),
       local6 = local5.determinant() < 0,
       local7 = local4.partNumber
         ? local4.partNumber + "_" + (local4.name || local4.type)

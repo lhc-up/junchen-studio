@@ -100,7 +100,7 @@ import {
   q as profilePlacement_q,
 } from "./modules/profile-placement.js";
 import "./modules/product-templates.js";
-import { a as polygonExtrusion_a } from "./modules/polygon-extrusion.js";
+import { buildExtrusionSegments as polygonExtrusion_buildExtrusionSegments } from "./modules/polygon-extrusion.js";
 import "./modules/contour-geometry.js";
 import "./modules/clone-utils.js";
 import {
@@ -127,7 +127,7 @@ import {
   o as appLogger_o,
 } from "./modules/app-logger.js";
 import "./modules/report-styles.js";
-import { a as dialogUtils_a } from "./modules/dialog-utils.js";
+import { enhanceDialogWindow as dialogUtils_enhanceDialogWindow } from "./modules/dialog-utils.js";
 import "./modules/profile-clearance.js";
 import "./modules/profile-section.js";
 import {
@@ -230,11 +230,11 @@ import {
   w as materialCatalog_w,
 } from "./modules/material-catalog.js";
 import {
-  a as modelTransforms_a,
-  b as modelTransforms_b,
-  e as modelTransforms_e,
-  f as modelTransforms_f,
-  h as modelTransforms_h,
+  buildEntityTransformMatrix as modelTransforms_buildEntityTransformMatrix,
+  decomposeTransformMatrix as modelTransforms_decomposeTransformMatrix,
+  rotateEntityAroundPoint as modelTransforms_rotateEntityAroundPoint,
+  quaternionFromAxisAndRoll as modelTransforms_quaternionFromAxisAndRoll,
+  quarterTurnProfileOnAxis as modelTransforms_quarterTurnProfileOnAxis,
 } from "./modules/model-transforms.js";
 import {
   a as materialAssets_a,
@@ -2738,11 +2738,10 @@ var Class8 = class {
       local431 && local420.add(local427.id);
       let local432 = this.objects.get(local427.id);
       if (!local431) {
-        (modelTransforms_a(local427, local412).decompose(
-          local432.position,
-          local432.quaternion,
-          local432.scale,
-        ),
+        (modelTransforms_buildEntityTransformMatrix(
+          local427,
+          local412,
+        ).decompose(local432.position, local432.quaternion, local432.scale),
           (local432.visible = !local427.hidden));
         continue;
       }
@@ -2949,11 +2948,10 @@ var Class8 = class {
     for (let local461 of local446.entities) {
       let local462 = this.objects.get(local461.id);
       local462 &&
-        modelTransforms_a(local461, local446).decompose(
-          local462.position,
-          local462.quaternion,
-          local462.scale,
-        );
+        modelTransforms_buildEntityTransformMatrix(
+          local461,
+          local446,
+        ).decompose(local462.position, local462.quaternion, local462.scale);
     }
     (this.syncDirectScrewVisibility(local446),
       (this.renderedState = local446),
@@ -4620,9 +4618,12 @@ var Class8 = class {
               depth: local749.size[2],
             }
           : local749,
-      local751 = modelTransforms_a(local749, this.app.doc.state),
+      local751 = modelTransforms_buildEntityTransformMatrix(
+        local749,
+        this.app.doc.state,
+      ),
       local752 = [];
-    for (let local756 of polygonExtrusion_a(local750))
+    for (let local756 of polygonExtrusion_buildExtrusionSegments(local750))
       local752.push(
         new THREE_4.Vector3(...local756.a).applyMatrix4(local751),
         new THREE_4.Vector3(...local756.b).applyMatrix4(local751),
@@ -5758,7 +5759,10 @@ var Class8 = class {
       if (!local952) continue;
       let local953 = local952.geometry.getAttribute("position");
       if (local950.direction) {
-        let local954 = modelTransforms_a(local950, this.app.doc.state),
+        let local954 = modelTransforms_buildEntityTransformMatrix(
+            local950,
+            this.app.doc.state,
+          ),
           local955 = new THREE_4.Vector3().applyMatrix4(local954),
           local956 = new THREE_4.Vector3(
             ...local950.direction,
@@ -7385,7 +7389,7 @@ function fn43(arg566) {
             ))
               Object.assign(
                 local1155,
-                modelTransforms_h(
+                modelTransforms_quarterTurnProfileOnAxis(
                   local1155,
                   arg582.definitions[local1155.componentId],
                 ),
@@ -7456,7 +7460,11 @@ function fn43(arg566) {
               );
             Object.assign(
               local1167,
-              modelTransforms_e(local1167, local1168, local1163),
+              modelTransforms_rotateEntityAroundPoint(
+                local1167,
+                local1168,
+                local1163,
+              ),
             );
           }),
           arg566.ui.message("板材已切换为：" + local1161.label + "（Tab）"),
@@ -9076,9 +9084,13 @@ var Class11 = class {
       );
     if (
       (local1353.append(local1355),
-      (this.dragCleanup = dialogUtils_a(local1353, local1355, {
-        remember: this.dragState,
-      })),
+      (this.dragCleanup = dialogUtils_enhanceDialogWindow(
+        local1353,
+        local1355,
+        {
+          remember: this.dragState,
+        },
+      )),
       this.category === "FASTENERS")
     ) {
       ((this.autoCards = appLogger_m("div", {
@@ -11132,7 +11144,7 @@ function fn56(arg797, { series: arg798 = "" } = {}) {
         (document.body || local1549).append(local1559),
         typeof innerWidth == "number" &&
           typeof addEventListener == "function" &&
-          (local1563 = dialogUtils_a(local1559, local1556, {
+          (local1563 = dialogUtils_enhanceDialogWindow(local1559, local1556, {
             remember: value19,
           })),
         arg797.viewport.controls.addEventListener("change", fn219),
@@ -11941,7 +11953,7 @@ function fn64(arg840, arg841) {
     local1672.some((arg842) => Math.abs(arg842) < 0.000001)
   )
     throw Error("板件或光轴的变换无效");
-  return modelTransforms_a(arg840, arg841);
+  return modelTransforms_buildEntityTransformMatrix(arg840, arg841);
 }
 function fn65(arg843, arg844, arg845, arg846 = 32) {
   let local1673 = arg845 / 2,
@@ -14444,7 +14456,7 @@ function fn74(arg924) {
         (document.body || local1915.el).append(local1961),
         typeof innerWidth == "number" &&
           typeof addEventListener == "function" &&
-          (local1962 = dialogUtils_a(local1961, local1958, {
+          (local1962 = dialogUtils_enhanceDialogWindow(local1961, local1958, {
             remember: value23,
           })),
         fn260(),
@@ -18570,7 +18582,7 @@ function fn108(arg1200, arg1201, arg1202) {
         }),
         document.body.append(local2650),
         local2650.show());
-      let local2666 = dialogUtils_a(local2650, local2651);
+      let local2666 = dialogUtils_enhanceDialogWindow(local2650, local2651);
       fn298();
     }));
 }
@@ -21571,7 +21583,7 @@ function fn120(arg1326) {
                   (Number(arg1387.length) || 0) / 2,
                 ),
               fn320 = (arg1388, arg1389) => {
-                let local3029 = modelTransforms_f(
+                let local3029 = modelTransforms_quaternionFromAxisAndRoll(
                   new THREE_25.Vector3(...arg1389),
                 )
                   .clone()
@@ -21580,7 +21592,11 @@ function fn120(arg1326) {
                   );
                 Object.assign(
                   arg1388,
-                  modelTransforms_e(arg1388, local3029, fn319(arg1388)),
+                  modelTransforms_rotateEntityAroundPoint(
+                    arg1388,
+                    local3029,
+                    fn319(arg1388),
+                  ),
                 );
               },
               local3028 = appLogger_m("div", {
@@ -21619,7 +21635,10 @@ function fn120(arg1326) {
               "横/竖(Tab)",
               "型材截面旋转 90°",
               (arg1395, arg1396) =>
-                Object.assign(arg1395, modelTransforms_h(arg1395, arg1396)),
+                Object.assign(
+                  arg1395,
+                  modelTransforms_quarterTurnProfileOnAxis(arg1395, arg1396),
+                ),
               false,
             ),
               fn321(
@@ -21847,7 +21866,11 @@ function fn120(arg1326) {
                             );
                         Object.assign(
                           local3055,
-                          modelTransforms_e(local3055, local3062, local3061),
+                          modelTransforms_rotateEntityAroundPoint(
+                            local3055,
+                            local3062,
+                            local3061,
+                          ),
                         );
                       },
                     ));
@@ -21915,7 +21938,7 @@ function fn120(arg1326) {
                 if (arg1404.locked) throw Error("对象已锁定");
                 Object.assign(
                   arg1404,
-                  modelTransforms_e(
+                  modelTransforms_rotateEntityAroundPoint(
                     arg1404,
                     local3066,
                     new THREE_25.Vector3(...arg1404.position),
@@ -22577,7 +22600,11 @@ function fn120(arg1326) {
                     );
                   Object.assign(
                     arg1458,
-                    modelTransforms_e(arg1458, local3130, local3129),
+                    modelTransforms_rotateEntityAroundPoint(
+                      arg1458,
+                      local3130,
+                      local3129,
+                    ),
                   );
                 });
               },
@@ -22626,7 +22653,11 @@ function fn120(arg1326) {
                 fn310("板材旋转 90°", (arg1462) =>
                   Object.assign(
                     arg1462,
-                    modelTransforms_e(arg1462, local3133, local3132),
+                    modelTransforms_rotateEntityAroundPoint(
+                      arg1462,
+                      local3133,
+                      local3132,
+                    ),
                   ),
                 );
               }),
@@ -22678,7 +22709,7 @@ function fn120(arg1326) {
                       );
                   Object.assign(
                     arg1463,
-                    modelTransforms_e(
+                    modelTransforms_rotateEntityAroundPoint(
                       arg1463,
                       local3139,
                       new THREE_25.Vector3(...arg1463.position),
@@ -23175,7 +23206,10 @@ function fn126(arg1504, arg1505, { partMatrices: arg1506 = new Map() } = {}) {
   let local3187 = local3186.map((arg1508) => {
       let local3191 = arg1504.state.definitions[arg1508.componentId];
       geometryCore_ia(local3191.meshData);
-      let local3192 = modelTransforms_a(arg1508, arg1504.state),
+      let local3192 = modelTransforms_buildEntityTransformMatrix(
+          arg1508,
+          arg1504.state,
+        ),
         local3193 = arg1506.get(arg1508.id);
       if (local3193 && local3193.length !== local3191.meshData.parts.length)
         throw Error("门或抽屉可见零件与定义不一致，请重新选择");
@@ -23193,7 +23227,7 @@ function fn126(arg1504, arg1505, { partMatrices: arg1506 = new Map() } = {}) {
             local3198 = local3193
               ? new THREE_28.Matrix4().fromArray(local3193[arg1510])
               : local3192,
-            local3199 = modelTransforms_b(local3198);
+            local3199 = modelTransforms_decomposeTransformMatrix(local3198);
           if (!local3199) throw Error("当前零件包含斜切变换，无法无损解组");
           let local3200 = "exploded-" + crypto.randomUUID(),
             local3201 = crypto.randomUUID(),

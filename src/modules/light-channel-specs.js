@@ -9,7 +9,7 @@ import {
   D as materialCatalog_D,
   G as materialCatalog_G,
 } from "./material-catalog.js";
-import { a as modelTransforms_a } from "./model-transforms.js";
+import { buildEntityTransformMatrix as modelTransforms_buildEntityTransformMatrix } from "./model-transforms.js";
 import * as THREE from "three";
 var export_a = Object.freeze([
     {
@@ -91,7 +91,7 @@ function export_d(arg9, arg10) {
     local9 = fn1(local7 - local6),
     local10 = fn1(Math.abs(local1.depth));
   if (!(local8 > 20 && local9 > 20 && local10 > 0)) return null;
-  let local11 = modelTransforms_a(arg9, arg10);
+  let local11 = modelTransforms_buildEntityTransformMatrix(arg9, arg10);
   return {
     id: arg9.id,
     name: arg9.partNumber || arg9.name || "板件",

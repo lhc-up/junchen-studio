@@ -2,7 +2,7 @@
 // 职责：用本机真实方形型材创建十二根杆件的框架，一次事务撤销；连接件由用户另行放置。
 // 依赖：profiles；API 契约见 docs/plugin-api.md
 
-import { a as projectPreview_a } from "../../modules/project-preview.js";
+import { renderProjectPreview as projectPreview_renderProjectPreview } from "../../modules/project-preview.js";
 import {
   a as productInstance_a,
   b as productInstance_b,
@@ -3383,10 +3383,14 @@ async function fn47(arg493, arg494) {
   for (let local591 of Object.values(local590.definitions))
     local591?.meshData && geometryCore_ia(local591.meshData);
   return {
-    src: await projectPreview_a(local590, arg493.viewport.app, {
-      width: 1600,
-      height: 1000,
-    }),
+    src: await projectPreview_renderProjectPreview(
+      local590,
+      arg493.viewport.app,
+      {
+        width: 1600,
+        height: 1000,
+      },
+    ),
     sha256: arg494.sha256,
     name: local587.name,
   };
@@ -3478,7 +3482,7 @@ async function fn51(arg501) {
     local606 = await projectContainer_c(local604),
     local607 = JSON.parse(local604),
     local608 = fn43(
-      await projectPreview_a(local607, local603, {
+      await projectPreview_renderProjectPreview(local607, local603, {
         width: 1200,
         height: 750,
       }),
@@ -3512,7 +3516,7 @@ async function fn51(arg501) {
     ? "已导出本地分享文件；包含当前工程的未保存改动：" + local611
     : "已取消导出";
 }
-async function fn52(arg502, arg503 = projectPreview_a) {
+async function fn52(arg502, arg503 = projectPreview_renderProjectPreview) {
   let local612 = arg502.viewport.app,
     local613 = local612.doc.serialize(),
     local614 = fn32(JSON.parse(local613), local612.connectionRecipes),
@@ -3532,7 +3536,11 @@ async function fn52(arg502, arg503 = projectPreview_a) {
     preview: local616,
   });
 }
-async function fn53(arg504, arg505, arg506 = projectPreview_a) {
+async function fn53(
+  arg504,
+  arg505,
+  arg506 = projectPreview_renderProjectPreview,
+) {
   let local618 = await fn52(arg504, arg506);
   return window.desktop.catalogUpload({
     ...arg505,
@@ -4027,7 +4035,7 @@ function fn55(arg508) {
                       : null;
                 if (!local695) throw Error("目录缺少可用型材");
                 if (local626) return;
-                let local696 = await projectPreview_a(
+                let local696 = await projectPreview_renderProjectPreview(
                   local695.state,
                   arg508.viewport.app,
                 );

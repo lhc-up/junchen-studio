@@ -12,7 +12,7 @@ import {
   h as dimensionGeometry_h,
   i as dimensionGeometry_i,
 } from "../../modules/dimension-geometry.js";
-import { a as dialogUtils_a } from "../../modules/dialog-utils.js";
+import { enhanceDialogWindow as dialogUtils_enhanceDialogWindow } from "../../modules/dialog-utils.js";
 import { P as geometryCore_P } from "../../modules/geometry-core.js";
 import { formatMillimeterValue as numberValidation_formatMillimeterValue } from "../../modules/number-validation.js";
 import "../../modules/material-catalog.js";
@@ -661,7 +661,7 @@ function activate_2(arg28) {
           }),
           document.body.append(local70),
           local70.show());
-        let local75 = dialogUtils_a(local70, local71);
+        let local75 = dialogUtils_enhanceDialogWindow(local70, local71);
       },
     }),
     () => arg28.viewport.dimensions.clear()

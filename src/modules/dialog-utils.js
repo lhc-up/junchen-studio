@@ -2,17 +2,21 @@
 // 职责：原生 dialog 弹窗兼容与焦点管理工具
 // 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
 
-var value1 = [];
-function export_a(arg1, arg2, { remember: arg3 = null } = {}) {
+var dialogStack = [];
+function enhanceDialogWindow(
+  dialog,
+  content,
+  { remember: remember_2 = null } = {},
+) {
   if (
-    arg1.localName === "dialog" &&
-    !arg1.matches(":modal") &&
-    !arg1.style.left &&
-    !arg1.style.top
+    dialog.localName === "dialog" &&
+    !dialog.matches(":modal") &&
+    !dialog.style.left &&
+    !dialog.style.top
   ) {
-    let local6 = Math.max(0, (innerWidth - arg1.offsetWidth) / 2),
-      local7 = Math.max(0, (innerHeight - arg1.offsetHeight) / 2);
-    Object.assign(arg1.style, {
+    let local6 = Math.max(0, (innerWidth - dialog.offsetWidth) / 2),
+      local7 = Math.max(0, (innerHeight - dialog.offsetHeight) / 2);
+    Object.assign(dialog.style, {
       position: "fixed",
       left: local6 + "px",
       top: local7 + "px",
@@ -24,28 +28,28 @@ function export_a(arg1, arg2, { remember: arg3 = null } = {}) {
   }
   let fn1 = () => {
     if (
-      !arg1.isConnected ||
-      arg1.hidden ||
-      arg1.matches(":modal") ||
-      ("open" in arg1 && !arg1.open) ||
-      value1.at(-1) === arg1
+      !dialog.isConnected ||
+      dialog.hidden ||
+      dialog.matches(":modal") ||
+      ("open" in dialog && !dialog.open) ||
+      dialogStack.at(-1) === dialog
     )
       return;
-    let local8 = value1.indexOf(arg1);
-    (local8 >= 0 && value1.splice(local8, 1),
-      value1.push(arg1),
-      value1.forEach(
+    let local8 = dialogStack.indexOf(dialog);
+    (local8 >= 0 && dialogStack.splice(local8, 1),
+      dialogStack.push(dialog),
+      dialogStack.forEach(
         (arg4, arg5) =>
           (arg4.style.zIndex = String(Math.min(9000, 1001 + arg5))),
       ));
   };
   if (
-    (arg1.addEventListener("pointerdown", fn1, {
+    (dialog.addEventListener("pointerdown", fn1, {
       capture: true,
     }),
-    arg1.addEventListener("focusin", fn1),
+    dialog.addEventListener("focusin", fn1),
     fn1(),
-    !arg2.querySelector(".window-actions,.bom-window-controls"))
+    !content.querySelector(".window-actions,.bom-window-controls"))
   ) {
     let local9 = document.createElement("span");
     local9.className = "window-actions";
@@ -58,13 +62,13 @@ function export_a(arg1, arg2, { remember: arg3 = null } = {}) {
       local11.setAttribute("aria-label", "最大化窗口"),
       (local10.textContent = "−"),
       (local11.textContent = "□"));
-    let local12 = arg2.querySelector("button");
+    let local12 = content.querySelector("button");
     (local12
       ? local9.append(local10, local11, local12)
       : local9.append(local10, local11),
-      arg2.append(local9),
+      content.append(local9),
       (local10.onclick = () => {
-        let local14 = arg1.classList.toggle("window-collapsed");
+        let local14 = dialog.classList.toggle("window-collapsed");
         ((local10.textContent = local14 ? "+" : "−"),
           local10.setAttribute(
             "aria-label",
@@ -73,12 +77,12 @@ function export_a(arg1, arg2, { remember: arg3 = null } = {}) {
       }));
     let local13 = null;
     local11.onclick = () => {
-      if (arg1.classList.contains("window-maximized"))
-        (arg1.classList.remove("window-maximized"),
-          Object.assign(arg1.style, local13),
+      if (dialog.classList.contains("window-maximized"))
+        (dialog.classList.remove("window-maximized"),
+          Object.assign(dialog.style, local13),
           (local13 = null));
       else {
-        let local15 = arg1.getBoundingClientRect();
+        let local15 = dialog.getBoundingClientRect();
         ((local13 = {
           position: "fixed",
           left: local15.left + "px",
@@ -90,11 +94,11 @@ function export_a(arg1, arg2, { remember: arg3 = null } = {}) {
           margin: "0",
           transform: "none",
         }),
-          arg1.classList.remove("window-collapsed"),
+          dialog.classList.remove("window-collapsed"),
           (local10.textContent = "−"),
           local10.setAttribute("aria-label", "收起窗口"),
-          arg1.classList.add("window-maximized"),
-          Object.assign(arg1.style, {
+          dialog.classList.add("window-maximized"),
+          Object.assign(dialog.style, {
             left: "8px",
             top: "8px",
             right: "auto",
@@ -112,55 +116,56 @@ function export_a(arg1, arg2, { remember: arg3 = null } = {}) {
         ));
     };
   }
-  let local1 = arg3?.position,
-    local2 = arg3?.size,
+  let local1 = remember_2?.position,
+    local2 = remember_2?.size,
     fn2 = () => ({
-      left: Math.max(0, innerWidth - arg1.offsetWidth),
-      top: Math.max(0, innerHeight - arg1.offsetHeight),
+      left: Math.max(0, innerWidth - dialog.offsetWidth),
+      top: Math.max(0, innerHeight - dialog.offsetHeight),
     }),
     fn3 = () => {
-      if (arg1.hidden || !arg1.isConnected) return;
-      let local16 = arg1.getBoundingClientRect(),
+      if (dialog.hidden || !dialog.isConnected) return;
+      let local16 = dialog.getBoundingClientRect(),
         local17 = fn2(),
         local18 = Math.max(0, Math.min(local16.left, local17.left)),
         local19 = Math.max(0, Math.min(local16.top, local17.top));
       (local18 !== local16.left || local19 !== local16.top) &&
-        ((arg1.style.left = local18 + "px"),
-        (arg1.style.top = local19 + "px"),
-        arg3 &&
-          (arg3.position = {
+        ((dialog.style.left = local18 + "px"),
+        (dialog.style.top = local19 + "px"),
+        remember_2 &&
+          (remember_2.position = {
             left: local18,
             top: local19,
           }));
     };
   (local2 &&
-    ((arg1.style.width = Math.min(local2.width, innerWidth - 16) + "px"),
-    (arg1.style.height = Math.min(local2.height, innerHeight - 16) + "px")),
+    ((dialog.style.width = Math.min(local2.width, innerWidth - 16) + "px"),
+    (dialog.style.height = Math.min(local2.height, innerHeight - 16) + "px")),
     local1 &&
-      ((arg1.style.position = "fixed"),
-      (arg1.style.right = "auto"),
-      (arg1.style.bottom = "auto"),
-      (arg1.style.left = local1.left + "px"),
-      (arg1.style.top = local1.top + "px"),
-      (arg1.style.margin = "0"),
-      (arg1.style.transform = "none"),
+      ((dialog.style.position = "fixed"),
+      (dialog.style.right = "auto"),
+      (dialog.style.bottom = "auto"),
+      (dialog.style.left = local1.left + "px"),
+      (dialog.style.top = local1.top + "px"),
+      (dialog.style.margin = "0"),
+      (dialog.style.transform = "none"),
       queueMicrotask(fn3)));
   let local3 = null,
     fn4 = () => {
       if (!local3) return;
       let local20 = local3.pointerId;
       ((local3 = null),
-        arg2.hasPointerCapture(local20) && arg2.releasePointerCapture(local20),
+        content.hasPointerCapture(local20) &&
+          content.releasePointerCapture(local20),
         document.body.classList.remove("floating-dragging"));
     },
     fn5 = (arg6) => {
       if (
         arg6.button !== 0 ||
-        arg1.classList.contains("window-maximized") ||
+        dialog.classList.contains("window-maximized") ||
         arg6.target.closest("button,input,select,a,textarea,[contenteditable]")
       )
         return;
-      let local21 = arg1.getBoundingClientRect();
+      let local21 = dialog.getBoundingClientRect();
       ((local3 = {
         x: arg6.clientX,
         y: arg6.clientY,
@@ -168,14 +173,14 @@ function export_a(arg1, arg2, { remember: arg3 = null } = {}) {
         top: local21.top,
         pointerId: arg6.pointerId,
       }),
-        (arg1.style.position = "fixed"),
-        (arg1.style.right = "auto"),
-        (arg1.style.bottom = "auto"),
-        (arg1.style.left = local21.left + "px"),
-        (arg1.style.top = local21.top + "px"),
-        (arg1.style.margin = "0"),
-        (arg1.style.transform = "none"),
-        arg2.setPointerCapture(arg6.pointerId),
+        (dialog.style.position = "fixed"),
+        (dialog.style.right = "auto"),
+        (dialog.style.bottom = "auto"),
+        (dialog.style.left = local21.left + "px"),
+        (dialog.style.top = local21.top + "px"),
+        (dialog.style.margin = "0"),
+        (dialog.style.transform = "none"),
+        content.setPointerCapture(arg6.pointerId),
         document.body.classList.add("floating-dragging"),
         arg6.preventDefault(),
         arg6.stopPropagation());
@@ -183,43 +188,43 @@ function export_a(arg1, arg2, { remember: arg3 = null } = {}) {
     fn6 = (arg7) => {
       if (!local3) return;
       let local22 = fn2();
-      ((arg1.style.left =
+      ((dialog.style.left =
         Math.max(
           0,
           Math.min(local3.left + arg7.clientX - local3.x, local22.left),
         ) + "px"),
-        (arg1.style.top =
+        (dialog.style.top =
           Math.max(
             0,
             Math.min(local3.top + arg7.clientY - local3.y, local22.top),
           ) + "px"),
-        arg3 &&
-          (arg3.position = {
-            left: parseFloat(arg1.style.left),
-            top: parseFloat(arg1.style.top),
+        remember_2 &&
+          (remember_2.position = {
+            left: parseFloat(dialog.style.left),
+            top: parseFloat(dialog.style.top),
           }),
         arg7.preventDefault());
     };
-  (arg2.addEventListener("pointerdown", fn5),
-    arg2.addEventListener("pointermove", fn6),
-    arg2.addEventListener("pointerup", fn4),
-    arg2.addEventListener("pointercancel", fn4),
-    arg2.addEventListener("lostpointercapture", fn4));
+  (content.addEventListener("pointerdown", fn5),
+    content.addEventListener("pointermove", fn6),
+    content.addEventListener("pointerup", fn4),
+    content.addEventListener("pointercancel", fn4),
+    content.addEventListener("lostpointercapture", fn4));
   let local4 = ["n", "ne", "e", "se", "s", "sw", "w", "nw"].map((arg8) => {
       let local23 = document.createElement("span");
       ((local23.className = "window-resize window-resize-" + arg8),
         (local23.dataset.direction = arg8),
         local23.setAttribute("aria-hidden", "true"),
-        arg1.append(local23));
+        dialog.append(local23));
       let local24 = null,
         fn7 = (arg9) => {
           if (
             arg9.button !== 0 ||
-            arg1.classList.contains("window-maximized") ||
-            arg1.classList.contains("window-collapsed")
+            dialog.classList.contains("window-maximized") ||
+            dialog.classList.contains("window-collapsed")
           )
             return;
-          let local25 = arg1.getBoundingClientRect();
+          let local25 = dialog.getBoundingClientRect();
           ((local24 = {
             x: arg9.clientX,
             y: arg9.clientY,
@@ -270,7 +275,7 @@ function export_a(arg1, arg2, { remember: arg3 = null } = {}) {
                 local30,
                 Math.min(local24.height + local27, innerHeight - local32),
               )),
-            Object.assign(arg1.style, {
+            Object.assign(dialog.style, {
               position: "fixed",
               left: local31 + "px",
               top: local32 + "px",
@@ -281,12 +286,12 @@ function export_a(arg1, arg2, { remember: arg3 = null } = {}) {
               margin: "0",
               transform: "none",
             }),
-            arg3 &&
-              ((arg3.position = {
+            remember_2 &&
+              ((remember_2.position = {
                 left: local31,
                 top: local32,
               }),
-              (arg3.size = {
+              (remember_2.size = {
                 width: local33,
                 height: local34,
               })),
@@ -305,25 +310,25 @@ function export_a(arg1, arg2, { remember: arg3 = null } = {}) {
     }),
     local5 = new ResizeObserver(fn3);
   return (
-    local5.observe(arg1),
+    local5.observe(dialog),
     addEventListener("blur", fn4),
     addEventListener("resize", fn3),
     () => {
       (fn4(), local5.disconnect(), local4.forEach((arg11) => arg11.remove()));
-      let local35 = value1.indexOf(arg1);
-      (local35 >= 0 && value1.splice(local35, 1),
-        arg1.removeEventListener("pointerdown", fn1, {
+      let local35 = dialogStack.indexOf(dialog);
+      (local35 >= 0 && dialogStack.splice(local35, 1),
+        dialog.removeEventListener("pointerdown", fn1, {
           capture: true,
         }),
-        arg1.removeEventListener("focusin", fn1),
-        arg2.removeEventListener("pointerdown", fn5),
-        arg2.removeEventListener("pointermove", fn6),
-        arg2.removeEventListener("pointerup", fn4),
-        arg2.removeEventListener("pointercancel", fn4),
-        arg2.removeEventListener("lostpointercapture", fn4),
+        dialog.removeEventListener("focusin", fn1),
+        content.removeEventListener("pointerdown", fn5),
+        content.removeEventListener("pointermove", fn6),
+        content.removeEventListener("pointerup", fn4),
+        content.removeEventListener("pointercancel", fn4),
+        content.removeEventListener("lostpointercapture", fn4),
         removeEventListener("blur", fn4),
         removeEventListener("resize", fn3));
     }
   );
 }
-export { export_a as a };
+export { enhanceDialogWindow };

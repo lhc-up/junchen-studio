@@ -16,7 +16,7 @@ import {
 } from "./report-access.js";
 import { a as panelGeometry_a } from "./panel-geometry.js";
 import { openNativeReportWindow as reportStyles_openNativeReportWindow } from "./report-styles.js";
-import { a as dialogUtils_a } from "./dialog-utils.js";
+import { enhanceDialogWindow as dialogUtils_enhanceDialogWindow } from "./dialog-utils.js";
 import {
   H as geometryCore_H,
   ra as geometryCore_ra,
@@ -6287,7 +6287,9 @@ async function export_A(
     (local843.dataset.modal = "false"));
   let local850 = reportStyles_openNativeReportWindow(local843, "型材加工图");
   local843.show();
-  let local851 = local850 ? () => {} : dialogUtils_a(local843, local848);
+  let local851 = local850
+    ? () => {}
+    : dialogUtils_enhanceDialogWindow(local843, local848);
   return local843;
 }
 export {

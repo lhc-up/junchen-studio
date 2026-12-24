@@ -15,7 +15,7 @@ import {
   u as materialCatalog_u,
   w as materialCatalog_w,
 } from "./material-catalog.js";
-import { a as modelTransforms_a } from "./model-transforms.js";
+import { buildEntityTransformMatrix as modelTransforms_buildEntityTransformMatrix } from "./model-transforms.js";
 import {
   a as materialAssets_a,
   b as materialAssets_b,
@@ -4920,7 +4920,7 @@ function fn39(arg129, arg130, arg131, arg132, arg133) {
   let local200 = arg129.bounds,
     local201 = arg129.meshData;
   if (!local201?.parts?.length || !local200) return false;
-  let local202 = modelTransforms_a(arg130, arg131),
+  let local202 = modelTransforms_buildEntityTransformMatrix(arg130, arg131),
     local203 = local202.clone().invert(),
     local204 = arg132.clone().applyMatrix4(local203),
     local205 = 1;
@@ -4991,7 +4991,9 @@ function fn39(arg129, arg130, arg131, arg132, arg133) {
 function fn40(arg138, arg139, arg140) {
   let local223 = arg140
       .clone()
-      .applyMatrix4(modelTransforms_a(arg138, arg139).invert()),
+      .applyMatrix4(
+        modelTransforms_buildEntityTransformMatrix(arg138, arg139).invert(),
+      ),
     local224 =
       arg138.type === "panel"
         ? [
@@ -6370,7 +6372,7 @@ function export_O(arg271, arg272) {
   )
     throw Error("请选择一根直型材");
   let local420 = new THREE_7.Quaternion(...arg271.quaternion),
-    local421 = modelTransforms_a(arg271, {
+    local421 = modelTransforms_buildEntityTransformMatrix(arg271, {
       definitions: {
         [arg271.componentId]: arg272,
       },
@@ -7591,7 +7593,7 @@ function fn68(arg403, arg404) {
   return fn64(local684.min)
     .add(fn64(local684.max))
     .multiplyScalar(0.5)
-    .applyMatrix4(modelTransforms_a(arg404, arg403));
+    .applyMatrix4(modelTransforms_buildEntityTransformMatrix(arg404, arg403));
 }
 function export_S(arg409, arg410, arg411, arg412, arg413, arg414 = {}) {
   if (arg410 === arg411) throw Error("固定端与移动件必须是两个不同对象");
@@ -44024,7 +44026,9 @@ function export_Xa(arg1155, arg1156, arg1157, arg1158 = null) {
         let local2103 = new THREE_13.Box3(
           new THREE_13.Vector3(...local2101),
           new THREE_13.Vector3(...local2102),
-        ).applyMatrix4(modelTransforms_a(arg1167, arg1155));
+        ).applyMatrix4(
+          modelTransforms_buildEntityTransformMatrix(arg1167, arg1155),
+        );
         return local2099.some((arg1172, arg1173) => {
           if (!fn428(arg1172, local2103)) return false;
           if (arg1167.type !== "face" || !arg1167.polygon?.length) return true;
@@ -44032,7 +44036,9 @@ function export_Xa(arg1155, arg1156, arg1157, arg1158 = null) {
             .clone()
             .applyMatrix4(
               new THREE_13.Matrix4()
-                .copy(modelTransforms_a(arg1167, arg1155))
+                .copy(
+                  modelTransforms_buildEntityTransformMatrix(arg1167, arg1155),
+                )
                 .invert()
                 .multiply(local2098),
             );

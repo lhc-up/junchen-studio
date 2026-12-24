@@ -1,0 +1,21 @@
+{
+  "exports": {
+    "a": "buildExtrusionSegments",
+    "b": "classifyExtrudedTriangles",
+    "c": "splitGeometryBySurfaceGroups",
+    "d": "buildOpenShellFaces"
+  },
+  "bindings": {
+    "fn1": "collectExtrusionLoops",
+    "arg1": "extrusion",
+    "arg2": "hole",
+    "arg3": "holeIndex",
+    "arg4": "extrusion",
+    "arg5": "profile",
+    "arg6": "geometry",
+    "arg17": "geometry",
+    "arg18": "surfaceIds",
+    "arg19": "shape",
+    "arg20": "parentMatrix"
+  }
+}

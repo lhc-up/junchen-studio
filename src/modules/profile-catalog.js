@@ -20,7 +20,7 @@ import {
   wa as geometryCore_wa,
 } from "./geometry-core.js";
 import { l as materialCatalog_l } from "./material-catalog.js";
-import { a as modelTransforms_a } from "./model-transforms.js";
+import { buildEntityTransformMatrix as modelTransforms_buildEntityTransformMatrix } from "./model-transforms.js";
 import { b as materialAssets_b } from "./material-assets.js";
 import * as THREE from "three";
 var value1 = new Set(["line", "curve", "guide", "dimension"]),
@@ -177,7 +177,9 @@ function fn12(arg33, arg34) {
         new THREE.Box3(
           new THREE.Vector3(...local17.min),
           new THREE.Vector3(...local17.max),
-        ).applyMatrix4(modelTransforms_a(local16, arg34)),
+        ).applyMatrix4(
+          modelTransforms_buildEntityTransformMatrix(local16, arg34),
+        ),
       );
   }
   return local15.isEmpty()

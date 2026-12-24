@@ -3,7 +3,7 @@
 // 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
 
 import { Wb as geometryCore_Wb } from "./geometry-core.js";
-import { a as modelTransforms_a } from "./model-transforms.js";
+import { buildEntityTransformMatrix as modelTransforms_buildEntityTransformMatrix } from "./model-transforms.js";
 import * as THREE from "three";
 var export_a = Object.freeze({
     t_bar_001: Object.freeze({
@@ -679,7 +679,7 @@ function export_j(
       local95.frontY,
       local95.maxZ - local100,
     ),
-    local108 = modelTransforms_a(local92, local91),
+    local108 = modelTransforms_buildEntityTransformMatrix(local92, local91),
     local109 = local107.applyMatrix4(local108).toArray(),
     local110 = new THREE.Quaternion(...local92.quaternion);
   local98 === "vertical" &&
@@ -854,7 +854,7 @@ function export_k(
       local120.frontY,
       local120.maxZ - local124,
     ),
-    local132 = modelTransforms_a(local116, local115),
+    local132 = modelTransforms_buildEntityTransformMatrix(local116, local115),
     local133 = local131.applyMatrix4(local132).toArray(),
     local134 = {
       drawerId: arg47,
@@ -982,7 +982,7 @@ function export_l(
       withAluRailFasteners: local150 === "aluminum-acrylic",
     }),
     local160 = new THREE.Vector3(local151, local152, local153),
-    local161 = modelTransforms_a(arg62, arg61),
+    local161 = modelTransforms_buildEntityTransformMatrix(arg62, arg61),
     local162 = local160.applyMatrix4(local161).toArray(),
     local163 = local155 ? Math.round((local155.maxZ - local153) * 2) / 2 : 10,
     local164 = {

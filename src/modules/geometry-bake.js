@@ -11,8 +11,8 @@ import {
   h as profilePlacement_h,
 } from "./profile-placement.js";
 import { e as dimensionGeometry_e } from "./dimension-geometry.js";
-import { a as profileClearance_a } from "./profile-clearance.js";
-import { a as profileSection_a } from "./profile-section.js";
+import { computeProfileEndClearance as profileClearance_computeProfileEndClearance } from "./profile-clearance.js";
+import { findCoplanarJoint as profileSection_findCoplanarJoint } from "./profile-section.js";
 import {
   P as geometryCore_P,
   Ua as geometryCore_Ua,
@@ -36,9 +36,9 @@ import {
   parseOffsetMm as numberValidation_parseOffsetMm,
 } from "./number-validation.js";
 import {
-  a as modelTransforms_a,
-  e as modelTransforms_e,
-  i as modelTransforms_i,
+  buildEntityTransformMatrix as modelTransforms_buildEntityTransformMatrix,
+  rotateEntityAroundPoint as modelTransforms_rotateEntityAroundPoint,
+  signedAngleAroundAxis as modelTransforms_signedAngleAroundAxis,
 } from "./model-transforms.js";
 import { e as materialAssets_e } from "./material-assets.js";
 import { defineEnumerableGetters as internalExportHelper_defineEnumerableGetters } from "./internal-export-helper.js";
@@ -1263,7 +1263,7 @@ function fn10(arg90, arg91, arg92) {
     Array.isArray(arg91.size) &&
     arg91.size.length === 3
   ) {
-    let local285 = modelTransforms_a(arg91, arg90);
+    let local285 = modelTransforms_buildEntityTransformMatrix(arg91, arg90);
     for (let local286 of [0, arg91.size[0]])
       for (let local287 of [0, arg91.size[1]])
         for (let local288 of [0, arg91.size[2]])
@@ -1279,7 +1279,7 @@ function fn10(arg90, arg91, arg92) {
     Array.isArray(arg91.polygon) &&
     arg91.polygon.length >= 3
   ) {
-    let local289 = modelTransforms_a(arg91, arg90),
+    let local289 = modelTransforms_buildEntityTransformMatrix(arg91, arg90),
       local290 = Number(arg91.depth) || 0,
       local291 = Math.abs(local290) > 1e-8 ? [0, local290] : [0];
     for (let [local292, local293] of arg91.polygon)
@@ -1301,7 +1301,7 @@ function fn10(arg90, arg91, arg92) {
     }
     let local296 = local295?.bounds || local295?.meshData?.bounds;
     if (local296) {
-      let local299 = modelTransforms_a(arg91, arg90);
+      let local299 = modelTransforms_buildEntityTransformMatrix(arg91, arg90);
       for (let local300 of [local296.min[0], local296.max[0]])
         for (let local301 of [local296.min[1], local296.max[1]])
           for (let local302 of [local296.min[2], local296.max[2]])
@@ -2247,7 +2247,7 @@ function fn19(
           new THREE_2.Vector3(0, 0, 1),
           local430.direction,
         ),
-      local440 = profileClearance_a(
+      local440 = profileClearance_computeProfileEndClearance(
         arg122.doc.state,
         {
           id: "preview-draw",
@@ -2292,7 +2292,7 @@ function fn19(
             [arg124.id]: arg124,
           },
         };
-      ((local438 = profileSection_a(local453, {
+      ((local438 = profileSection_findCoplanarJoint(local453, {
         source: local452,
         ends: [1],
         axis: local430.direction,
@@ -2748,7 +2748,11 @@ function fn21(
         } else {
           let local497 = fn39(fn38(local492));
           for (let local498 of local473) {
-            let local499 = modelTransforms_e(local498, local497, local483.base),
+            let local499 = modelTransforms_rotateEntityAroundPoint(
+                local498,
+                local497,
+                local483.base,
+              ),
               local500 = arg151.viewport.objects.get(local498.id);
             local500 &&
               (local500.position.fromArray(local499.position),
@@ -3083,7 +3087,7 @@ function fn21(
   function fn38(arg182) {
     return local483.reference
       ? THREE_2.MathUtils.radToDeg(
-          modelTransforms_i(
+          modelTransforms_signedAngleAroundAxis(
             local483.reference,
             arg182.clone().sub(local483.base),
             fn32(),
@@ -3204,7 +3208,11 @@ function fn21(
               local563 = local561.groupId;
             Object.assign(
               local561,
-              modelTransforms_e(local560, local547, local483.base),
+              modelTransforms_rotateEntityAroundPoint(
+                local560,
+                local547,
+                local483.base,
+              ),
               {
                 id: local562,
                 groupId: local563,

@@ -8,7 +8,7 @@ import {
   u as geometryCore_u,
 } from "./geometry-core.js";
 import { formatMillimeterValue as numberValidation_formatMillimeterValue } from "./number-validation.js";
-import { a as modelTransforms_a } from "./model-transforms.js";
+import { buildEntityTransformMatrix as modelTransforms_buildEntityTransformMatrix } from "./model-transforms.js";
 import * as THREE from "three";
 import * as THREE_2 from "three";
 var value1 = 0.01,
@@ -565,7 +565,7 @@ var export_b = class {
   value7 = 5,
   value8 = 40;
 function fn14(arg93, arg94) {
-  return modelTransforms_a(arg93, arg94);
+  return modelTransforms_buildEntityTransformMatrix(arg93, arg94);
 }
 function export_c(arg95, arg96, arg97) {
   return arg97.clone().applyMatrix4(fn14(arg95, arg96).invert());

@@ -3,9 +3,9 @@
 // 依赖：无；API 契约见 docs/plugin-api.md
 
 import {
-  f as modelTransforms_f,
-  g as modelTransforms_g,
-  h as modelTransforms_h,
+  quaternionFromAxisAndRoll as modelTransforms_quaternionFromAxisAndRoll,
+  orientProfileToAxis as modelTransforms_orientProfileToAxis,
+  quarterTurnProfileOnAxis as modelTransforms_quarterTurnProfileOnAxis,
 } from "../../modules/model-transforms.js";
 import "../../modules/internal-export-helper.js";
 import * as THREE from "three";
@@ -51,7 +51,10 @@ function activate_2(arg1) {
           ))
             Object.assign(
               local5,
-              modelTransforms_h(local5, arg8.definitions[local5.componentId]),
+              modelTransforms_quarterTurnProfileOnAxis(
+                local5,
+                arg8.definitions[local5.componentId],
+              ),
             );
         });
       },
@@ -82,7 +85,7 @@ function activate_2(arg1) {
           local11 = new THREE.Vector3(0, 0, 1).applyQuaternion(
             new THREE.Quaternion(...local9[0].quaternion),
           ),
-          local12 = modelTransforms_f(local11.toArray())
+          local12 = modelTransforms_quaternionFromAxisAndRoll(local11.toArray())
             .invert()
             .multiply(new THREE.Quaternion(...local9[0].quaternion)),
           local13 =
@@ -148,10 +151,10 @@ function activate_2(arg1) {
                   .toArray();
             Object.assign(
               local17,
-              modelTransforms_g(
+              modelTransforms_orientProfileToAxis(
                 local17,
                 arg14.definitions[local17.componentId],
-                modelTransforms_f(local19, local16),
+                modelTransforms_quaternionFromAxisAndRoll(local19, local16),
               ),
             );
           }

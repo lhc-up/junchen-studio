@@ -2,8 +2,8 @@
 // 职责：右键 / P 激活断面推拉，固定对端定长；断面四点辅助 M 对点移动。
 // 依赖：profiles, modeling；API 契约见 docs/plugin-api.md
 
-import { a as profileClearance_a } from "../../modules/profile-clearance.js";
-import { a as profileSection_a } from "../../modules/profile-section.js";
+import { computeProfileEndClearance as profileClearance_computeProfileEndClearance } from "../../modules/profile-clearance.js";
+import { findCoplanarJoint as profileSection_findCoplanarJoint } from "../../modules/profile-section.js";
 import {
   La as geometryCore_La,
   O as geometryCore_O,
@@ -56,7 +56,14 @@ function fn3(arg6, { id: arg7 }) {
     local14 = null,
     local15 = 1 / 0,
     fn4 = (arg8) =>
-      local9 ? 1 / 0 : profileClearance_a(arg6.doc.state, local6, local7, arg8),
+      local9
+        ? 1 / 0
+        : profileClearance_computeProfileEndClearance(
+            arg6.doc.state,
+            local6,
+            local7,
+            arg8,
+          ),
     local16 = arg6.viewport,
     local17 = {
       selectionTarget: arg7,
@@ -155,7 +162,7 @@ function fn3(arg6, { id: arg7 }) {
             (local17.snapFeedback = null),
             arg6.input.snap)
           ) {
-            let local27 = profileSection_a(arg6.doc.state, {
+            let local27 = profileSection_findCoplanarJoint(arg6.doc.state, {
               source: local12,
               ends: [local10],
               axis: local11.axis,
@@ -172,7 +179,7 @@ function fn3(arg6, { id: arg7 }) {
                   local10,
                   local12.length + local27.delta.dot(local11.axis),
                 ),
-                local29 = profileSection_a(arg6.doc.state, {
+                local29 = profileSection_findCoplanarJoint(arg6.doc.state, {
                   source: local28,
                   ends: [local10],
                   axis: local11.axis,

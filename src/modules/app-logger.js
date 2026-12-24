@@ -3,7 +3,7 @@
 // 说明：Phase 1 机械反混淆源码（保真基线 baseline-v1），语义重命名时同步更新本注释。
 
 import { openNativeReportWindow as reportStyles_openNativeReportWindow } from "./report-styles.js";
-import { a as dialogUtils_a } from "./dialog-utils.js";
+import { enhanceDialogWindow as dialogUtils_enhanceDialogWindow } from "./dialog-utils.js";
 var value1 = "yujing-workbench-app-logs-v1",
   value2 = [],
   value3 = false;
@@ -1891,7 +1891,9 @@ var fn22 = (arg83) =>
               arg131.stopPropagation(),
               local142.requestClose());
           }));
-      let local145 = local144 ? () => {} : dialogUtils_a(local142, local143);
+      let local145 = local144
+        ? () => {}
+        : dialogUtils_enhanceDialogWindow(local142, local143);
       return (
         local142.addEventListener("close", () => {
           (local145(), local142.remove());

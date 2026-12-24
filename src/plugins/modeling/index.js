@@ -32,8 +32,8 @@ import {
 } from "../../modules/profile-placement.js";
 import "../../modules/product-templates.js";
 import {
-  a as polygonExtrusion_a,
-  d as polygonExtrusion_d,
+  buildExtrusionSegments as polygonExtrusion_buildExtrusionSegments,
+  buildOpenShellFaces as polygonExtrusion_buildOpenShellFaces,
 } from "../../modules/polygon-extrusion.js";
 import {
   a as contourGeometry_a,
@@ -86,10 +86,10 @@ import {
   w as materialCatalog_w,
 } from "../../modules/material-catalog.js";
 import {
-  a as modelTransforms_a,
-  b as modelTransforms_b,
-  c as modelTransforms_c,
-  d as modelTransforms_d,
+  buildEntityTransformMatrix as modelTransforms_buildEntityTransformMatrix,
+  decomposeTransformMatrix as modelTransforms_decomposeTransformMatrix,
+  buildPointScaleMatrix as modelTransforms_buildPointScaleMatrix,
+  orientEntityToMatrix as modelTransforms_orientEntityToMatrix,
 } from "../../modules/model-transforms.js";
 import { e as materialAssets_e } from "../../modules/material-assets.js";
 import "../../modules/internal-export-helper.js";
@@ -107,7 +107,7 @@ function fn1(arg1, arg2) {
           arg4.groupId === local1.groupId,
       )
       .map((arg5) => {
-        let local8 = modelTransforms_a(arg5, arg1),
+        let local8 = modelTransforms_buildEntityTransformMatrix(arg5, arg1),
           local9 = (
             arg5.type === "line" ? [[0, 0, 0], arg5.end] : arg5.points
           ).map((arg6) => new THREE_3.Vector3(...arg6).applyMatrix4(local8));
@@ -595,7 +595,10 @@ function fn9(arg58) {
             (local62 = arg59.point
               .clone()
               .applyMatrix4(
-                modelTransforms_a(local66, arg58.doc.state).invert(),
+                modelTransforms_buildEntityTransformMatrix(
+                  local66,
+                  arg58.doc.state,
+                ).invert(),
               )));
           let local67 = local66.scale || [1, 1, 1],
             local68 = local66.polygon.map((arg61) => [
@@ -650,7 +653,12 @@ function fn9(arg58) {
         if (!local61) return;
         let local75 = arg69.point
             .clone()
-            .applyMatrix4(modelTransforms_a(local61, arg58.doc.state).invert()),
+            .applyMatrix4(
+              modelTransforms_buildEntityTransformMatrix(
+                local61,
+                arg58.doc.state,
+              ).invert(),
+            ),
           local76 = local61.scale || [1, 1, 1],
           local77 = local64.b[0] - local64.a[0],
           local78 = local64.b[1] - local64.a[1];
@@ -792,7 +800,10 @@ async function fn10(
         .toArray();
     } else {
       if (local103) {
-        let local105 = modelTransforms_a(local99, local91),
+        let local105 = modelTransforms_buildEntityTransformMatrix(
+            local99,
+            local91,
+          ),
           local106 = new THREE_5.Vector3()
             .setFromMatrixColumn(local105, 0)
             .applyMatrix3(new THREE_5.Matrix3().setFromMatrix4(arg82)),
@@ -811,9 +822,12 @@ async function fn10(
         )
           throw Error("标准型材仅能沿自身长度轴缩放；请先创建自定义组件");
         if (arg82.determinant() < 0)
-          ((local100 = modelTransforms_d(local99, arg82)), (local102 = true));
+          ((local100 = modelTransforms_orientEntityToMatrix(local99, arg82)),
+            (local102 = true));
         else {
-          let local109 = modelTransforms_b(arg82.clone().multiply(local105));
+          let local109 = modelTransforms_decomposeTransformMatrix(
+            arg82.clone().multiply(local105),
+          );
           if (!local109) throw Error("标准型材不能剪切");
           ((local100.position = local109.position),
             (local100.quaternion = local109.quaternion));
@@ -823,8 +837,12 @@ async function fn10(
         })),
           delete local100.scale);
       } else {
-        let local110 = modelTransforms_b(
-          arg82.clone().multiply(modelTransforms_a(local99, local91)),
+        let local110 = modelTransforms_decomposeTransformMatrix(
+          arg82
+            .clone()
+            .multiply(
+              modelTransforms_buildEntityTransformMatrix(local99, local91),
+            ),
         );
         if (local110) Object.assign(local100, local110);
         else {
@@ -915,7 +933,12 @@ async function fn10(
             local116.ref = {
               entityId: local117.out.id,
               local: local119
-                .applyMatrix4(modelTransforms_a(local117.out, arg92).invert())
+                .applyMatrix4(
+                  modelTransforms_buildEntityTransformMatrix(
+                    local117.out,
+                    arg92,
+                  ).invert(),
+                )
                 .toArray(),
             };
           } else
@@ -934,7 +957,7 @@ async function fn10(
 import * as THREE_6 from "three";
 function fn11(arg99, arg100) {
   return arg99.type === "face"
-    ? polygonExtrusion_a(arg99)
+    ? polygonExtrusion_buildExtrusionSegments(arg99)
     : arg99.type === "line"
       ? [
           {
@@ -965,7 +988,10 @@ function fn12(arg103, arg104, arg105, arg106 = 10) {
       continue;
     let local125 = fn11(local124, local120);
     if (!local125.length) continue;
-    let local126 = modelTransforms_a(local124, local120);
+    let local126 = modelTransforms_buildEntityTransformMatrix(
+      local124,
+      local120,
+    );
     for (let local127 of local125) {
       let local128 = new THREE_6.Vector3(...local127.a).applyMatrix4(local126),
         local129 = new THREE_6.Vector3(...local127.b).applyMatrix4(local126),
@@ -1073,10 +1099,10 @@ function fn14(arg109, arg110) {
       continue;
     }
     if (local143.type !== "face") continue;
-    let local144 = modelTransforms_a(local143, arg109),
+    let local144 = modelTransforms_buildEntityTransformMatrix(local143, arg109),
       fn64 = (arg112) => new THREE_6.Vector3(...arg112).applyMatrix4(local144),
-      local145 = polygonExtrusion_a(local143).filter((arg113) =>
-        local142.edgeIds.has(arg113.id),
+      local145 = polygonExtrusion_buildExtrusionSegments(local143).filter(
+        (arg113) => local142.edgeIds.has(arg113.id),
       ),
       local146 = local145[0];
     if (!local146) continue;
@@ -1090,7 +1116,10 @@ function fn14(arg109, arg110) {
         arg114.groupId === local143.groupId &&
         !local139.has(arg114.id),
     )) {
-      let local154 = modelTransforms_a(local153, arg109);
+      let local154 = modelTransforms_buildEntityTransformMatrix(
+        local153,
+        arg109,
+      );
       for (
         let local155 = 0;
         local155 < (local153.holes || []).length;
@@ -1113,7 +1142,10 @@ function fn14(arg109, arg110) {
                   fn13(
                     arg118,
                     new THREE_6.Vector3(...arg117, 0).applyMatrix4(
-                      modelTransforms_a(arg116, arg109),
+                      modelTransforms_buildEntityTransformMatrix(
+                        arg116,
+                        arg109,
+                      ),
                     ),
                   ),
                 ),
@@ -1137,7 +1169,9 @@ function fn14(arg109, arg110) {
           local161 = (local157.holes || []).map((arg121) =>
             arg121.map((arg122) => {
               let local162 = new THREE_6.Vector3(...arg122, 0)
-                .applyMatrix4(modelTransforms_a(local157, arg109))
+                .applyMatrix4(
+                  modelTransforms_buildEntityTransformMatrix(local157, arg109),
+                )
                 .applyMatrix4(local160);
               return [local162.x, local162.y];
             }),
@@ -1151,11 +1185,14 @@ function fn14(arg109, arg110) {
     }
     if (!local147) {
       if ((local139.add(local143.id), Math.abs(local143.depth) > 1e-8)) {
-        for (let local163 of polygonExtrusion_d(local143, arg109))
+        for (let local163 of polygonExtrusion_buildOpenShellFaces(
+          local143,
+          arg109,
+        ))
           local145.some((arg123) => arg123.surfaces.includes(local163.id)) ||
             arg109.entities.push(local163.entity);
       } else {
-        for (let local164 of polygonExtrusion_a(local143))
+        for (let local164 of polygonExtrusion_buildExtrusionSegments(local143))
           if (!local142.edgeIds.has(local164.id)) {
             let local165 = fn64(local164.a),
               local166 = fn64(local164.b);
@@ -1841,7 +1878,11 @@ function fn20(arg156) {
         )
       )
         throw Error("倍率不能为零");
-      let local289 = modelTransforms_c(local259, arg172, local260);
+      let local289 = modelTransforms_buildPointScaleMatrix(
+        local259,
+        arg172,
+        local260,
+      );
       arg156.viewport.clearPreview();
       for (let local290 of local255) {
         let local291;
@@ -1893,7 +1934,7 @@ function fn20(arg156) {
         (await fn10(
           arg156,
           local255.map((arg177) => arg177.id),
-          modelTransforms_c(local259, arg176, local260),
+          modelTransforms_buildPointScaleMatrix(local259, arg176, local260),
           {
             label: "缩放对象",
             guard: () => !local264,
@@ -1984,10 +2025,15 @@ function fn21(arg178) {
       try {
         let local306 = [1, 1, 1];
         ((local306[local296] = -1),
-          await fn10(arg178, local294, modelTransforms_c(local295, local306), {
-            copy: arg185,
-            label: arg185 ? "镜像复制" : "翻转对象",
-          }),
+          await fn10(
+            arg178,
+            local294,
+            modelTransforms_buildPointScaleMatrix(local295, local306),
+            {
+              copy: arg185,
+              label: arg185 ? "镜像复制" : "翻转对象",
+            },
+          ),
           arg178.viewport.clearPreview(),
           arg178.input.activate("flip"));
       } finally {
@@ -2701,7 +2747,10 @@ function fn30(arg226, arg227, arg228 = null) {
             [0, local392.size[1]],
           ]
         : local392.polygon,
-    local394 = modelTransforms_a(local392, arg226.doc.state),
+    local394 = modelTransforms_buildEntityTransformMatrix(
+      local392,
+      arg226.doc.state,
+    ),
     local395 = local392.type === "panel" ? local392.size[2] : local392.depth,
     local396 = arg226.input.pointer,
     local397 = arg227.point.clone().applyMatrix4(local394.clone().invert()),
@@ -2841,7 +2890,10 @@ function fn33(arg237, { mode: arg238 = "rectangle" } = {}) {
             let local422 = arg237.doc.state.entities.find(
                 (arg242) => arg242.id === arg237.editingBoardId,
               ),
-              local423 = modelTransforms_a(local422, arg237.doc.state),
+              local423 = modelTransforms_buildEntityTransformMatrix(
+                local422,
+                arg237.doc.state,
+              ),
               local424 = arg241.point
                 .clone()
                 .applyMatrix4(local423.clone().invert()),
@@ -2898,8 +2950,14 @@ function fn33(arg237, { mode: arg238 = "rectangle" } = {}) {
           let local428 = arg237.doc.state.entities.find(
               (arg243) => arg243.id === arg237.editingBoardId,
             ),
-            local429 = modelTransforms_a(local428, arg237.doc.state).invert(),
-            local430 = modelTransforms_a(local421, arg237.doc.state),
+            local429 = modelTransforms_buildEntityTransformMatrix(
+              local428,
+              arg237.doc.state,
+            ).invert(),
+            local430 = modelTransforms_buildEntityTransformMatrix(
+              local421,
+              arg237.doc.state,
+            ),
             local431 = local421.polygon.map(([arg244, arg245]) => {
               let local432 = new THREE_8.Vector3(arg244, arg245, 0)
                 .applyMatrix4(local430)
@@ -3051,7 +3109,10 @@ function fn34(arg253) {
             (arg255) => arg255.id === arg253.editingBoardId,
           );
           if (!local450) throw Error("当前板件已删除");
-          let local451 = modelTransforms_a(local450, arg253.doc.state),
+          let local451 = modelTransforms_buildEntityTransformMatrix(
+              local450,
+              arg253.doc.state,
+            ),
             local452 = arg254.point
               .clone()
               .applyMatrix4(local451.clone().invert()),
@@ -3216,7 +3277,10 @@ function fn34(arg253) {
               [0, local456.size[1]],
             ]
           : local456.polygon,
-      local458 = modelTransforms_a(local456, arg253.doc.state),
+      local458 = modelTransforms_buildEntityTransformMatrix(
+        local456,
+        arg253.doc.state,
+      ),
       local459 = local458.clone().invert(),
       fn88 = (arg262) => {
         let local462 = arg262.clone().applyMatrix4(local459);
@@ -3285,8 +3349,14 @@ function fn34(arg253) {
         (arg267) => arg267.id === arg253.editingBoardId,
       );
       if (!local471) throw Error("当前板件已删除");
-      let local472 = modelTransforms_a(local471, arg253.doc.state).invert(),
-        local473 = modelTransforms_a(local470, arg253.doc.state),
+      let local472 = modelTransforms_buildEntityTransformMatrix(
+          local471,
+          arg253.doc.state,
+        ).invert(),
+        local473 = modelTransforms_buildEntityTransformMatrix(
+          local470,
+          arg253.doc.state,
+        ),
         local474 = local470.polygon.map(([arg268, arg269]) => {
           let local475 = new THREE_8.Vector3(arg268, arg269, 0)
             .applyMatrix4(local473)
@@ -3336,7 +3406,10 @@ function fn35(arg272) {
     (!arg272.editingGroup || local485[0].groupId === arg272.editingGroup) &&
     (local476 = structuredClone(local485[0]));
   function fn89(arg274, arg275, arg276) {
-    let local487 = modelTransforms_a(arg274, arg272.doc.state),
+    let local487 = modelTransforms_buildEntityTransformMatrix(
+        arg274,
+        arg272.doc.state,
+      ),
       local488 = local487.clone().invert(),
       local489 = arg275.clone().applyMatrix4(local488),
       local490 = new THREE_8.Vector3(0, 0, 1).applyNormalMatrix(
@@ -3391,7 +3464,10 @@ function fn35(arg272) {
     return local494;
   }
   function fn90(arg277) {
-    let local504 = modelTransforms_a(local476, arg272.doc.state).invert(),
+    let local504 = modelTransforms_buildEntityTransformMatrix(
+        local476,
+        arg272.doc.state,
+      ).invert(),
       local505 = local477
         .clone()
         .multiplyScalar(arg277)
@@ -3510,7 +3586,10 @@ function fn35(arg272) {
               local525 = arg284.point
                 .clone()
                 .applyMatrix4(
-                  modelTransforms_a(local476, arg272.doc.state).invert(),
+                  modelTransforms_buildEntityTransformMatrix(
+                    local476,
+                    arg272.doc.state,
+                  ).invert(),
                 );
             if (
               ((local481 =

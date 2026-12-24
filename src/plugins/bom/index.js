@@ -70,7 +70,7 @@ import "../../modules/contour-geometry.js";
 import "../../modules/clone-utils.js";
 import { a as dimensionGeometry_a } from "../../modules/dimension-geometry.js";
 import { openNativeReportWindow as reportStyles_openNativeReportWindow } from "../../modules/report-styles.js";
-import { a as dialogUtils_a } from "../../modules/dialog-utils.js";
+import { enhanceDialogWindow as dialogUtils_enhanceDialogWindow } from "../../modules/dialog-utils.js";
 import {
   O as geometryCore_O,
   ea as geometryCore_ea,
@@ -5161,7 +5161,7 @@ function fn33(arg409, arg410 = {}, arg411 = {}, arg412 = null) {
   let local660 = reportStyles_openNativeReportWindow(local644, "安装步骤");
   return (
     local644.show(),
-    local660 || (fn88 = dialogUtils_a(local644, local646)),
+    local660 || (fn88 = dialogUtils_enhanceDialogWindow(local644, local646)),
     local643
       .prepare()
       .then(() => {
@@ -6635,7 +6635,7 @@ function activate_2(arg563) {
                   (local920 = false),
                   local918.setAttribute("aria-label", "最大化物料清单"),
                   (local918.title = "最大化或还原"),
-                  (fn96 = dialogUtils_a(local911, local913)))
+                  (fn96 = dialogUtils_enhanceDialogWindow(local911, local913)))
                 : (local911.classList.remove("window-collapsed"),
                   (local917.textContent = "−"),
                   local917.setAttribute("aria-label", "收起物料清单"),
@@ -8267,7 +8267,8 @@ function activate_2(arg563) {
             },
           );
           (local911.show(),
-            local954 || (fn96 = dialogUtils_a(local911, local913)),
+            local954 ||
+              (fn96 = dialogUtils_enhanceDialogWindow(local911, local913)),
             !local905 &&
               window.desktop?.reportQuota &&
               window.desktop
